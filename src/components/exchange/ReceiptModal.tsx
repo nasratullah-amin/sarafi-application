@@ -1,0 +1,176 @@
+import React, { useRef } from 'react';
+import { Printer, CheckCircle2, ShieldCheck, Download, X } from 'lucide-react';
+import { Transaction } from '../../types/finance';
+import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
+import { Button } from '../common/Button';
+
+interface ReceiptModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  transaction: Transaction;
+  onNewTransaction: () => void;
+}
+
+export const ReceiptModal: React.FC<ReceiptModalProps> = ({
+  isOpen,
+  onClose,
+  transaction,
+  onNewTransaction,
+}) => {
+  const receiptRef = useRef<HTMLDivElement>(null);
+
+  if (!isOpen) return null;
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in">
+      <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden flex flex-col max-h-[92vh]">
+        {/* Modal Header */}
+        <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+            <span className="font-bold text-sm text-slate-900">Official Sarafi Voucher</span>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Receipt Document Container (Styled for 80mm thermal / A4 print) */}
+        <div className="p-6 overflow-y-auto flex-1 font-mono text-xs bg-slate-50/50">
+          <div
+            ref={receiptRef}
+            className="p-5 bg-white border border-slate-200 rounded-lg shadow-2xs space-y-4 text-slate-800"
+          >
+            {/* Header */}
+            <div className="text-center pb-3 border-b border-dashed border-slate-300">
+              <div className="text-base font-black tracking-wider uppercase text-slate-950">
+                SARAFI PRO FINANCIAL
+              </div>
+              <div className="text-[10px] text-slate-500 mt-0.5">
+                SARAI SHAHZADA CENTRAL MARKET • KABUL
+              </div>
+              <div className="text-[10px] text-slate-500">
+                DAB Central Bank License #489-FX
+              </div>
+            </div>
+
+            {/* Reference & Time */}
+            <div className="space-y-1 text-[11px] pb-3 border-b border-dashed border-slate-300">
+              <div className="flex justify-between">
+                <span className="text-slate-500">VOUCHER REF:</span>
+                <span className="font-bold text-slate-900">{transaction.reference}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">DATE & TIME:</span>
+                <span className="text-slate-900">{formatDateTime(transaction.createdAt)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">OPERATOR:</span>
+                <span className="text-slate-900">{transaction.operatorName}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">BRANCH:</span>
+                <span className="text-slate-900">{transaction.branchName}</span>
+              </div>
+            </div>
+
+            {/* Customer Details */}
+            <div className="space-y-1 text-[11px] pb-3 border-b border-dashed border-slate-300">
+              <div className="flex justify-between">
+                <span className="text-slate-500">CUSTOMER:</span>
+                <span className="font-bold text-slate-900">{transaction.customerName}</span>
+              </div>
+              {transaction.customerPhone && (
+                <div className="flex justify-between">
+                  <span className="text-slate-500">TEL:</span>
+                  <span className="text-slate-900">{transaction.customerPhone}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Financial Amounts Breakdown */}
+            <div className="space-y-2 py-1">
+              <div className="flex justify-between items-center text-sm">
+                <span className="text-slate-600 font-semibold">TENDERED ({transaction.sourceCurrency}):</span>
+                <span className="font-bold text-slate-950 font-mono">
+                  {formatAmount(transaction.sourceAmount, transaction.sourceCurrency)} {transaction.sourceCurrency}
+                </span>
+              </div>
+
+              <div className="flex justify-between text-slate-600 text-[11px]">
+                <span>APPLIED RATE:</span>
+                <span className="font-mono font-semibold">
+                  1 {transaction.sourceCurrency} = {formatRate(transaction.rate)} {transaction.destinationCurrency}
+                </span>
+              </div>
+
+              {transaction.fee > 0 && (
+                <div className="flex justify-between text-slate-600 text-[11px]">
+                  <span>FEE CHARGED:</span>
+                  <span className="font-mono">
+                    {formatAmount(transaction.fee, transaction.feeCurrency)} {transaction.feeCurrency}
+                  </span>
+                </div>
+              )}
+
+              <div className="pt-2 border-t-2 border-slate-900 flex justify-between items-center text-sm">
+                <span className="font-bold text-slate-900">DISBURSED ({transaction.destinationCurrency}):</span>
+                <span className="font-black text-slate-950 font-mono text-base">
+                  {formatAmount(transaction.destinationAmount, transaction.destinationCurrency)} {transaction.destinationCurrency}
+                </span>
+              </div>
+            </div>
+
+            {/* Compliance & Verification Stamp */}
+            <div className="pt-3 border-t border-dashed border-slate-300 text-center space-y-1 text-[9px] text-slate-500">
+              <div className="flex items-center justify-center gap-1 text-emerald-700 font-bold uppercase">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>AML/CFT Compliant • Verified &amp; Ledger Committed</span>
+              </div>
+              <div>IDEMPOTENCY HASH: {transaction.idempotencyKey.slice(0, 24)}...</div>
+              <div className="text-[8px] text-slate-400 mt-2">
+                Customer Signature confirms receipt of correct count and banknote quality.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Modal Actions */}
+        <div className="p-4 border-t border-slate-200 bg-white flex items-center justify-between gap-3">
+          <Button
+            variant="outline"
+            onClick={onNewTransaction}
+            size="sm"
+          >
+            New Exchange
+          </Button>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="primary"
+              onClick={handlePrint}
+              leftIcon={<Printer className="w-4 h-4" />}
+              size="sm"
+            >
+              Print Receipt
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={onClose}
+              size="sm"
+            >
+              Done
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

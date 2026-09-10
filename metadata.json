@@ -1,6 +1,6 @@
 {
-  "name": "Khan Sarafi - FX & Remittance Operations",
-  "description": "Commercial-grade foreign exchange, Hawala remittance, cashbox reconciliation, and multi-branch operations management platform.",
+  "name": "Khan Sarafi",
+  "description": "Commercial-grade foreign exchange, Hawala remittance, cashbox and multi-branch operations management platform.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [""]
 }

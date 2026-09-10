@@ -44,12 +44,16 @@ export const Drawer: React.FC<DrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-xs animate-in fade-in duration-150">
+    <div
+      className={`fixed inset-0 z-50 flex ${
+        isRTL ? 'justify-start' : 'justify-end'
+      } bg-slate-950/40 backdrop-blur-xs animate-in fade-in duration-150`}
+    >
       <div className="fixed inset-0" onClick={onClose} />
       <div
-        className={`relative z-10 w-full ${widthClasses[width]} bg-white shadow-2xl border-slate-200 flex flex-col h-full overflow-hidden ${
-          isRTL ? 'border-r' : 'border-l'
-        } animate-in slide-in-from-right duration-200`}
+        className={`relative z-10 w-full max-w-[92vw] sm:max-w-none ${widthClasses[width]} bg-white shadow-2xl border-slate-200 flex flex-col h-full overflow-hidden ${
+          isRTL ? 'border-r animate-in slide-in-from-left duration-200' : 'border-l animate-in slide-in-from-right duration-200'
+        }`}
         role="dialog"
         aria-modal="true"
       >

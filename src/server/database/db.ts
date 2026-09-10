@@ -12,6 +12,7 @@ import {
   AuditLog,
   SystemNotification,
   CurrencyCode,
+  CurrencyRateHistory,
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -82,6 +83,7 @@ class FinancialDatabase {
   public auditLogs: AuditLog[] = JSON.parse(JSON.stringify(INITIAL_AUDIT_LOGS));
   public notifications: SystemNotification[] = JSON.parse(JSON.stringify(INITIAL_NOTIFICATIONS));
   public accounts: ChartAccount[] = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+  public rateHistory: CurrencyRateHistory[] = [];
 
   // Idempotency Store
   private idempotencyStore = new Map<string, IdempotencyRecord>();
@@ -90,6 +92,51 @@ class FinancialDatabase {
 
   constructor() {
     this.seedInitialLedger();
+    this.seedInitialRateHistory();
+  }
+
+  private seedInitialRateHistory() {
+    const now = new Date();
+    // Enrich currencies with source, status, effectiveFrom, version
+    this.currencies = this.currencies.map(c => ({
+      ...c,
+      source: c.source || (c.code === 'USD' || c.code === 'EUR' ? 'CENTRAL_BANK' : 'MARKET_BENCHMARK'),
+      status: c.status || 'LIVE',
+      effectiveFrom: c.effectiveFrom || new Date(now.getTime() - 2 * 3600000).toISOString(),
+      effectiveUntil: c.effectiveUntil || new Date(now.getTime() + 22 * 3600000).toISOString(),
+      version: c.version || 1,
+      notes: c.notes || 'Central bank morning reference fixing & Sarai Shahzada dealer composite.',
+    }));
+
+    // Seed historical changes for traceability
+    const initialPairs = [
+      { code: 'USD' as CurrencyCode, prevBuy: 68.00, prevSell: 68.30, newBuy: 68.10, newSell: 68.35, spread: 0.25, source: 'CENTRAL_BANK' as const, actor: 'Da Afghanistan Bank (DAB)', reason: 'Official Morning Fixing Bulletin' },
+      { code: 'EUR' as CurrencyCode, prevBuy: 74.00, prevSell: 74.50, newBuy: 74.20, newSell: 74.60, spread: 0.40, source: 'CENTRAL_BANK' as const, actor: 'Da Afghanistan Bank (DAB)', reason: 'Global Forex ECB Reference Index' },
+      { code: 'AED' as CurrencyCode, prevBuy: 18.45, prevSell: 18.60, newBuy: 18.52, newSell: 18.65, spread: 0.13, source: 'MARKET_BENCHMARK' as const, actor: 'Sarai Shahzada Dealer Guild', reason: 'Dubai Hawala Corridor Volume Adjustment' },
+      { code: 'PKR' as CurrencyCode, prevBuy: 0.240, prevSell: 0.246, newBuy: 0.242, newSell: 0.248, spread: 0.006, source: 'MANUAL_DEALER' as const, actor: 'Haji Mohammad (Chief Dealer)', reason: 'Border Trade Demand Update' },
+    ];
+
+    initialPairs.forEach((p, idx) => {
+      const ts = new Date(now.getTime() - (idx + 1) * 3600000 * 3).toISOString();
+      this.rateHistory.push({
+        id: `RH-${Date.now()}-${idx + 1}`,
+        pair: `${p.code}/AFN`,
+        currencyCode: p.code,
+        previousBuyRate: p.prevBuy,
+        previousSellRate: p.prevSell,
+        newBuyRate: p.newBuy,
+        newSellRate: p.newSell,
+        midRate: (p.newBuy + p.newSell) / 2,
+        spread: p.spread,
+        source: p.source,
+        actor: p.actor,
+        reason: p.reason,
+        timestamp: ts,
+        effectiveFrom: ts,
+        effectiveUntil: new Date(new Date(ts).getTime() + 86400000).toISOString(),
+        status: 'LIVE',
+      });
+    });
   }
 
   private seedInitialLedger() {

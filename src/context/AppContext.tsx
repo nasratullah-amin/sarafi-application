@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { UserRole, Branch, SystemUser } from '../types/finance';
 import { Language, translations, TranslationDict } from '../i18n/translations';
 import { INITIAL_BRANCHES, INITIAL_USERS } from '../data/mockData';
+import { api } from '../services/api/apiClient';
 
 export type NavigationKey = 
   | 'dashboard'
@@ -43,6 +44,8 @@ interface AppContextType {
   currentUser: SystemUser;
   activeNav: NavigationKey;
   setActiveNav: (nav: NavigationKey) => void;
+  isMobileMenuOpen: boolean;
+  setIsMobileMenuOpen: (open: boolean) => void;
   isCommandPaletteOpen: boolean;
   setIsCommandPaletteOpen: (open: boolean) => void;
   isNotificationsOpen: boolean;
@@ -58,21 +61,38 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [role, setRoleState] = useState<UserRole>('cashier');
-  const [language, setLanguageState] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>(() => {
+    const saved = typeof window !== 'undefined' ? (localStorage.getItem('khan_sarafi_language') as Language) : null;
+    if (saved === 'en' || saved === 'da' || saved === 'ps') return saved;
+    return 'en';
+  });
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     const saved = typeof window !== 'undefined' ? localStorage.getItem('khan_sarafi_theme') : null;
     if (saved === 'dark' || saved === 'light') return saved;
     return 'light';
   });
   const [currentBranch, setCurrentBranch] = useState<Branch>(INITIAL_BRANCHES[0]);
-  const [activeNav, setActiveNav] = useState<NavigationKey>('dashboard');
+  const [activeNav, setActiveNavState] = useState<NavigationKey>('dashboard');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [refreshKey, setRefreshKey] = useState(0);
 
   const isRTL = language === 'da' || language === 'ps';
-  const t = translations[language];
+  const t = translations[language] || translations.en;
+
+  // Keep HTML attributes in sync with language & direction
+  useEffect(() => {
+    const rtl = language === 'da' || language === 'ps';
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem('khan_sarafi_language', language);
+    } catch {
+      // ignore
+    }
+  }, [language]);
 
   // Synchronize theme with document root & local storage
   useEffect(() => {
@@ -90,6 +110,24 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   }, [theme]);
 
+  const currentUser = INITIAL_USERS.find(u => u.role === role) || INITIAL_USERS[0];
+
+  // Sync API Client auth context whenever role, user, or branch changes
+  useEffect(() => {
+    api.setAuthContext({
+      role,
+      branchId: currentBranch.id,
+      branchName: currentBranch.name,
+      userId: currentUser.id,
+      userName: currentUser.fullName,
+    });
+  }, [role, currentBranch, currentUser]);
+
+  const setActiveNav = (nav: NavigationKey) => {
+    setActiveNavState(nav);
+    setIsMobileMenuOpen(false); // Close mobile drawer when route selected
+  };
+
   const toggleTheme = () => {
     setThemeState(prev => {
       const next = prev === 'dark' ? 'light' : 'dark';
@@ -106,20 +144,17 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setThemeState(newTheme);
   };
 
-  // Update currentUser based on role
-  const currentUser = INITIAL_USERS.find(u => u.role === role) || INITIAL_USERS[0];
-
   const setRole = (newRole: UserRole) => {
     setRoleState(newRole);
     // Role-specific landing: Cashier lands on exchange, manager on dashboard or approvals
     if (newRole === 'cashier') {
-      setActiveNav('exchange');
+      setActiveNavState('exchange');
     } else if (newRole === 'accountant') {
-      setActiveNav('accounting');
+      setActiveNavState('accounting');
     } else if (newRole === 'auditor') {
-      setActiveNav('audit');
+      setActiveNavState('audit');
     } else {
-      setActiveNav('dashboard');
+      setActiveNavState('dashboard');
     }
     addToast({
       type: 'info',
@@ -130,8 +165,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const setLanguage = (newLang: Language) => {
     setLanguageState(newLang);
-    document.documentElement.dir = newLang === 'da' || newLang === 'ps' ? 'rtl' : 'ltr';
-    document.documentElement.lang = newLang;
   };
 
   const addToast = (toast: Omit<ToastMessage, 'id'>) => {
@@ -185,6 +218,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         currentUser,
         activeNav,
         setActiveNav,
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
         isCommandPaletteOpen,
         setIsCommandPaletteOpen,
         isNotificationsOpen,

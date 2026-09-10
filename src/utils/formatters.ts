@@ -99,3 +99,16 @@ export function formatDateTime(dateStr: string): string {
     return dateStr;
   }
 }
+
+export function formatUSD(amount: number | string): string {
+  const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+  if (isNaN(num)) return '$0.00';
+  return '$' + new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(num);
+}
+
+export function formatMoney(amount: number | string, currency: CurrencyCode = 'USD'): string {
+  return `${formatAmount(amount, currency)} ${currency}`;
+}

@@ -128,6 +128,64 @@ export interface TranslationDict {
   reverseConfirmation: string;
   idempotentProcessing: string;
   warningNotice: string;
+  refresh: string;
+  close: string;
+  back: string;
+  details: string;
+  notes: string;
+  total: string;
+  currency: string;
+  amount: string;
+  rate: string;
+  time: string;
+  user: string;
+  success: string;
+  error: string;
+
+  // Rates & Market
+  ratesTitle: string;
+  ratesSubtitle: string;
+  liveRates: string;
+  rateHistory: string;
+  rateSpread: string;
+  rateMid: string;
+  rateFreshness: string;
+  rateSource: string;
+  rateStatus: string;
+  statusLive: string;
+  statusStale: string;
+  statusOffline: string;
+  sourceCentralBank: string;
+  sourceMarket: string;
+  sourceDealer: string;
+  sourceBranch: string;
+  editRate: string;
+  rateReason: string;
+  effectiveUntil: string;
+  previousRate: string;
+  newRate: string;
+  rateHistoryEmpty: string;
+
+  // Reports
+  reportsTitle: string;
+  reportsSubtitle: string;
+  dailyPosition: string;
+  currencyExposure: string;
+  profitLoss: string;
+  trialBalance: string;
+  totalHoldings: string;
+  longPosition: string;
+  shortPosition: string;
+  neutralPosition: string;
+  exportReport: string;
+
+  // Transactions & Ledger
+  transactionsTitle: string;
+  transactionsSubtitle: string;
+  allTransactions: string;
+  reverseTransaction: string;
+  reversalReason: string;
+  complianceStatus: string;
 }
 
 export const translations: Record<Language, TranslationDict> = {
@@ -252,6 +310,64 @@ export const translations: Record<Language, TranslationDict> = {
     reverseConfirmation: 'Financial Reversal Protocol: This will generate compensating double-entry ledger adjustments.',
     idempotentProcessing: 'Verifying idempotency key & server ledger lock...',
     warningNotice: 'Financial Commitment Notice: Authorizing this record immediately locks branch cash reserves and impacts general ledger balances.',
+    refresh: 'Refresh Live Data',
+    close: 'Close',
+    back: 'Back',
+    details: 'View Details',
+    notes: 'Operational Notes',
+    total: 'Total',
+    currency: 'Currency',
+    amount: 'Amount',
+    rate: 'Exchange Rate',
+    time: 'Time',
+    user: 'Operator',
+    success: 'Operation Completed',
+    error: 'System Error',
+
+    // Rates & Market
+    ratesTitle: 'Authoritative Exchange Rates',
+    ratesSubtitle: 'Central bank & market benchmark foreign exchange rate fixing',
+    liveRates: 'Live Rates',
+    rateHistory: 'Rate History & Audit',
+    rateSpread: 'Spread',
+    rateMid: 'Mid Rate',
+    rateFreshness: 'Rate Freshness',
+    rateSource: 'Rate Source',
+    rateStatus: 'Status',
+    statusLive: 'Live',
+    statusStale: 'Stale (>30m)',
+    statusOffline: 'Offline (>3h)',
+    sourceCentralBank: 'Central Bank (DAB)',
+    sourceMarket: 'Market Benchmark',
+    sourceDealer: 'Manual Dealer Fixing',
+    sourceBranch: 'Branch Approved',
+    editRate: 'Update Rate',
+    rateReason: 'Justification / Market Reason',
+    effectiveUntil: 'Effective Until',
+    previousRate: 'Previous Rate',
+    newRate: 'New Rate',
+    rateHistoryEmpty: 'No historical modifications found.',
+
+    // Reports
+    reportsTitle: 'Financial Reports & Intelligence',
+    reportsSubtitle: 'Operational analytics, cash positions, and regulatory reporting',
+    dailyPosition: 'Daily Cash Position',
+    currencyExposure: 'Net Currency Exposure',
+    profitLoss: 'Profit & Loss Statement',
+    trialBalance: 'Trial Balance',
+    totalHoldings: 'Total Holdings',
+    longPosition: 'Long (Surplus)',
+    shortPosition: 'Short (Deficit)',
+    neutralPosition: 'Balanced',
+    exportReport: 'Export Official Statement',
+
+    // Transactions & Ledger
+    transactionsTitle: 'Transaction Ledger & Settlement',
+    transactionsSubtitle: 'Comprehensive real-time operational transaction history',
+    allTransactions: 'All Transactions',
+    reverseTransaction: 'Reverse Transaction',
+    reversalReason: 'Reversal Justification',
+    complianceStatus: 'Compliance & AML',
   },
 
   da: {
@@ -375,6 +491,64 @@ export const translations: Record<Language, TranslationDict> = {
     reverseConfirmation: 'هشدار امنیتی: ابطال این معامله اسناد معکوس در دفتر کل ایجاد خواهد کرد.',
     idempotentProcessing: 'در حال بررسی قفل امنیتی معامله در سرور...',
     warningNotice: 'اخطار مالی: تأیید این معامله تعهد قطعی ایجاد نموده و بلافاصله بر صندوق تأثیر می‌گذارد.',
+    refresh: 'تازه‌سازی ارقام زنده',
+    close: 'بستن',
+    back: 'بازگشت',
+    details: 'مشاهده جزییات',
+    notes: 'یادداشت‌های عملیاتی',
+    total: 'مجموعه کل',
+    currency: 'نوع اسعار',
+    amount: 'مبلغ',
+    rate: 'نرخ تبادله',
+    time: 'زمان',
+    user: 'صراف / کاربر',
+    success: 'عملیات با موفقیت انجام شد',
+    error: 'خطای سیستمی',
+
+    // Rates & Market
+    ratesTitle: 'نرخ‌های رسمی اسعار',
+    ratesSubtitle: 'تثبیت رسمی نرخ‌های اسعار د افغانستان بانک و شاخص‌های سرای شهزاده',
+    liveRates: 'نرخ‌های زنده بازار',
+    rateHistory: 'تاریخچه نرخ‌ها و تفتیش',
+    rateSpread: 'تفاوت (اسپرید)',
+    rateMid: 'نرخ میانه',
+    rateFreshness: 'تازگی نرخ',
+    rateSource: 'مرجع نرخ',
+    rateStatus: 'حالت',
+    statusLive: 'زنده',
+    statusStale: 'کهنه (>۳۰ دقیقه)',
+    statusOffline: 'آفلاین (>۳ ساعت)',
+    sourceCentralBank: 'د افغانستان بانک (مرکزی)',
+    sourceMarket: 'شاخص سرای شهزاده',
+    sourceDealer: 'تثبیت دستی صراف',
+    sourceBranch: 'تایید نمایندگی',
+    editRate: 'تعدیل و تغییر نرخ',
+    rateReason: 'دلیل و مبنای بازار',
+    effectiveUntil: 'معتبر الی',
+    previousRate: 'نرخ قبلی',
+    newRate: 'نرخ جدید',
+    rateHistoryEmpty: 'هیچ سابقه تعدیلی ثبت نشده است.',
+
+    // Reports
+    reportsTitle: 'گزارش‌های مالی و تحلیل عملیاتی',
+    reportsSubtitle: 'تحلیل موقعیت نقدی، تراز اسعار و صورت‌های مالی قانونی',
+    dailyPosition: 'موقعیت روزانه نقدی صندوق',
+    currencyExposure: 'موقعیت خالص ریسک اسعار',
+    profitLoss: 'صورت حساب مفاد و نقص',
+    trialBalance: 'بیلانس آزمایشی کل',
+    totalHoldings: 'مجموع موجودی‌ها',
+    longPosition: 'موقعیت خرید (مازاد)',
+    shortPosition: 'موقعیت فروش (کسری)',
+    neutralPosition: 'متوازن و مصون',
+    exportReport: 'دانلود راپور رسمی',
+
+    // Transactions & Ledger
+    transactionsTitle: 'دفتر معاملات و تصفیه‌حساب‌ها',
+    transactionsSubtitle: 'ثبت جامع و لحظه‌ای کلیه تراکنش‌های صرافی و حواله‌جات',
+    allTransactions: 'همه معاملات',
+    reverseTransaction: 'برگشت معامله (معکوس)',
+    reversalReason: 'دلیل برگشت معامله',
+    complianceStatus: 'کنترل تطبیق و ضد پول‌شویی',
   },
 
   ps: {
@@ -498,5 +672,63 @@ export const translations: Record<Language, TranslationDict> = {
     reverseConfirmation: 'امنیتي خبرداری: دا کار به په عمومي لجر کې متقابل اسناد رامنځته کړي.',
     idempotentProcessing: 'په سرور کې د امنیتي قلف ارزونه روانه ده...',
     warningNotice: 'مالي پاملرنه: د دې معاملې تایید په سمدستي توګه د څانګې نغدې پیسې بدلوي.',
+    refresh: 'د معلوماتو تازه کول',
+    close: 'بندول',
+    back: 'شاته',
+    details: 'تفصیلي معلومات',
+    notes: 'عملیاتي یادښتونه',
+    total: 'ټوله مجموعه',
+    currency: 'د اسعارو ډول',
+    amount: 'پیسې / مبلغ',
+    rate: 'د تبادلې نرخ',
+    time: 'وخت',
+    user: 'صراف / کاروونکی',
+    success: 'عملیات په بریالیتوب سره وشول',
+    error: 'سیستمي تېروتنه',
+
+    // Rates & Market
+    ratesTitle: 'د بهرنیو اسعارو رسمي نرخونه',
+    ratesSubtitle: 'د افغانستان بانک او شهزاده سرای د تبادلې رسمي او باوري نرخونه',
+    liveRates: 'ژوندي نرخونه',
+    rateHistory: 'د نرخونو تاریخچه او تفتیش',
+    rateSpread: 'توپیر (سپریډ)',
+    rateMid: 'منځنی نرخ',
+    rateFreshness: 'د نرخ تازه والی',
+    rateSource: 'د نرخ سرچینه',
+    rateStatus: 'حالت',
+    statusLive: 'ژوندی',
+    statusStale: 'زوړ (>۳۰ دقیقې)',
+    statusOffline: 'بند (>۳ ساعته)',
+    sourceCentralBank: 'د افغانستان بانک (مرکزي)',
+    sourceMarket: 'د شهزاده سرای شاخص',
+    sourceDealer: 'د صراف لاسي ټاکنه',
+    sourceBranch: 'د څانګې تایید',
+    editRate: 'د نرخ بدلون او سمول',
+    rateReason: 'د بدلون لامل او د بازار شرایط',
+    effectiveUntil: 'د اعتبار پای',
+    previousRate: 'پخوانی نرخ',
+    newRate: 'نوی نرخ',
+    rateHistoryEmpty: 'د نرخونو کوم پخوانی بدلون ونه موندل شو.',
+
+    // Reports
+    reportsTitle: 'مالي راپورونه او د سوداګرۍ شننه',
+    reportsSubtitle: 'د نغدو پیسو موقعیت، د اسعارو توازن او قانوني مالي راپورونه',
+    dailyPosition: 'د صندوق ورځنی نغدي حالت',
+    currencyExposure: 'د اسعارو د خطر خالص موقعیت',
+    profitLoss: 'د ګټې او تاوان بیانیه',
+    trialBalance: 'آزمایښتي بیلانس',
+    totalHoldings: 'ټولې نغدې شتمنۍ',
+    longPosition: 'پېرود موقعیت (ډېر)',
+    shortPosition: 'پلور موقعیت (کمښت)',
+    neutralPosition: 'متوازن او خوندي',
+    exportReport: 'رسمي راپور کښته کړئ',
+
+    // Transactions & Ledger
+    transactionsTitle: 'د معاملاتو دفتر او تسویه',
+    transactionsSubtitle: 'د ټولو صرافي راکړو ورکړو او حوالو ژوندۍ او دقیقه ثبتونه',
+    allTransactions: 'ټولې معاملې',
+    reverseTransaction: 'معامله بېرته ګرځول',
+    reversalReason: 'د معکوس کولو لامل',
+    complianceStatus: 'د پیسو وینځلو ضد او مقرراتي څارنه',
   },
 };

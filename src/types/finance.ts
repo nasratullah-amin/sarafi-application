@@ -2,6 +2,9 @@ export type UserRole = 'cashier' | 'manager' | 'owner' | 'accountant' | 'auditor
 
 export type CurrencyCode = 'USD' | 'AFN' | 'EUR' | 'AED' | 'PKR' | 'GBP' | 'CNY' | 'IRR' | 'TRY';
 
+export type RateSource = 'MARKET_BENCHMARK' | 'CENTRAL_BANK' | 'MANUAL_DEALER' | 'BRANCH_APPROVED';
+export type RateStatus = 'LIVE' | 'STALE' | 'OFFLINE';
+
 export interface CurrencyInfo {
   code: CurrencyCode;
   name: string;
@@ -14,6 +17,32 @@ export interface CurrencyInfo {
   decimals: number;
   change24h: number;
   lastUpdated: string;
+  source?: RateSource;
+  status?: RateStatus;
+  effectiveFrom?: string;
+  effectiveUntil?: string;
+  version?: number;
+  notes?: string;
+  tolerancePct?: number;
+}
+
+export interface CurrencyRateHistory {
+  id: string;
+  pair: string;
+  currencyCode: CurrencyCode;
+  previousBuyRate: number;
+  previousSellRate: number;
+  newBuyRate: number;
+  newSellRate: number;
+  midRate: number;
+  spread: number;
+  source: RateSource;
+  actor: string;
+  reason?: string;
+  timestamp: string;
+  effectiveFrom: string;
+  effectiveUntil?: string;
+  status: RateStatus;
 }
 
 export type TransactionType = 'exchange' | 'remittance_send' | 'remittance_payout' | 'cash_in' | 'cash_out' | 'transfer' | 'settlement' | 'adjustment';

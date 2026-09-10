@@ -10,6 +10,8 @@ import {
   SystemNotification,
   CurrencyCode,
   LedgerEntry,
+  CurrencyRateHistory,
+  RateSource,
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -109,14 +111,26 @@ class SarafiApiService {
   private fallbackNotifications: SystemNotification[] = [...INITIAL_NOTIFICATIONS];
   private fallbackAuditLogs: AuditLog[] = [...INITIAL_AUDIT_LOGS];
 
+  private authContext = {
+    role: 'manager',
+    branchId: 'BR-01',
+    branchName: 'Khan Sarafi Central',
+    userId: 'USR-01',
+    userName: 'Ahmad Khan',
+  };
+
+  setAuthContext(ctx: { role: string; branchId: string; branchName: string; userId: string; userName: string }) {
+    this.authContext = { ...this.authContext, ...ctx };
+  }
+
   private getHeaders(extra?: Record<string, string>): HeadersInit {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'x-user-role': 'manager',
-      'x-branch-id': 'BR-01',
-      'x-branch-name': 'Khan Sarafi Central',
-      'x-user-id': 'USR-01',
-      'x-user-name': 'Ahmad Khan',
+      'x-user-role': this.authContext.role,
+      'x-branch-id': this.authContext.branchId,
+      'x-branch-name': this.authContext.branchName,
+      'x-user-id': this.authContext.userId,
+      'x-user-name': this.authContext.userName,
       ...extra,
     };
     return headers;
@@ -152,32 +166,58 @@ class SarafiApiService {
     }
   }
 
-  async updateRate(code: CurrencyCode, buyRate: number, sellRate: number, operatorName: string): Promise<CurrencyInfo> {
-    try {
-      const data = await this.request<CurrencyInfo>(`/rates/${code}`, {
-        method: 'PUT',
-        body: JSON.stringify({ buyRate, sellRate }),
-      });
-      return data;
-    } catch {
-      const index = this.fallbackCurrencies.findIndex(c => c.code === code);
-      if (index !== -1) {
-        this.fallbackCurrencies[index] = {
-          ...this.fallbackCurrencies[index],
-          buyRate,
-          sellRate,
-          midRate: (buyRate + sellRate) / 2,
-          spread: Math.abs(sellRate - buyRate),
-          lastUpdated: new Date().toISOString(),
-        };
-        return { ...this.fallbackCurrencies[index] };
-      }
-      throw new Error('Currency not found');
-    }
+  async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
+    const query = code ? `?code=${code}` : '';
+    return await this.request<CurrencyRateHistory[]>(`/rates/history${query}`);
   }
 
-  async updateCurrencyRate(code: CurrencyCode, buyRate: number, sellRate: number, operatorName: string): Promise<CurrencyInfo> {
-    return this.updateRate(code, buyRate, sellRate, operatorName);
+  async updateRate(
+    code: CurrencyCode,
+    buyRate: number,
+    sellRate: number,
+    operatorName: string,
+    options?: { source?: RateSource; reason?: string; effectiveUntil?: string }
+  ): Promise<CurrencyInfo> {
+    const data = await this.request<CurrencyInfo>(`/rates/${code}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        buyRate,
+        sellRate,
+        source: options?.source || 'MANUAL_DEALER',
+        reason: options?.reason,
+        effectiveUntil: options?.effectiveUntil,
+      }),
+    });
+    return data;
+  }
+
+  async updateCurrencyRate(
+    code: CurrencyCode,
+    buyRate: number,
+    sellRate: number,
+    operatorName: string,
+    options?: { source?: RateSource; reason?: string; effectiveUntil?: string }
+  ): Promise<CurrencyInfo> {
+    return this.updateRate(code, buyRate, sellRate, operatorName, options);
+  }
+
+  // --- QUOTES & ARITHMETIC INTEGRITY ---
+  async getExchangeQuote(sourceCurrency: CurrencyCode, destinationCurrency: CurrencyCode, sourceAmount: number) {
+    return await this.request<{
+      quoteId: string;
+      sourceCurrency: CurrencyCode;
+      destinationCurrency: CurrencyCode;
+      sourceAmount: number;
+      destinationAmount: number;
+      rate: number;
+      spread: number;
+      fee: number;
+      feeCurrency: CurrencyCode;
+      expiresAt: string;
+    }>('/exchange/quote', {
+      method: 'POST',
+      body: JSON.stringify({ sourceCurrency, destinationCurrency, sourceAmount }),
+    });
   }
 
   // --- TRANSACTIONS & EXCHANGE ---
@@ -200,41 +240,12 @@ class SarafiApiService {
   }
 
   async createExchangeTransaction(req: ExchangeRequest): Promise<Transaction> {
-    try {
-      return await this.request<Transaction>('/exchange/execute', {
-        method: 'POST',
-        headers: {
-          'Idempotency-Key': req.idempotencyKey,
-        },
-        body: JSON.stringify({
-          sourceCurrency: req.sourceCurrency,
-          destinationCurrency: req.destinationCurrency,
-          sourceAmount: req.sourceAmount,
-          destinationAmount: req.destinationAmount,
-          rate: req.rate,
-          fee: req.fee,
-          feeCurrency: req.feeCurrency,
-          customerName: req.customerName,
-          customerId: req.customerId,
-          paymentMethod: req.paymentMethod,
-          cashboxId: req.cashboxId,
-          notes: req.notes,
-          idempotencyKey: req.idempotencyKey,
-        }),
-      });
-    } catch {
-      // Local fallback execution
-      const ref = generateReference('TX');
-      const now = new Date().toISOString();
-      const newTx: Transaction = {
-        id: `TX-${Date.now()}`,
-        reference: ref,
-        type: 'exchange',
-        date: now.split('T')[0],
-        createdAt: now.replace('T', ' ').substring(0, 19),
-        completedAt: now.replace('T', ' ').substring(0, 19),
-        customerId: req.customerId,
-        customerName: req.customerName,
+    return await this.request<Transaction>('/exchange/execute', {
+      method: 'POST',
+      headers: {
+        'Idempotency-Key': req.idempotencyKey,
+      },
+      body: JSON.stringify({
         sourceCurrency: req.sourceCurrency,
         destinationCurrency: req.destinationCurrency,
         sourceAmount: req.sourceAmount,
@@ -242,20 +253,14 @@ class SarafiApiService {
         rate: req.rate,
         fee: req.fee,
         feeCurrency: req.feeCurrency,
-        branchId: req.branchId,
-        branchName: req.branchName,
-        operatorId: req.operatorId,
-        operatorName: req.operatorName,
-        status: 'completed',
+        customerName: req.customerName,
+        customerId: req.customerId,
         paymentMethod: req.paymentMethod,
         cashboxId: req.cashboxId,
-        notes: req.notes || 'Counter FX Exchange executed.',
+        notes: req.notes,
         idempotencyKey: req.idempotencyKey,
-        complianceVerified: true,
-      };
-      this.fallbackTransactions.unshift(newTx);
-      return newTx;
-    }
+      }),
+    });
   }
 
   async reverseTransaction(ref: string, reason: string, supervisorName: string): Promise<Transaction> {
@@ -547,6 +552,21 @@ class SarafiApiService {
     } catch {
       return { accounts: [], totalDebit: 0, totalCredit: 0, isBalanced: true };
     }
+  }
+
+  // --- BUSINESS INTELLIGENCE & REPORTS ---
+  async getDailyPositionReport(branchId?: string): Promise<any> {
+    const query = branchId ? `?branchId=${branchId}` : '';
+    return await this.request(`/reports/daily-position${query}`);
+  }
+
+  async getCurrencyExposureReport(): Promise<any> {
+    return await this.request('/reports/currency-exposure');
+  }
+
+  async getProfitAndLossReport(branchId?: string): Promise<any> {
+    const query = branchId ? `?branchId=${branchId}` : '';
+    return await this.request(`/reports/profit-and-loss${query}`);
   }
 
   // --- AUDIT & NOTIFICATIONS ---

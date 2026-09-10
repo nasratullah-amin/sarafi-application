@@ -1,5 +1,5 @@
 import { db } from '../../database/db';
-import { CurrencyCode, CurrencyInfo } from '../../../types/finance';
+import { CurrencyCode, CurrencyInfo, CurrencyRateHistory, RateSource, RateStatus } from '../../../types/finance';
 import { NotFoundError, ValidationError, RateExpiredError } from '../../common/errors';
 import { RateQuote, RequestContext } from '../../common/types';
 import { Money } from '../../common/money';
@@ -8,21 +8,47 @@ class RateService {
   // Quote cache with TTL
   private quotes = new Map<string, RateQuote>();
 
+  /**
+   * Computes server-authoritative rate freshness
+   */
+  private calculateFreshness(lastUpdatedStr: string): RateStatus {
+    const ageMs = Date.now() - new Date(lastUpdatedStr).getTime();
+    const ageMinutes = ageMs / (1000 * 60);
+    if (ageMinutes <= 30) return 'LIVE';
+    if (ageMinutes <= 180) return 'STALE';
+    return 'OFFLINE';
+  }
+
   async getCurrencies(): Promise<CurrencyInfo[]> {
-    return [...db.currencies];
+    return db.currencies.map(c => ({
+      ...c,
+      status: this.calculateFreshness(c.lastUpdated),
+    }));
   }
 
   async getCurrency(code: CurrencyCode): Promise<CurrencyInfo> {
     const c = db.currencies.find(item => item.code === code);
     if (!c) throw new NotFoundError('Currency', code);
-    return { ...c };
+    return {
+      ...c,
+      status: this.calculateFreshness(c.lastUpdated),
+    };
+  }
+
+  async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
+    let history = [...db.rateHistory];
+    if (code) {
+      history = history.filter(h => h.currencyCode === code);
+    }
+    return history.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
   }
 
   async updateRate(
     code: CurrencyCode,
     buyRate: number,
     sellRate: number,
-    ctx: RequestContext
+    ctx: RequestContext,
+    options?: { source?: RateSource; reason?: string; effectiveUntil?: string }
   ): Promise<CurrencyInfo> {
     if (buyRate <= 0 || sellRate <= 0) {
       throw new ValidationError('Exchange rates must be strictly positive values.');
@@ -38,6 +64,13 @@ class RateService {
     const beforeState = `${old.buyRate}/${old.sellRate}`;
     const midRate = (buyRate + sellRate) / 2;
     const spread = Math.abs(sellRate - buyRate);
+    const now = new Date();
+    const timestamp = now.toISOString();
+    const source: RateSource = options?.source || 'MANUAL_DEALER';
+    const reason = options?.reason || 'Dealer market quote broadcast';
+    const effectiveFrom = timestamp;
+    const effectiveUntil = options?.effectiveUntil || new Date(now.getTime() + 86400000).toISOString();
+    const newVersion = (old.version || 1) + 1;
 
     db.currencies[index] = {
       ...old,
@@ -45,8 +78,35 @@ class RateService {
       sellRate,
       midRate,
       spread,
-      lastUpdated: new Date().toISOString(),
+      lastUpdated: timestamp,
+      source,
+      status: 'LIVE',
+      effectiveFrom,
+      effectiveUntil,
+      version: newVersion,
+      notes: reason,
     };
+
+    // Traceable rate history - NEVER destructively overwrite without traceable ledger
+    const historyEntry: CurrencyRateHistory = {
+      id: `RH-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`,
+      pair: `${code}/AFN`,
+      currencyCode: code,
+      previousBuyRate: old.buyRate,
+      previousSellRate: old.sellRate,
+      newBuyRate: buyRate,
+      newSellRate: sellRate,
+      midRate,
+      spread,
+      source,
+      actor: ctx.fullName || 'Chief Dealer',
+      reason,
+      timestamp,
+      effectiveFrom,
+      effectiveUntil,
+      status: 'LIVE',
+    };
+    db.rateHistory.unshift(historyEntry);
 
     // Log to audit
     db.auditLogs.unshift({
@@ -58,7 +118,7 @@ class RateService {
       action: 'RATE_MODIFIED',
       entityType: 'rate',
       entityId: code,
-      details: `Rate for ${code} modified: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)})`,
+      details: `Rate for ${code}/AFN updated by ${ctx.fullName}: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)}, Source: ${source}, Reason: ${reason})`,
       beforeState,
       afterState: `${buyRate}/${sellRate}`,
       severity: 'info',

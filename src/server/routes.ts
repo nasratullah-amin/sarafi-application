@@ -101,17 +101,35 @@ apiRouter.get('/rates', async (req, res, next) => {
   }
 });
 
+apiRouter.get('/rates/history', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const code = req.query.code as any;
+    const history = await rateService.getRateHistory(code);
+    sendSuccess(res, history, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
 const UpdateRateSchema = z.object({
   buyRate: z.number().positive(),
   sellRate: z.number().positive(),
+  source: z.enum(['MARKET_BENCHMARK', 'CENTRAL_BANK', 'MANUAL_DEALER', 'BRANCH_APPROVED']).optional(),
+  reason: z.string().optional(),
+  effectiveUntil: z.string().optional(),
 });
 
 apiRouter.put('/rates/:code', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);
     enforcePermission(ctx, 'rates.manage');
-    const { buyRate, sellRate } = validateSchema(UpdateRateSchema, req.body);
-    const updated = await rateService.updateRate(req.params.code as any, buyRate, sellRate, ctx);
+    const { buyRate, sellRate, source, reason, effectiveUntil } = validateSchema(UpdateRateSchema, req.body);
+    const updated = await rateService.updateRate(req.params.code as any, buyRate, sellRate, ctx, {
+      source,
+      reason,
+      effectiveUntil,
+    });
     sendSuccess(res, updated, ctx);
   } catch (err) {
     next(err);

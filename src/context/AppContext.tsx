@@ -19,6 +19,8 @@ export type NavigationKey =
   | 'admin'
   | 'security';
 
+export type ThemeMode = 'light' | 'dark';
+
 export interface ToastMessage {
   id: string;
   type: 'success' | 'error' | 'warning' | 'info';
@@ -31,6 +33,9 @@ interface AppContextType {
   setRole: (role: UserRole) => void;
   language: Language;
   setLanguage: (lang: Language) => void;
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   t: TranslationDict;
   isRTL: boolean;
   currentBranch: Branch;
@@ -54,6 +59,11 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [role, setRoleState] = useState<UserRole>('cashier');
   const [language, setLanguageState] = useState<Language>('en');
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('khan_sarafi_theme') : null;
+    if (saved === 'dark' || saved === 'light') return saved;
+    return 'light';
+  });
   const [currentBranch, setCurrentBranch] = useState<Branch>(INITIAL_BRANCHES[0]);
   const [activeNav, setActiveNav] = useState<NavigationKey>('dashboard');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -63,6 +73,38 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const isRTL = language === 'da' || language === 'ps';
   const t = translations[language];
+
+  // Synchronize theme with document root & local storage
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+    try {
+      localStorage.setItem('khan_sarafi_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setThemeState(prev => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      addToast({
+        type: 'info',
+        title: next === 'dark' ? 'Pro Elite Dark Mode' : 'Clean Light Mode',
+        message: next === 'dark' ? 'High-contrast obsidian financial terminal enabled.' : 'Daylight high-contrast banking interface enabled.',
+      });
+      return next;
+    });
+  };
+
+  const setTheme = (newTheme: ThemeMode) => {
+    setThemeState(newTheme);
+  };
 
   // Update currentUser based on role
   const currentUser = INITIAL_USERS.find(u => u.role === role) || INITIAL_USERS[0];
@@ -108,17 +150,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setRefreshKey(k => k + 1);
   };
 
-  // Keyboard shortcut Ctrl+K / Cmd+K for Command Palette
+  // Global keyboard shortcuts: Ctrl+K / Cmd+K for Command Palette, F2 for FX Exchange Terminal, F8 for Theme Toggle
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandPaletteOpen(prev => !prev);
+      } else if (e.key === 'F2') {
+        e.preventDefault();
+        setActiveNav('exchange');
+      } else if (e.key === 'F8') {
+        e.preventDefault();
+        toggleTheme();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [toggleTheme]);
 
   return (
     <AppContext.Provider
@@ -127,6 +175,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         setRole,
         language,
         setLanguage,
+        theme,
+        setTheme,
+        toggleTheme,
         t,
         isRTL,
         currentBranch,

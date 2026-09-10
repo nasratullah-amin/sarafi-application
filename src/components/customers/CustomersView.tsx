@@ -3,12 +3,6 @@ import {
   Users,
   Search,
   PlusCircle,
-  ShieldCheck,
-  Building,
-  Phone,
-  FileText,
-  DollarSign,
-  UserCheck,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';

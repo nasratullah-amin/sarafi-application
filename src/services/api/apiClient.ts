@@ -92,7 +92,7 @@ export interface SettlementRequest {
 }
 
 /**
- * Authoritative Client connecting directly to Sarafi Pro Financial Backend API.
+ * Authoritative Client connecting directly to Khan Sarafi Financial Backend API.
  * Dispatches real HTTP requests to /api/v1/ with Idempotency and Context headers.
  */
 class SarafiApiService {
@@ -114,9 +114,9 @@ class SarafiApiService {
       'Content-Type': 'application/json',
       'x-user-role': 'manager',
       'x-branch-id': 'BR-01',
-      'x-branch-name': 'Sarai Shahzada Central',
+      'x-branch-name': 'Khan Sarafi Central',
       'x-user-id': 'USR-01',
-      'x-user-name': 'Ahmad Shahzada',
+      'x-user-name': 'Ahmad Khan',
       ...extra,
     };
     return headers;

@@ -48,7 +48,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Sarafi Pro Financial Backend running on port ${PORT}`);
+    console.log(`Khan Sarafi Financial Backend running on port ${PORT}`);
   });
 }
 

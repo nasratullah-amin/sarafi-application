@@ -3,12 +3,6 @@ import {
   Scale,
   AlertTriangle,
   CheckCircle2,
-  FileCheck,
-  ShieldCheck,
-  Building,
-  UserCheck,
-  RotateCcw,
-  BookOpen,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
@@ -18,7 +12,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
 export const ReconciliationView: React.FC = () => {
-  const { role, currentUser, addToast, triggerRefresh, refreshKey } = useApp();
+  const { currentUser, addToast, triggerRefresh, refreshKey } = useApp();
   const [cashboxes, setCashboxes] = useState<Cashbox[]>([]);
   const [selectedDiscrepancy, setSelectedDiscrepancy] = useState<Cashbox | null>(null);
   const [resolutionAction, setResolutionAction] = useState<'recount_clear' | 'gl_writeoff'>('recount_clear');

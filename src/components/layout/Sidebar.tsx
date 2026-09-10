@@ -5,7 +5,6 @@ import {
   Send,
   Landmark,
   FileText,
-  ShieldAlert,
   Users,
   Building2,
   TrendingUp,
@@ -162,16 +161,13 @@ export const Sidebar: React.FC = () => {
       <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800 bg-slate-950/40">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-black flex items-center justify-center text-sm shadow-md font-mono">
-            S
+            K
           </div>
           <div>
-            <div className="text-sm font-bold text-white tracking-tight leading-none flex items-center gap-1.5">
-              <span>{t.appName}</span>
-              <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono border border-emerald-800">
-                PRO
-              </span>
+            <div className="text-sm font-bold text-white tracking-tight leading-none">
+              {t.appName}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono mt-1">Sarai Shahzada v3.4</div>
+            <div className="text-[10px] text-slate-400 font-mono mt-1">Khan Sarafi Central</div>
           </div>
         </div>
       </div>

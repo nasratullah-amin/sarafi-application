@@ -5,7 +5,7 @@ import { ToastContainer } from '../common/Toast';
 import { CommandPalette } from '../search/CommandPalette';
 import { NotificationDrawer } from '../notifications/NotificationDrawer';
 import { useApp } from '../../context/AppContext';
-import { ShieldCheck, Activity, Wifi, Clock, ArrowUpDown } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { Transaction } from '../../types/finance';
 
 interface AppShellProps {
@@ -14,7 +14,7 @@ interface AppShellProps {
 }
 
 export const AppShell: React.FC<AppShellProps> = ({ children, onSelectTransaction }) => {
-  const { isRTL, t, currentBranch, currentUser } = useApp();
+  const { t, currentBranch } = useApp();
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-100 text-slate-900 font-sans">
@@ -50,13 +50,17 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onSelectTransactio
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden lg:inline text-slate-400">Shortcuts: F2 (Exchange) • ⌘K (Search) • ESC (Close)</span>
-            <span className="text-slate-700 hidden lg:inline">|</span>
-            <div className="flex items-center gap-1 text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Audit Hash Logged</span>
-            </div>
+          <div className="flex items-center gap-2 text-slate-300">
+            <span className="text-slate-400">Developer:</span>
+            <span className="text-emerald-400 font-semibold font-sans">Nasrat Khan</span>
+            <span className="text-slate-600 hidden sm:inline">•</span>
+            <a
+              href="tel:+93771726772"
+              className="flex items-center gap-1 text-slate-300 hover:text-emerald-300 transition-colors font-mono"
+            >
+              <Phone className="w-3 h-3 text-emerald-400" />
+              <span>+93 77 172 6772</span>
+            </a>
           </div>
         </footer>
       </div>

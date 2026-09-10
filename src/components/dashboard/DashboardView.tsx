@@ -1,25 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import {
-  LayoutDashboard,
   ArrowLeftRight,
   Send,
   Landmark,
   TrendingUp,
   AlertTriangle,
-  CheckCircle2,
   DollarSign,
-  Building2,
   ShieldCheck,
-  Clock,
   ArrowUpRight,
   ArrowDownLeft,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
 import { Transaction, Remittance, Cashbox, CurrencyInfo } from '../../types/finance';
-import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
+import { formatAmount, formatRate } from '../../utils/formatters';
 import { StatusBadge } from '../common/StatusBadge';
 import { Button } from '../common/Button';
 
@@ -276,21 +271,6 @@ export const DashboardView: React.FC = () => {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* Compliance & Audit Footprint */}
-          <div className="bg-slate-900 text-white rounded-xl p-4 space-y-2.5 shadow-md">
-            <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Compliance &amp; Security Status</span>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
-              All financial transactions are signed with SHA-256 idempotency locks. Central bank PEP and sanctions lists synced at 06:00 AM.
-            </p>
-            <div className="pt-2 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-              <span>Station: KBL-SRVR-01</span>
-              <span className="text-emerald-400">100% Verified</span>
             </div>
           </div>
         </div>

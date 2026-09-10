@@ -2,20 +2,14 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   ArrowLeftRight,
   User,
-  ShieldCheck,
   TrendingUp,
   RotateCcw,
-  Zap,
-  Info,
-  CheckCircle2,
-  DollarSign,
-  Receipt,
   Search,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api, ExchangeRequest } from '../../services/api/apiClient';
 import { CurrencyCode, CurrencyInfo, Customer, Transaction } from '../../types/finance';
-import { formatAmount, formatRate, safeMultiply, safeDivide } from '../../utils/formatters';
+import { formatAmount, formatRate, safeMultiply } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { TransactionReviewModal } from './TransactionReviewModal';
 import { ReceiptModal } from './ReceiptModal';
@@ -528,16 +522,6 @@ export const ExchangeTerminal: React.FC = () => {
                 <span className="text-slate-500">EUR Safe:</span>
                 <span className="font-bold text-slate-900">€42,800</span>
               </div>
-            </div>
-
-            <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-900 space-y-1">
-              <div className="font-bold flex items-center gap-1">
-                <Info className="w-3.5 h-3.5 text-amber-600" />
-                <span>Large Cash Notice</span>
-              </div>
-              <p className="text-amber-800 leading-relaxed text-[10px]">
-                Trades over $10,000 USD require customer Tazkira/ID recording and Manager Counter-Authorization.
-              </p>
             </div>
           </div>
         </div>

@@ -22,10 +22,10 @@ export const apiRouter = Router();
 export function extractRequestContext(req: Request): RequestContext {
   const role = (req.headers['x-user-role'] as UserRole) || 'cashier';
   const branchId = (req.headers['x-branch-id'] as string) || 'BR-01';
-  const branchName = (req.headers['x-branch-name'] as string) || 'Sarai Shahzada Central';
+  const branchName = (req.headers['x-branch-name'] as string) || 'Khan Sarafi Central';
   const userId = (req.headers['x-user-id'] as string) || 'USR-01';
-  const fullName = (req.headers['x-user-name'] as string) || 'Ahmad Shahzada';
-  const username = (req.headers['x-username'] as string) || 'ashahzada';
+  const fullName = (req.headers['x-user-name'] as string) || 'Ahmad Khan';
+  const username = (req.headers['x-username'] as string) || 'akhan';
   const orgId = (req.headers['x-org-id'] as string) || 'ORG-01';
   const requestId = (req.headers['x-request-id'] as string) || `req-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 

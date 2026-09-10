@@ -4,16 +4,13 @@ import {
   Bell,
   Building,
   UserCheck,
-  Languages,
   PlusCircle,
-  Activity,
-  ShieldCheck,
-  CheckCircle2,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { INITIAL_BRANCHES } from '../../data/mockData';
 import { UserRole } from '../../types/finance';
-import { Language } from '../../i18n/translations';
 
 export const Topbar: React.FC = () => {
   const {
@@ -21,23 +18,15 @@ export const Topbar: React.FC = () => {
     setRole,
     language,
     setLanguage,
+    theme,
+    setTheme,
     t,
     currentBranch,
     setCurrentBranch,
-    currentUser,
     setIsCommandPaletteOpen,
     setIsNotificationsOpen,
     setActiveNav,
   } = useApp();
-
-  const roleLabels: Record<UserRole, string> = {
-    cashier: 'Cashier (Ahmad Wali)',
-    manager: 'Branch Manager (Farhad)',
-    owner: 'Executive Owner (Haji Sarwar)',
-    accountant: 'Accountant (Zabihullah)',
-    auditor: 'Auditor (Mariam Sultani)',
-    admin: 'System Admin (Navid)',
-  };
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-4 shrink-0 z-10 shadow-2xs">
@@ -121,6 +110,36 @@ export const Topbar: React.FC = () => {
             }`}
           >
             پښتو
+          </button>
+        </div>
+
+        {/* Theme Mode Toggle (Clean Light vs Pro Elite Dark) */}
+        <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
+          <button
+            onClick={() => setTheme('light')}
+            title="Clean Light Mode"
+            className={`flex items-center gap-1 px-2 py-1 rounded transition-all cursor-pointer ${
+              theme === 'light'
+                ? 'bg-white text-amber-600 shadow-2xs font-bold'
+                : 'text-slate-400 hover:text-slate-700'
+            }`}
+            aria-label="Clean Light Mode"
+          >
+            <Sun className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline text-[11px]">{t.themeLight || 'Light'}</span>
+          </button>
+          <button
+            onClick={() => setTheme('dark')}
+            title="Pro Elite Dark Mode (F8)"
+            className={`flex items-center gap-1.5 px-2 py-1 rounded transition-all cursor-pointer ${
+              theme === 'dark'
+                ? 'bg-slate-900 text-emerald-400 shadow-2xs font-bold'
+                : 'text-slate-400 hover:text-slate-700'
+            }`}
+            aria-label="Pro Elite Dark Mode"
+          >
+            <Moon className="w-3.5 h-3.5" />
+            <span className="hidden xl:inline text-[11px]">{t.themeDark || 'Pro Elite'}</span>
           </button>
         </div>
 

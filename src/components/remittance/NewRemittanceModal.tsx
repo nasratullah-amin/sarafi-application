@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, ShieldCheck, User, Building, DollarSign, AlertCircle, Check } from 'lucide-react';
+import { Send, User, Building, AlertCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api, RemittanceRequest } from '../../services/api/apiClient';
 import { CurrencyCode } from '../../types/finance';

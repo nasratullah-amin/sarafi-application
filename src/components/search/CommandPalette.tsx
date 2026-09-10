@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, ArrowRight, User, DollarSign, Send, Landmark, Building2, X } from 'lucide-react';
+import { Search, ArrowRight, User, DollarSign, Send, Landmark, Building2, X, Sun, Moon } from 'lucide-react';
 import { useApp, NavigationKey } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
 import { Transaction, Remittance, Customer, Agent } from '../../types/finance';
@@ -10,7 +10,7 @@ interface CommandPaletteProps {
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransaction }) => {
-  const { isCommandPaletteOpen, setIsCommandPaletteOpen, setActiveNav, t } = useApp();
+  const { isCommandPaletteOpen, setIsCommandPaletteOpen, setActiveNav, theme, setTheme, toggleTheme, t } = useApp();
   const [query, setQuery] = useState('');
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [remittances, setRemittances] = useState<Remittance[]>([]);
@@ -65,7 +65,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
       { id: 'act-2', title: 'Start New Hawala Remittance', nav: 'remittance' as NavigationKey, icon: <Send className="w-4 h-4" /> },
       { id: 'act-3', title: 'Cashbox Physical Count & Balancing', nav: 'cashbox' as NavigationKey, icon: <Landmark className="w-4 h-4" /> },
       { id: 'act-4', title: 'View Live Market Rates Board', nav: 'rates' as NavigationKey, icon: <Building2 className="w-4 h-4" /> },
-    ].filter(a => a.title.toLowerCase().includes(q));
+      {
+        id: 'act-dark',
+        title: 'Switch to Pro Elite Dark Mode',
+        action: () => { setTheme('dark'); setIsCommandPaletteOpen(false); },
+        icon: <Moon className="w-4 h-4 text-emerald-400" />,
+      },
+      {
+        id: 'act-light',
+        title: 'Switch to Clean Light Mode',
+        action: () => { setTheme('light'); setIsCommandPaletteOpen(false); },
+        icon: <Sun className="w-4 h-4 text-amber-500" />,
+      },
+    ].filter(a =>
+      a.title.toLowerCase().includes(q) ||
+      (a.id.startsWith('act-') && ('theme'.includes(q) || 'dark'.includes(q) || 'light'.includes(q) || 'pro'.includes(q)))
+    );
 
     return {
       transactions: matchedTx,
@@ -74,7 +89,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
       agents: matchedAgt,
       actions: quickActions,
     };
-  }, [query, transactions, remittances, customers, agents]);
+  }, [query, transactions, remittances, customers, agents, setTheme, setIsCommandPaletteOpen]);
 
   if (!isCommandPaletteOpen) return null;
 
@@ -168,8 +183,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
               {filtered.actions.map(action => (
                 <button
                   key={action.id}
-                  onClick={() => handleSelectNav(action.nav)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 text-slate-800 transition-colors"
+                  onClick={() => {
+                    if ('action' in action && typeof action.action === 'function') {
+                      action.action();
+                    } else if ('nav' in action && action.nav) {
+                      handleSelectNav(action.nav as NavigationKey);
+                    }
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 text-slate-800 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="p-1.5 rounded-md bg-slate-100 text-slate-600">{action.icon}</span>

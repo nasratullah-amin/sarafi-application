@@ -7,13 +7,10 @@ import {
   ArrowUpRight,
   Calculator,
   RefreshCw,
-  Clock,
-  ShieldAlert,
-  Sliders,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
-import { Cashbox, CurrencyCode } from '../../types/finance';
+import { Cashbox } from '../../types/finance';
 import { formatAmount } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';

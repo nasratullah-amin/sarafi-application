@@ -1,6 +1,5 @@
 import React from 'react';
-import { Settings, Users, Shield, Building, Key, Check, X } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
+import { Settings, Check } from 'lucide-react';
 import { INITIAL_USERS } from '../../data/mockData';
 
 export const AdminView: React.FC = () => {

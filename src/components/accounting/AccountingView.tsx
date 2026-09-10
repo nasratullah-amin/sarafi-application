@@ -1,13 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen,
-  DollarSign,
-  TrendingUp,
   Download,
-  Filter,
-  FileSpreadsheet,
-  CheckCircle2,
-  PieChart,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
@@ -23,14 +17,6 @@ export const AccountingView: React.FC = () => {
   useEffect(() => {
     api.getLedgerEntries().then(setLedgerEntries);
   }, []);
-
-  const totalDebitsUSD = ledgerEntries
-    .filter(e => e.currency === 'USD')
-    .reduce((acc, e) => acc + e.debit, 0);
-
-  const totalCreditsUSD = ledgerEntries
-    .filter(e => e.currency === 'USD')
-    .reduce((acc, e) => acc + e.credit, 0);
 
   return (
     <div className="space-y-4">
@@ -165,7 +151,7 @@ export const AccountingView: React.FC = () => {
             </h3>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Sarai Shahzada Vault &amp; Security Services:</span>
+                <span className="font-sans text-slate-600">Khan Sarafi Vault &amp; Security Services:</span>
                 <span className="font-bold text-slate-900">$4,500.00</span>
               </div>
               <div className="flex justify-between items-center">

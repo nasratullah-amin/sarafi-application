@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Lock, ShieldCheck, Key, AlertTriangle, Smartphone, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { Lock, ShieldCheck, Sun, Moon, Palette } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../common/Button';
 
 export const SecuritySettingsView: React.FC = () => {
-  const { addToast } = useApp();
+  const { addToast, theme, setTheme } = useApp();
   const [idleTimeout, setIdleTimeout] = useState('15');
   const [dualKeyRequirement, setDualKeyRequirement] = useState(true);
   const [ipRestriction, setIpRestriction] = useState(true);
@@ -32,7 +32,78 @@ export const SecuritySettingsView: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="max-w-2xl space-y-5">
+        {/* Theme Preference */}
+        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
+          <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Palette className="w-4 h-4 text-emerald-600" />
+              <span>Interface Display Theme Mode</span>
+            </div>
+            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+              Shortcut: F8
+            </span>
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Clean Light Card */}
+            <button
+              type="button"
+              onClick={() => setTheme('light')}
+              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                theme === 'light'
+                  ? 'border-emerald-500 bg-emerald-50/20 ring-2 ring-emerald-500/20 shadow-xs'
+                  : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shadow-2xs">
+                  <Sun className="w-4 h-4" />
+                </div>
+                {theme === 'light' && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    Active
+                  </span>
+                )}
+              </div>
+              <div className="mt-3">
+                <h4 className="font-bold text-sm text-slate-900">Clean Light Mode</h4>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  High-contrast daylight banking workspace with crisp typography.
+                </p>
+              </div>
+            </button>
+
+            {/* Pro Elite Dark Card */}
+            <button
+              type="button"
+              onClick={() => setTheme('dark')}
+              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                theme === 'dark'
+                  ? 'border-emerald-500 bg-slate-900 text-white ring-2 ring-emerald-500/20 shadow-xs'
+                  : 'border-slate-200 hover:border-slate-300 bg-slate-950 text-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shadow-2xs">
+                  <Moon className="w-4 h-4" />
+                </div>
+                {theme === 'dark' && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 border border-emerald-800 px-2 py-0.5 rounded-full">
+                    Active
+                  </span>
+                )}
+              </div>
+              <div className="mt-3">
+                <h4 className="font-bold text-sm text-white">Pro Elite Dark Mode</h4>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  High-throughput trading floor aesthetic, deep obsidian tones, and low eye strain.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+
         {/* Session & Station Controls */}
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
           <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100 flex items-center gap-2">
@@ -83,7 +154,7 @@ export const SecuritySettingsView: React.FC = () => {
                   className="mt-0.5 rounded text-emerald-600"
                 />
                 <div>
-                  <span className="font-bold text-slate-900 block">Restrict Access to Sarai Shahzada VPN &amp; Subnet</span>
+                  <span className="font-bold text-slate-900 block">Restrict Access to Khan Sarafi VPN &amp; Subnet</span>
                   <span className="text-[11px] text-slate-500">
                     Blocks unauthorized logins outside registered static branch IP addresses.
                   </span>
@@ -100,48 +171,6 @@ export const SecuritySettingsView: React.FC = () => {
               >
                 Save Security Policies
               </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Cryptographic Footprint & Token Guarantees */}
-        <div className="bg-slate-900 text-white rounded-xl p-5 shadow-md space-y-4 font-mono text-xs">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-            <h3 className="font-bold uppercase tracking-wider text-slate-200">
-              Architectural Security Assurance
-            </h3>
-            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
-              ENFORCED
-            </span>
-          </div>
-
-          <div className="space-y-2.5 text-[11px] text-slate-300 font-sans">
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-white font-mono">HttpOnly Session Cookies:</strong> Zero token storage in localStorage or sessionStorage. Completely immune to token theft via XSS.
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-white font-mono">Strict SHA-256 Idempotency:</strong> All transactions require client-generated UUID hashes to permanently prevent double-clicks.
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-white font-mono">Double-Entry Ledger Integrity:</strong> No transaction can be modified in-place; all corrections create signed reversal entries.
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-white font-mono">Audit Log Immutability:</strong> Read-only cryptographic log tracking operator IP, timestamp, and delta.
-              </div>
             </div>
           </div>
         </div>

@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
 import {
-  FileText,
-  Clock,
-  ArrowRight,
-  ShieldCheck,
   RotateCcw,
   Printer,
   Copy,

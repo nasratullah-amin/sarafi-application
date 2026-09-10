@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, CheckCheck, Filter, AlertTriangle, ShieldCheck, DollarSign, ArrowRightLeft } from 'lucide-react';
+import { CheckCheck, Filter, AlertTriangle, ShieldCheck, DollarSign, ArrowRightLeft } from 'lucide-react';
 import { Drawer } from '../common/Drawer';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';

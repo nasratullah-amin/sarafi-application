@@ -2,12 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
   Search,
-  Lock,
   Download,
-  Filter,
-  Eye,
-  FileCheck,
-  Calendar,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
@@ -19,7 +14,6 @@ export const AuditView: React.FC = () => {
   const { addToast } = useApp();
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
 
   useEffect(() => {
     api.getAuditLogs().then(setLogs);

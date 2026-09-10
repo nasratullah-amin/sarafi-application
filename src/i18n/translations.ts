@@ -46,6 +46,11 @@ export interface TranslationDict {
   navSettings: string;
   navSecurity: string;
 
+  // Theme
+  themeMode: string;
+  themeLight: string;
+  themeDark: string;
+
   // Exchange Terminal
   exchangeTitle: string;
   exchangeSubtitle: string;
@@ -127,7 +132,7 @@ export interface TranslationDict {
 
 export const translations: Record<Language, TranslationDict> = {
   en: {
-    appName: 'Sarafi Pro',
+    appName: 'Khan Sarafi',
     appSubtitle: 'Foreign Exchange & Remittance Enterprise Platform',
     searchPlaceholder: 'Search customer, reference (TX/HW), agent, branch... (Ctrl + K)',
     online: 'Live Operational Feed',
@@ -169,6 +174,10 @@ export const translations: Record<Language, TranslationDict> = {
     navPermissions: 'Permissions',
     navSettings: 'System Settings',
     navSecurity: 'Security & Sessions',
+
+    themeMode: 'Theme Mode',
+    themeLight: 'Clean Light',
+    themeDark: 'Pro Elite Dark',
 
     exchangeTitle: 'FX Exchange Terminal',
     exchangeSubtitle: 'High-throughput cashier currency trade execution engine',
@@ -246,7 +255,7 @@ export const translations: Record<Language, TranslationDict> = {
   },
 
   da: {
-    appName: 'صرافی پرو',
+    appName: 'صرافی خان',
     appSubtitle: 'سیستم جامع مدیریت معاملات اسعار و حواله‌جات',
     searchPlaceholder: 'جستجوی مشتری، شماره معامله (TX/HW)، نماینده یا شعبه... (Ctrl + K)',
     online: 'سیستم فعال و وصل به شبکه',
@@ -288,6 +297,10 @@ export const translations: Record<Language, TranslationDict> = {
     navPermissions: 'سطوح دسترسی',
     navSettings: 'تنظیمات عمومی',
     navSecurity: 'امنیت و نشست‌ها',
+
+    themeMode: 'حالت تم',
+    themeLight: 'روشن معیاری',
+    themeDark: 'تاریک پرو الیت',
 
     exchangeTitle: 'ترمینال تبادله ارز',
     exchangeSubtitle: 'محیط سریع اجرای معاملات ارزی صرافی با قابلیت تراز لحظه‌ای',
@@ -365,7 +378,7 @@ export const translations: Record<Language, TranslationDict> = {
   },
 
   ps: {
-    appName: 'صرافي پرو',
+    appName: 'خان صرافي',
     appSubtitle: 'د اسعارو تبادلې او حوالو مسلکي عملیاتي سیسټم',
     searchPlaceholder: 'د پېرودونکي، حوالې نمبر (TX/HW) یا استازي لټون... (Ctrl + K)',
     online: 'ژوندی عملیاتي سیسټم',
@@ -407,6 +420,10 @@ export const translations: Record<Language, TranslationDict> = {
     navPermissions: 'لاسرسی',
     navSettings: 'د سیسټم ترتیبات',
     navSecurity: 'امنیت او ناستې',
+
+    themeMode: 'د تم حالت',
+    themeLight: 'روښانه معیاري',
+    themeDark: 'تیاره پرو ایلیټ',
 
     exchangeTitle: 'د بهرنیو اسعارو د تبادلې ترمینل',
     exchangeSubtitle: 'د چټک او باوري راکړې ورکړې عملیاتي ماشین',

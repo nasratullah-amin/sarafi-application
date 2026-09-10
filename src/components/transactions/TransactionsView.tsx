@@ -2,20 +2,15 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   FileText,
   Search,
-  Filter,
   Download,
-  Calendar,
-  Building,
-  RotateCcw,
   ArrowUpDown,
   ChevronLeft,
   ChevronRight,
   Eye,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
-import { Transaction, TransactionType, TransactionStatus, CurrencyCode } from '../../types/finance';
+import { Transaction } from '../../types/finance';
 import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
 import { StatusBadge } from '../common/StatusBadge';
 import { Button } from '../common/Button';

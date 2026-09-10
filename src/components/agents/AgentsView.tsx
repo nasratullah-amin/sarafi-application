@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Building2,
-  DollarSign,
   ArrowRightLeft,
-  CheckCircle2,
-  AlertTriangle,
-  FileText,
-  CreditCard,
-  Download,
-  PlusCircle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
@@ -18,7 +11,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
 export const AgentsView: React.FC = () => {
-  const { role, currentUser, addToast, refreshKey, triggerRefresh } = useApp();
+  const { addToast, refreshKey, triggerRefresh } = useApp();
   const [agents, setAgents] = useState<Agent[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
 

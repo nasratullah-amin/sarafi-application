@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { ShieldCheck, UserCheck, KeyRound, AlertTriangle, CheckCircle2, Lock } from 'lucide-react';
+import { UserCheck, KeyRound, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { Remittance } from '../../types/finance';
-import { formatAmount, formatDateTime } from '../../utils/formatters';
+import { formatAmount } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import { useApp } from '../../context/AppContext';

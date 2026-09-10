@@ -1,19 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import {
-  TrendingUp,
-  RotateCcw,
-  Edit2,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  ArrowUpDown,
-  History,
-  ShieldCheck,
-} from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';
 import { CurrencyInfo } from '../../types/finance';
-import { formatRate, formatDateTime } from '../../utils/formatters';
+import { formatRate } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
@@ -96,7 +86,7 @@ export const RatesView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-slate-900" />
-            <span>Sarai Shahzada Live Currency Board</span>
+            <span>Khan Sarafi Live Currency Board</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Real-time market rate publication, bid/ask spreads, and central bank benchmark tracking

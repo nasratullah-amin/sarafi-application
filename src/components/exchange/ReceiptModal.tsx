@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Printer, CheckCircle2, ShieldCheck, Download, X } from 'lucide-react';
+import { Printer, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 import { Transaction } from '../../types/finance';
 import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
 import { Button } from '../common/Button';
@@ -46,15 +46,15 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
         <div className="p-6 overflow-y-auto flex-1 font-mono text-xs bg-slate-50/50">
           <div
             ref={receiptRef}
-            className="p-5 bg-white border border-slate-200 rounded-lg shadow-2xs space-y-4 text-slate-800"
+            className="receipt-paper p-5 bg-white border border-slate-200 rounded-lg shadow-2xs space-y-4 text-slate-800"
           >
             {/* Header */}
             <div className="text-center pb-3 border-b border-dashed border-slate-300">
               <div className="text-base font-black tracking-wider uppercase text-slate-950">
-                SARAFI PRO FINANCIAL
+                KHAN SARAFI FINANCIAL
               </div>
               <div className="text-[10px] text-slate-500 mt-0.5">
-                SARAI SHAHZADA CENTRAL MARKET • KABUL
+                KHAN SARAFI CENTRAL MARKET • KABUL
               </div>
               <div className="text-[10px] text-slate-500">
                 DAB Central Bank License #489-FX

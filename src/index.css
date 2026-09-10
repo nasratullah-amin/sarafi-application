@@ -1,1 +1,123 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Khan Sarafi Pro Elite Design System: Light & Dark Theme
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Base Body and App Canvas transitions */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background-color: #080c14;
+  color: #f8fafc;
+}
+
+/* Pro Elite Dark Mode Elevators */
+html.dark .bg-slate-100 {
+  background-color: #080c14 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/75 {
+  background-color: #0c121e !important;
+}
+
+html.dark .bg-white {
+  background-color: #111927 !important;
+  color: #f1f5f9;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: #1e293b !important;
+}
+
+html.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-950 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Form Controls in Pro Elite Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0c1320 !important;
+  color: #f8fafc !important;
+  border-color: #27364f !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 1px #10b981 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark kbd {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+/* Table rows and hover states */
+html.dark tr:hover td {
+  background-color: rgba(30, 41, 59, 0.45) !important;
+}
+
+html.dark thead {
+  background-color: #0e1626 !important;
+}
+
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1a2538 !important;
+}
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #131c2c !important;
+}
+
+/* Thermal Receipt Paper Preservation (Keep authentic white voucher for printing) */
+.receipt-paper,
+.receipt-paper * {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}

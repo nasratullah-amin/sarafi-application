@@ -3,15 +3,11 @@ import {
   Send,
   Search,
   PlusCircle,
-  Clock,
-  ShieldCheck,
   CheckCircle2,
   XCircle,
-  Building2,
   DollarSign,
   ArrowRight,
   KeyRound,
-  Filter,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api/apiClient';

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ShieldAlert, ArrowRight, Check, Loader2, Lock } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, Lock } from 'lucide-react';
 import { ExchangeRequest } from '../../services/api/apiClient';
-import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
+import { formatAmount, formatRate } from '../../utils/formatters';
 import { Button } from '../common/Button';
 
 interface TransactionReviewModalProps {

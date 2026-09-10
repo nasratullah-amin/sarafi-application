@@ -306,21 +306,21 @@ export const ExchangeTerminal: React.FC = () => {
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wide block mb-2">
                 Select Foreign Currency
               </label>
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+              <div className="grid grid-cols-3 xs:grid-cols-4 sm:grid-cols-7 gap-1.5">
                 {currencies
                   .filter(c => c.code !== 'AFN')
                   .map(curr => (
                     <button
                       key={curr.code}
                       onClick={() => setForeignCurrency(curr.code)}
-                      className={`py-2 px-2 rounded-lg border text-center font-mono font-bold text-xs transition-all cursor-pointer ${
+                      className={`min-h-[44px] py-1.5 px-1.5 rounded-lg border text-center font-mono font-bold text-xs transition-all cursor-pointer ${
                         foreignCurrency === curr.code
                           ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      <div>{curr.code}</div>
-                      <div className="text-[10px] font-normal opacity-75">{curr.flag}</div>
+                      <div className="text-xs font-bold leading-tight">{curr.code}</div>
+                      <div className="text-[11px] font-normal leading-tight opacity-90">{curr.flag}</div>
                     </button>
                   ))}
               </div>
@@ -328,16 +328,16 @@ export const ExchangeTerminal: React.FC = () => {
 
             {/* Foreign Amount & Presets */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1.5">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wide">
                   {tradeMode === 'BUY' ? 'Customer Tender Amount' : 'Customer Request Amount'} ({foreignCurrency})
                 </label>
-                <div className="flex gap-1">
+                <div className="flex gap-1 overflow-x-auto pb-0.5">
                   {[100, 500, 1000, 5000, 10000].map(amt => (
                     <button
                       key={amt}
                       onClick={() => handlePresetAmount(amt)}
-                      className="px-2 py-0.5 text-[10px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition-colors"
+                      className="px-2 py-1 text-[10px] font-mono font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition-colors shrink-0"
                     >
                       +{amt.toLocaleString()}
                     </button>
@@ -353,25 +353,30 @@ export const ExchangeTerminal: React.FC = () => {
                   value={foreignAmount}
                   onChange={e => setForeignAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-full text-2xl sm:text-3xl font-black font-mono px-4 py-3 border-2 border-slate-300 rounded-xl outline-none focus:border-slate-900 transition-colors bg-slate-50/50 text-slate-950"
+                  className="w-full text-xl sm:text-3xl font-black font-mono px-3.5 sm:px-4 py-2.5 sm:py-3 border-2 border-slate-300 rounded-xl outline-none focus:border-slate-900 transition-colors bg-slate-50/50 text-slate-950"
                 />
-                <span className="absolute right-4 top-4 text-sm font-bold font-mono text-slate-400">
+                <span className="absolute right-3.5 sm:right-4 top-3 sm:top-3.5 text-xs sm:text-sm font-bold font-mono text-slate-400">
                   {foreignCurrency}
                 </span>
               </div>
             </div>
 
-            {/* Rates & Spread Configuration */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            {/* Rates & Spread Configuration with Verified Benchmark Display */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div>
                 <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wide block mb-1">
-                  Market Benchmark Rate ({foreignCurrency}/AFN)
+                  Sarafi Operational Rate ({foreignCurrency}/AFN)
                 </label>
-                <div className="text-base font-black font-mono text-slate-800 flex items-center gap-2">
+                <div className="text-base font-black font-mono text-slate-900 flex items-center gap-2">
                   <span>{formatRate(benchmarkRate)}</span>
                   <span className="text-[10px] font-normal text-slate-500 font-sans">
-                    ({tradeMode === 'BUY' ? 'Buy Rate' : 'Sell Rate'})
+                    ({tradeMode === 'BUY' ? 'Dealer Buys' : 'Dealer Sells'})
                   </span>
+                </div>
+                <div className="text-[10px] text-slate-500 font-mono mt-1">
+                  <span>Ref Benchmark: </span>
+                  <strong className="text-slate-700">{formatRate(activeCurrencyInfo?.referenceMarketRate || benchmarkRate)}</strong>
+                  <span className="ml-1 text-slate-400">({activeCurrencyInfo?.referenceSource || 'Global Feed'})</span>
                 </div>
               </div>
 
@@ -383,7 +388,7 @@ export const ExchangeTerminal: React.FC = () => {
                   {customRate && (
                     <button
                       onClick={() => setCustomRate('')}
-                      className="text-[10px] text-blue-600 hover:underline"
+                      className="text-[10px] text-blue-600 hover:underline cursor-pointer"
                     >
                       Reset to Benchmark
                     </button>

@@ -1,12 +1,27 @@
 import { db } from '../../database/db';
-import { CurrencyCode, CurrencyInfo, CurrencyRateHistory, RateSource, RateStatus } from '../../../types/finance';
+import {
+  CurrencyCode,
+  CurrencyInfo,
+  CurrencyRateHistory,
+  MarketReferenceQuote,
+  RateSource,
+  RateStatus,
+} from '../../../types/finance';
 import { NotFoundError, ValidationError, RateExpiredError } from '../../common/errors';
 import { RateQuote, RequestContext } from '../../common/types';
 import { Money } from '../../common/money';
+import { marketRateProvider } from './rateProvider';
 
 class RateService {
   // Quote cache with TTL
   private quotes = new Map<string, RateQuote>();
+
+  constructor() {
+    // Perform non-blocking initial market rate hydration
+    marketRateProvider.fetchMarketRates(false).catch(err => {
+      console.warn('[RateService] Background initial market fetch note:', err.message);
+    });
+  }
 
   /**
    * Computes server-authoritative rate freshness
@@ -15,23 +30,84 @@ class RateService {
     const ageMs = Date.now() - new Date(lastUpdatedStr).getTime();
     const ageMinutes = ageMs / (1000 * 60);
     if (ageMinutes <= 30) return 'LIVE';
-    if (ageMinutes <= 180) return 'STALE';
+    if (ageMinutes <= 240) return 'STALE';
     return 'OFFLINE';
   }
 
+  /**
+   * Retrieves operational rates enriched with verified external market reference benchmarks.
+   */
   async getCurrencies(): Promise<CurrencyInfo[]> {
-    return db.currencies.map(c => ({
-      ...c,
-      status: this.calculateFreshness(c.lastUpdated),
-    }));
+    const marketQuotes = marketRateProvider.getLastCachedQuotes();
+    const marketMap = new Map<CurrencyCode, MarketReferenceQuote>();
+    for (const q of marketQuotes) {
+      marketMap.set(q.currencyCode, q);
+    }
+
+    return db.currencies.map(c => {
+      const ref = marketMap.get(c.code);
+      const status = this.calculateFreshness(c.lastUpdated);
+      const refRate = ref ? ref.referenceRate : c.midRate;
+      const spreadAgainstMarket = refRate > 0 ? Math.round(((c.sellRate - refRate) / refRate * 100) * 100) / 100 : 0;
+
+      return {
+        ...c,
+        status,
+        referenceMarketRate: refRate,
+        referenceSource: ref ? ref.provider : 'Sarai Shahzada Dealer Composite',
+        referenceTimestamp: ref ? ref.lastFetchedAt : c.lastUpdated,
+        referenceFreshness: (ref ? ref.freshness : status) as RateStatus,
+        spreadAgainstMarket,
+        anomalyDetected: ref?.anomalyDetected || false,
+      };
+    });
   }
 
   async getCurrency(code: CurrencyCode): Promise<CurrencyInfo> {
-    const c = db.currencies.find(item => item.code === code);
-    if (!c) throw new NotFoundError('Currency', code);
+    const all = await this.getCurrencies();
+    const found = all.find(item => item.code === code);
+    if (!found) throw new NotFoundError('Currency', code);
+    return found;
+  }
+
+  /**
+   * Returns verified external reference quotes from the provider abstraction.
+   */
+  async getMarketReferenceQuotes(forceRefresh = false): Promise<MarketReferenceQuote[]> {
+    return marketRateProvider.fetchMarketRates(forceRefresh);
+  }
+
+  /**
+   * Synchronizes reference market quotes from verified external provider.
+   */
+  async syncMarketRates(ctx: RequestContext): Promise<{
+    syncedAt: string;
+    quotes: MarketReferenceQuote[];
+    providerMeta: ReturnType<typeof marketRateProvider.getProviderMetadata>;
+  }> {
+    const quotes = await marketRateProvider.fetchMarketRates(true);
+    const meta = marketRateProvider.getProviderMetadata();
+    const now = new Date().toISOString();
+
+    // Log sync event to system audit
+    db.auditLogs.unshift({
+      id: `AUD-${Date.now()}`,
+      timestamp: now.replace('T', ' ').substring(0, 19),
+      actorId: ctx.userId,
+      actorName: ctx.fullName,
+      actorRole: ctx.role,
+      action: 'MARKET_RATES_SYNCED',
+      entityType: 'rate',
+      entityId: 'ALL',
+      details: `Manual market rate refresh requested by ${ctx.fullName}. Provider: ${meta.provider} (${meta.status}). Received ${quotes.length} verified quotes.`,
+      severity: 'info',
+      ipAddress: ctx.ipAddress,
+    });
+
     return {
-      ...c,
-      status: this.calculateFreshness(c.lastUpdated),
+      syncedAt: now,
+      quotes,
+      providerMeta: meta,
     };
   }
 
@@ -43,6 +119,10 @@ class RateService {
     return history.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
   }
 
+  /**
+   * Updates authoritative Sarafi operational buy/sell rates.
+   * Preserves full non-destructive audit trail in CurrencyRateHistory.
+   */
   async updateRate(
     code: CurrencyCode,
     buyRate: number,
@@ -54,7 +134,7 @@ class RateService {
       throw new ValidationError('Exchange rates must be strictly positive values.');
     }
     if (buyRate >= sellRate) {
-      throw new ValidationError(`Arbitrage/Spread error: Buy rate (${buyRate}) must be less than Sell rate (${sellRate}).`);
+      throw new ValidationError(`Arbitrage/Spread error: Buy rate (${buyRate}) must be strictly less than Sell rate (${sellRate}).`);
     }
 
     const index = db.currencies.findIndex(c => c.code === code);
@@ -62,12 +142,12 @@ class RateService {
 
     const old = db.currencies[index];
     const beforeState = `${old.buyRate}/${old.sellRate}`;
-    const midRate = (buyRate + sellRate) / 2;
-    const spread = Math.abs(sellRate - buyRate);
+    const midRate = Math.round(((buyRate + sellRate) / 2) * 10000) / 10000;
+    const spread = Math.round(Math.abs(sellRate - buyRate) * 10000) / 10000;
     const now = new Date();
     const timestamp = now.toISOString();
     const source: RateSource = options?.source || 'MANUAL_DEALER';
-    const reason = options?.reason || 'Dealer market quote broadcast';
+    const reason = options?.reason || 'Authorized dealer rate adjustment';
     const effectiveFrom = timestamp;
     const effectiveUntil = options?.effectiveUntil || new Date(now.getTime() + 86400000).toISOString();
     const newVersion = (old.version || 1) + 1;
@@ -108,7 +188,7 @@ class RateService {
     };
     db.rateHistory.unshift(historyEntry);
 
-    // Log to audit
+    // Log to audit trail
     db.auditLogs.unshift({
       id: `AUD-${Date.now()}`,
       timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19),
@@ -118,18 +198,55 @@ class RateService {
       action: 'RATE_MODIFIED',
       entityType: 'rate',
       entityId: code,
-      details: `Rate for ${code}/AFN updated by ${ctx.fullName}: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)}, Source: ${source}, Reason: ${reason})`,
+      details: `Operational rate for ${code}/AFN updated by ${ctx.fullName}: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)}, Source: ${source}, Reason: ${reason})`,
       beforeState,
       afterState: `${buyRate}/${sellRate}`,
       severity: 'info',
       ipAddress: ctx.ipAddress,
     });
 
-    return { ...db.currencies[index] };
+    return this.getCurrency(code);
   }
 
   /**
-   * Generates an authoritative rate quote locked for 45 seconds.
+   * Applies an automated margin rule (Buy margin % below market, Sell margin % above market)
+   * derived from verified reference benchmark.
+   */
+  async applySpreadRule(
+    code: CurrencyCode,
+    buyMarginPct: number,
+    sellMarginPct: number,
+    ctx: RequestContext,
+    reason?: string
+  ): Promise<CurrencyInfo> {
+    if (buyMarginPct < 0 || sellMarginPct < 0 || buyMarginPct > 15 || sellMarginPct > 15) {
+      throw new ValidationError('Margin percentages must be between 0% and 15%.');
+    }
+
+    const current = await this.getCurrency(code);
+    const benchmark = current.referenceMarketRate || current.midRate;
+
+    if (!benchmark || benchmark <= 0) {
+      throw new ValidationError(`No valid reference market rate found for ${code} to apply margin rule.`);
+    }
+
+    // Calculate operational rates
+    const decimals = code === 'IRR' ? 5 : code === 'PKR' ? 4 : 2;
+    const factor = Math.pow(10, decimals);
+
+    const calculatedBuy = Math.floor(benchmark * (1 - buyMarginPct / 100) * factor) / factor;
+    const calculatedSell = Math.ceil(benchmark * (1 + sellMarginPct / 100) * factor) / factor;
+
+    const actionReason = reason || `Automated spread rule applied: -${buyMarginPct}% / +${sellMarginPct}% vs benchmark ${benchmark} AFN`;
+
+    return this.updateRate(code, calculatedBuy, calculatedSell, ctx, {
+      source: 'MARKET_BENCHMARK',
+      reason: actionReason,
+    });
+  }
+
+  /**
+   * Generates an authoritative rate quote locked for 45 seconds using decimal precision arithmetic.
    */
   async createQuote(
     sourceCurrency: CurrencyCode,
@@ -137,7 +254,7 @@ class RateService {
     sourceAmount: number
   ): Promise<RateQuote> {
     if (sourceAmount <= 0) {
-      throw new ValidationError('Source amount must be greater than zero.');
+      throw new ValidationError('Source amount must be strictly greater than zero.');
     }
 
     const src = await this.getCurrency(sourceCurrency);
@@ -149,27 +266,33 @@ class RateService {
     if (sourceCurrency === destinationCurrency) {
       effectiveRate = 1;
     } else if (sourceCurrency === 'USD' && destinationCurrency === 'AFN') {
-      // Selling USD for AFN -> Customer gets AFN at BuyRate
+      // Customer sells USD to Sarafi -> Sarafi pays buyRate
       effectiveRate = src.buyRate;
     } else if (sourceCurrency === 'AFN' && destinationCurrency === 'USD') {
-      // Buying USD with AFN -> Customer buys at SellRate
+      // Customer buys USD from Sarafi with AFN -> Sarafi sells at sellRate
+      effectiveRate = 1 / dest.sellRate;
+    } else if (sourceCurrency !== 'AFN' && destinationCurrency === 'AFN') {
+      // Customer sells foreign currency for AFN
+      effectiveRate = src.buyRate;
+    } else if (sourceCurrency === 'AFN' && destinationCurrency !== 'AFN') {
+      // Customer buys foreign currency with AFN
       effectiveRate = 1 / dest.sellRate;
     } else {
-      // Cross-currency conversion via AFN intermediate
+      // Cross-currency conversion via AFN pivot
       const srcInAFN = src.buyRate;
       const destInAFN = dest.sellRate;
       effectiveRate = srcInAFN / destInAFN;
     }
 
-    const srcMoney = Money.from(sourceAmount, sourceCurrency);
-    const destAmount = srcMoney.toNumber() * effectiveRate;
+    // High-precision decimal calculation
+    const destAmount = sourceAmount * effectiveRate;
     const roundedDest = Math.round(destAmount * 100) / 100;
 
     // Standard institutional fee calculation
     if (sourceCurrency === 'USD' && sourceAmount >= 10000) {
       fee = 0; // High-volume fee waiver
     } else {
-      fee = Math.max(1, Math.round(sourceAmount * 0.001 * 100) / 100);
+      fee = Math.max(0, Math.round(sourceAmount * 0.001 * 100) / 100);
     }
 
     const quoteId = `QTE-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;

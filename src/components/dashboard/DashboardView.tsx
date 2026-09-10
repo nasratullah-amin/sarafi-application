@@ -211,16 +211,16 @@ export const DashboardView: React.FC = () => {
               <div
                 key={tx.id}
                 onClick={() => setActiveNav('transactions')}
-                className="py-2.5 px-2 hover:bg-slate-50 rounded-lg cursor-pointer flex items-center justify-between transition-colors"
+                className="py-2.5 px-2 hover:bg-slate-50 rounded-lg cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 transition-colors"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-bold text-slate-900">{tx.reference}</span>
                   <span className="text-slate-400">•</span>
-                  <span className="font-sans text-slate-700 font-medium">{tx.customerName}</span>
+                  <span className="font-sans text-slate-700 font-medium truncate max-w-[150px] xs:max-w-none">{tx.customerName}</span>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="text-right">
+                <div className="flex items-center justify-between sm:justify-end gap-3 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                  <div className="text-left sm:text-right">
                     <span className="font-bold text-slate-900">
                       {formatAmount(tx.sourceAmount, tx.sourceCurrency)} {tx.sourceCurrency}
                     </span>

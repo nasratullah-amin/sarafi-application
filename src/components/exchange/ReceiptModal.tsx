@@ -120,6 +120,23 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
                 </div>
               )}
 
+              {transaction.rateSnapshot && (
+                <div className="p-2 bg-slate-50 rounded border border-slate-200 text-[10px] space-y-0.5 text-slate-600">
+                  <div className="flex justify-between">
+                    <span>BENCHMARK SNAPSHOT:</span>
+                    <span className="font-semibold font-mono">{formatRate(transaction.rateSnapshot.referenceRate)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>RATE SOURCE:</span>
+                    <span>{transaction.rateSnapshot.source}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>SPREAD MARGIN:</span>
+                    <span className="font-mono">{transaction.rateSnapshot.spreadVsReference >= 0 ? '+' : ''}{transaction.rateSnapshot.spreadVsReference.toFixed(2)}%</span>
+                  </div>
+                </div>
+              )}
+
               <div className="pt-2 border-t-2 border-slate-900 flex justify-between items-center text-sm">
                 <span className="font-bold text-slate-900">DISBURSED ({transaction.destinationCurrency}):</span>
                 <span className="font-black text-slate-950 font-mono text-base">

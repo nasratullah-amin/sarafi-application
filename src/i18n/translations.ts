@@ -165,6 +165,18 @@ export interface TranslationDict {
   previousRate: string;
   newRate: string;
   rateHistoryEmpty: string;
+  marketReference: string;
+  verifiedFeed: string;
+  operationalRate: string;
+  syncRates: string;
+  rateFresh: string;
+  rateStale: string;
+  rateUnavailable: string;
+  autoSpread: string;
+  spreadMargin: string;
+  referenceDisclaimer: string;
+  anomalyDetected: string;
+  spreadVsMarket: string;
 
   // Reports
   reportsTitle: string;
@@ -347,6 +359,18 @@ export const translations: Record<Language, TranslationDict> = {
     previousRate: 'Previous Rate',
     newRate: 'New Rate',
     rateHistoryEmpty: 'No historical modifications found.',
+    marketReference: 'Market Reference',
+    verifiedFeed: 'Verified Global Reference Feed',
+    operationalRate: 'Sarafi Operational Rate',
+    syncRates: 'Sync Market Feed',
+    rateFresh: 'Fresh',
+    rateStale: 'Stale (>30m)',
+    rateUnavailable: 'Unavailable',
+    autoSpread: 'Apply Margin Rule',
+    spreadMargin: 'Spread Margin',
+    referenceDisclaimer: 'External reference quotes reflect open market benchmarks and may differ from operational over-the-counter quotes.',
+    anomalyDetected: 'Volatility Alert (>15%)',
+    spreadVsMarket: 'Margin vs Market',
 
     // Reports
     reportsTitle: 'Financial Reports & Intelligence',
@@ -528,6 +552,18 @@ export const translations: Record<Language, TranslationDict> = {
     previousRate: 'نرخ قبلی',
     newRate: 'نرخ جدید',
     rateHistoryEmpty: 'هیچ سابقه تعدیلی ثبت نشده است.',
+    marketReference: 'نرخ مرجع بازار',
+    verifiedFeed: 'شاخص تأییدشده بازار بین‌المللی',
+    operationalRate: 'نرخ عملیاتی صرافی',
+    syncRates: 'همگام‌سازی فید بازار',
+    rateFresh: 'تازه',
+    rateStale: 'ثابت / کهنه (>۳۰ دقیقه)',
+    rateUnavailable: 'غیرقابل دسترسی',
+    autoSpread: 'اعمال قاعده مارجن خودکار',
+    spreadMargin: 'حاشیه سود (اسپرید)',
+    referenceDisclaimer: 'نرخ‌های مرجع خارجی بازتاب‌دهنده شاخص بازار آزاد بوده و با نرخ عملیاتی باجه متفاوت است.',
+    anomalyDetected: 'هشدار نوسان شدید (>۱۵٪)',
+    spreadVsMarket: 'تفاوت با بازار مرجع',
 
     // Reports
     reportsTitle: 'گزارش‌های مالی و تحلیل عملیاتی',
@@ -709,6 +745,18 @@ export const translations: Record<Language, TranslationDict> = {
     previousRate: 'پخوانی نرخ',
     newRate: 'نوی نرخ',
     rateHistoryEmpty: 'د نرخونو کوم پخوانی بدلون ونه موندل شو.',
+    marketReference: 'د بازار مرجع نرخ',
+    verifiedFeed: 'د نړیوال بازار تصدیق شوی فیډ',
+    operationalRate: 'د صرافۍ عملیاتي نرخ',
+    syncRates: 'د بازار فیډ تازه کول',
+    rateFresh: 'تازه',
+    rateStale: 'زوړ / پخوانی (>۳۰ دقیقې)',
+    rateUnavailable: 'د لاسرسي وړ نه دی',
+    autoSpread: 'د خودکار مارجن قاعده',
+    spreadMargin: 'د ګټې حاشیه (سپریډ)',
+    referenceDisclaimer: 'د بهرنۍ مرجع نرخونه د ازاد بازار شاخص منعکس کوي او د صرافۍ د باجې له عملیاتي نرخ سره توپیر لري.',
+    anomalyDetected: 'د ډېر بدلون خبرداری (>۱۵٪)',
+    spreadVsMarket: 'له مرجع سره توپیر',
 
     // Reports
     reportsTitle: 'مالي راپورونه او د سوداګرۍ شننه',

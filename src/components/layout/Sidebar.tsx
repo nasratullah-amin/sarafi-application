@@ -247,7 +247,7 @@ export const Sidebar: React.FC = () => {
 
       {/* Mobile Slide-Over Drawer */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex justify-start">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs transition-opacity"
@@ -257,9 +257,7 @@ export const Sidebar: React.FC = () => {
 
           {/* Drawer Container */}
           <div
-            className={`relative w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col z-10 shadow-2xl h-full border-slate-800 ${
-              isRTL ? 'mr-auto border-l' : 'ml-0 border-r'
-            }`}
+            className="relative w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col z-10 shadow-2xl h-full border-slate-800 rtl:border-l ltr:border-r"
           >
             <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800 bg-slate-950/60 shrink-0">
               <div className="flex items-center gap-2.5">

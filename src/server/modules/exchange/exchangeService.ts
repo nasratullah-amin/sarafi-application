@@ -150,7 +150,25 @@ export class ExchangeService {
         await cashboxService.modifyBalance(srcBox.id, params.sourceAmount + finalFee, params.sourceCurrency);
         await cashboxService.modifyBalance(destBox.id, -finalDestAmount, params.destinationCurrency);
 
-        // 6. Persist Transaction Record
+        // 6. Create Immutable Rate Snapshot
+        const foreignCurr = params.sourceCurrency !== 'AFN' ? params.sourceCurrency : params.destinationCurrency;
+        const targetCurrency = db.currencies.find(c => c.code === foreignCurr);
+
+        const rateSnapshot = {
+          appliedRate: finalRate,
+          tradeMode: params.sourceCurrency !== 'AFN' ? ('BUY' as const) : ('SELL' as const),
+          referenceMarketRate: targetCurrency?.midRate || finalRate,
+          operationalBuyRate: targetCurrency?.buyRate || finalRate,
+          operationalSellRate: targetCurrency?.sellRate || finalRate,
+          rateSource: targetCurrency?.source || 'MANUAL_DEALER',
+          rateTimestamp: targetCurrency?.lastUpdated || now,
+          rateFreshness: targetCurrency?.status || 'LIVE',
+          spreadCaptured: targetCurrency ? Math.abs(targetCurrency.sellRate - targetCurrency.buyRate) : 0,
+          fee: finalFee,
+          calculatedAt: now,
+        };
+
+        // 7. Persist Transaction Record
         const newTx: Transaction = {
           id: `TX-${Date.now()}`,
           reference: ref,
@@ -177,12 +195,13 @@ export class ExchangeService {
           notes: params.notes || 'Counter FX Exchange transaction executed.',
           idempotencyKey,
           complianceVerified: true,
+          rateSnapshot,
           ledgerEntries: postedLedgerEntries,
         };
 
         db.transactions.unshift(newTx);
 
-        // 7. Record Immutable Audit Event
+        // 8. Record Immutable Audit Event
         db.auditLogs.unshift({
           id: `AUD-${Date.now()}`,
           timestamp: now.replace('T', ' ').substring(0, 19),

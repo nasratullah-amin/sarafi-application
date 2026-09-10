@@ -2,5 +2,5 @@
   "name": "Khan Sarafi",
   "description": "Commercial-grade foreign exchange, Hawala remittance, cashbox and multi-branch operations management platform.",
   "requestFramePermissions": [],
-  "majorCapabilities": [""]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

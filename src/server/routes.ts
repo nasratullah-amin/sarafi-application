@@ -101,6 +101,51 @@ apiRouter.get('/rates', async (req, res, next) => {
   }
 });
 
+apiRouter.get('/rates/market-reference', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const quotes = await rateService.getMarketReferenceQuotes(false);
+    sendSuccess(res, quotes, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/rates/sync-market', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    enforcePermission(ctx, 'rates.manage');
+    const syncResult = await rateService.syncMarketRates(ctx);
+    sendSuccess(res, syncResult, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
+const ApplySpreadRuleSchema = z.object({
+  buyMarginPercent: z.number().min(0).max(15),
+  sellMarginPercent: z.number().min(0).max(15),
+  reason: z.string().optional(),
+});
+
+apiRouter.post('/rates/:code/spread-rule', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    enforcePermission(ctx, 'rates.manage');
+    const { buyMarginPercent, sellMarginPercent, reason } = validateSchema(ApplySpreadRuleSchema, req.body);
+    const updated = await rateService.applySpreadRule(
+      req.params.code as any,
+      buyMarginPercent,
+      sellMarginPercent,
+      ctx,
+      reason
+    );
+    sendSuccess(res, updated, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
 apiRouter.get('/rates/history', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);

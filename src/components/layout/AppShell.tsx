@@ -27,14 +27,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onSelectTransactio
         <Topbar />
 
         {/* Dynamic Workspace Container */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50/75">
-          <div className="max-w-7xl mx-auto">{children}</div>
+        <main className="flex-1 overflow-y-auto p-2.5 sm:p-4 lg:p-6 bg-slate-50/75">
+          <div className="max-w-7xl mx-auto w-full">{children}</div>
         </main>
 
         {/* Operational Status Bar */}
-        <footer className="h-8 bg-slate-900 text-slate-400 border-t border-slate-800 px-4 flex items-center justify-between text-[11px] font-mono shrink-0 select-none">
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+        <footer className="min-h-8 py-1 bg-slate-900 text-slate-400 border-t border-slate-800 px-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px] font-mono shrink-0 select-none">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1 text-emerald-400 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>{t.online}</span>
             </div>
@@ -50,8 +50,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onSelectTransactio
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-slate-300">
-            <span className="text-slate-400">Developer:</span>
+          <div className="flex items-center gap-1.5 text-slate-300">
+            <span className="text-slate-400 hidden sm:inline">Developer:</span>
             <span className="text-emerald-400 font-semibold font-sans">Nasrat Khan</span>
             <span className="text-slate-600 hidden sm:inline">•</span>
             <a

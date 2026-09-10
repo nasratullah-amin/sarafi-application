@@ -12,6 +12,7 @@ import {
   LedgerEntry,
   CurrencyRateHistory,
   RateSource,
+  MarketReferenceQuote,
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -164,6 +165,52 @@ class SarafiApiService {
     } catch {
       return [...this.fallbackCurrencies];
     }
+  }
+
+  async getMarketReferenceQuotes(): Promise<MarketReferenceQuote[]> {
+    return await this.request<MarketReferenceQuote[]>('/rates/market-reference');
+  }
+
+  async syncMarketRates(): Promise<{
+    syncedAt: string;
+    quotes: MarketReferenceQuote[];
+    providerMeta: {
+      provider: string;
+      status: string;
+      lastSync: string | null;
+      ttlMinutes: number;
+      disclaimer: string;
+    };
+  }> {
+    return await this.request<{
+      syncedAt: string;
+      quotes: MarketReferenceQuote[];
+      providerMeta: {
+        provider: string;
+        status: string;
+        lastSync: string | null;
+        ttlMinutes: number;
+        disclaimer: string;
+      };
+    }>('/rates/sync-market', {
+      method: 'POST',
+    });
+  }
+
+  async applySpreadRule(
+    code: CurrencyCode,
+    buyMarginPercent: number,
+    sellMarginPercent: number,
+    reason?: string
+  ): Promise<CurrencyInfo> {
+    return await this.request<CurrencyInfo>(`/rates/${code}/spread-rule`, {
+      method: 'POST',
+      body: JSON.stringify({
+        buyMarginPercent,
+        sellMarginPercent,
+        reason,
+      }),
+    });
   }
 
   async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {

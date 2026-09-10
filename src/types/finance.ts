@@ -5,13 +5,41 @@ export type CurrencyCode = 'USD' | 'AFN' | 'EUR' | 'AED' | 'PKR' | 'GBP' | 'CNY'
 export type RateSource = 'MARKET_BENCHMARK' | 'CENTRAL_BANK' | 'MANUAL_DEALER' | 'BRANCH_APPROVED';
 export type RateStatus = 'LIVE' | 'STALE' | 'OFFLINE';
 
+export interface MarketReferenceQuote {
+  currencyCode: CurrencyCode;
+  pair: string;
+  referenceRate: number; // AFN per 1 unit of foreign currency
+  provider: string; // e.g. 'ExchangeRate-API Open Market Feed'
+  timestamp: string; // ISO
+  lastFetchedAt: string; // ISO
+  freshness: 'FRESH' | 'STALE' | 'UNAVAILABLE';
+  isVerified: boolean;
+  change24h?: number;
+  anomalyDetected?: boolean;
+  anomalyReason?: string;
+}
+
+export interface TransactionRateSnapshot {
+  appliedRate: number;
+  tradeMode?: 'BUY' | 'SELL';
+  referenceMarketRate?: number;
+  operationalBuyRate?: number;
+  operationalSellRate?: number;
+  rateSource: RateSource;
+  rateTimestamp: string;
+  rateFreshness: RateStatus;
+  spreadCaptured?: number;
+  fee?: number;
+  calculatedAt: string;
+}
+
 export interface CurrencyInfo {
   code: CurrencyCode;
   name: string;
   symbol: string;
   flag: string;
-  buyRate: number; // In base currency AFN
-  sellRate: number;
+  buyRate: number; // In base currency AFN (operational buy)
+  sellRate: number; // In base currency AFN (operational sell)
   midRate: number;
   spread: number;
   decimals: number;
@@ -24,6 +52,12 @@ export interface CurrencyInfo {
   version?: number;
   notes?: string;
   tolerancePct?: number;
+  referenceMarketRate?: number; // Verified benchmark reference from external market
+  referenceSource?: string;
+  referenceTimestamp?: string;
+  referenceFreshness?: RateStatus;
+  spreadAgainstMarket?: number;
+  anomalyDetected?: boolean;
 }
 
 export interface CurrencyRateHistory {
@@ -80,6 +114,7 @@ export interface Transaction {
   idempotencyKey: string;
   ledgerEntries?: LedgerEntry[];
   complianceVerified: boolean;
+  rateSnapshot?: TransactionRateSnapshot;
   metadata?: Record<string, string | number | boolean>;
 }
 

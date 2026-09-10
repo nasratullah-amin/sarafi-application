@@ -64,14 +64,30 @@ export function getCurrencySymbol(currency: CurrencyCode): string {
 /**
  * Safe financial arithmetic to avoid JS IEEE-754 precision issues
  */
-export function safeMultiply(a: number, b: number): number {
-  const factor = 10000;
-  return Math.round((a * factor) * (b * factor) / (factor * factor * 100)) / 100;
+export function safeMultiply(a: number, b: number, decimals: number = 2): number {
+  if (isNaN(a) || isNaN(b)) return 0;
+  const p = Math.pow(10, decimals);
+  return Math.round((a * b + Number.EPSILON) * p) / p;
 }
 
-export function safeDivide(a: number, b: number): number {
-  if (b === 0) return 0;
-  return Math.round((a / b) * 100) / 100;
+export function safeDivide(a: number, b: number, decimals: number = 2): number {
+  if (isNaN(a) || isNaN(b) || b === 0) return 0;
+  const p = Math.pow(10, decimals);
+  return Math.round((a / b + Number.EPSILON) * p) / p;
+}
+
+export function safeAdd(a: number, b: number, decimals: number = 2): number {
+  if (isNaN(a)) a = 0;
+  if (isNaN(b)) b = 0;
+  const p = Math.pow(10, decimals);
+  return Math.round(((a + b) + Number.EPSILON) * p) / p;
+}
+
+export function safeSub(a: number, b: number, decimals: number = 2): number {
+  if (isNaN(a)) a = 0;
+  if (isNaN(b)) b = 0;
+  const p = Math.pow(10, decimals);
+  return Math.round(((a - b) + Number.EPSILON) * p) / p;
 }
 
 /**

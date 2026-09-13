@@ -5,6 +5,7 @@ export type CurrencyCode = 'USD' | 'AFN' | 'EUR' | 'AED' | 'PKR' | 'GBP' | 'CNY'
 export type RateSource = 'MARKET_BENCHMARK' | 'CENTRAL_BANK' | 'MANUAL_DEALER' | 'BRANCH_APPROVED';
 export type RateStatus = 'LIVE' | 'STALE' | 'OFFLINE';
 
+<<<<<<< HEAD
 export interface MarketReferenceQuote {
   currencyCode: CurrencyCode;
   pair: string;
@@ -33,6 +34,8 @@ export interface TransactionRateSnapshot {
   calculatedAt: string;
 }
 
+=======
+>>>>>>> 19621d1 (updated5)
 export interface CurrencyInfo {
   code: CurrencyCode;
   name: string;
@@ -52,12 +55,15 @@ export interface CurrencyInfo {
   version?: number;
   notes?: string;
   tolerancePct?: number;
+<<<<<<< HEAD
   referenceMarketRate?: number; // Verified benchmark reference from external market
   referenceSource?: string;
   referenceTimestamp?: string;
   referenceFreshness?: RateStatus;
   spreadAgainstMarket?: number;
   anomalyDetected?: boolean;
+=======
+>>>>>>> 19621d1 (updated5)
 }
 
 export interface CurrencyRateHistory {

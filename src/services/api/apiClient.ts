@@ -12,7 +12,10 @@ import {
   LedgerEntry,
   CurrencyRateHistory,
   RateSource,
+<<<<<<< HEAD
   MarketReferenceQuote,
+=======
+>>>>>>> 19621d1 (updated5)
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -167,6 +170,7 @@ class SarafiApiService {
     }
   }
 
+<<<<<<< HEAD
   async getMarketReferenceQuotes(): Promise<MarketReferenceQuote[]> {
     return await this.request<MarketReferenceQuote[]>('/rates/market-reference');
   }
@@ -218,6 +222,13 @@ class SarafiApiService {
     return await this.request<CurrencyRateHistory[]>(`/rates/history${query}`);
   }
 
+=======
+  async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
+    const query = code ? `?code=${code}` : '';
+    return await this.request<CurrencyRateHistory[]>(`/rates/history${query}`);
+  }
+
+>>>>>>> 19621d1 (updated5)
   async updateRate(
     code: CurrencyCode,
     buyRate: number,

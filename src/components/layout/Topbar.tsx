@@ -31,6 +31,7 @@ export const Topbar: React.FC = () => {
   } = useApp();
 
   return (
+<<<<<<< HEAD
     <header className="h-14 sm:h-16 bg-white border-b border-slate-200 px-2.5 sm:px-5 flex items-center justify-between gap-1.5 sm:gap-4 shrink-0 z-10 shadow-2xs">
       {/* Left: Mobile Menu Toggle + Global Search */}
       <div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0 max-w-md">
@@ -38,6 +39,15 @@ export const Topbar: React.FC = () => {
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
           className="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+=======
+    <header className="h-16 bg-white border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-4 shrink-0 z-10 shadow-2xs">
+      {/* Left: Mobile Menu Toggle + Global Search */}
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+>>>>>>> 19621d1 (updated5)
           aria-label="Open Navigation Menu"
           title="Open Navigation Menu"
         >
@@ -47,11 +57,19 @@ export const Topbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsCommandPaletteOpen(true)}
+<<<<<<< HEAD
           className="w-full flex items-center justify-between px-2 sm:px-3 py-1.5 sm:py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-500 transition-colors shadow-2xs cursor-pointer text-left truncate"
         >
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" />
             <span className="font-normal text-slate-500 truncate text-[11px] sm:text-xs">{t.searchPlaceholder}</span>
+=======
+          className="w-full flex items-center justify-between px-2.5 sm:px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-500 transition-colors shadow-2xs cursor-pointer text-left"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <Search className="w-4 h-4 text-slate-400 shrink-0" />
+            <span className="font-normal text-slate-500 truncate">{t.searchPlaceholder}</span>
+>>>>>>> 19621d1 (updated5)
           </div>
           <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-500 bg-white border border-slate-200 rounded shadow-2xs ml-1">
             ⌘K

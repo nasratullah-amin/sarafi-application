@@ -4,6 +4,7 @@ import {
   History,
   Clock,
   AlertTriangle,
+<<<<<<< HEAD
   Building,
   RefreshCw,
   SlidersHorizontal,
@@ -22,6 +23,18 @@ import {
   RateSource,
   RateStatus,
 } from '../../types/finance';
+=======
+  CheckCircle2,
+  Building,
+  ArrowUpRight,
+  ArrowDownRight,
+  ShieldCheck,
+  RefreshCw,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { api } from '../../services/api/apiClient';
+import { CurrencyInfo, CurrencyRateHistory, RateSource, RateStatus } from '../../types/finance';
+>>>>>>> 19621d1 (updated5)
 import { formatRate } from '../../utils/formatters';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
@@ -33,6 +46,7 @@ export const RatesView: React.FC = () => {
   const [marketQuotes, setMarketQuotes] = useState<MarketReferenceQuote[]>([]);
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyInfo | null>(null);
 
+<<<<<<< HEAD
   // Syncing state
   const [isSyncing, setIsSyncing] = useState(false);
   const [providerMeta, setProviderMeta] = useState<{
@@ -45,6 +59,8 @@ export const RatesView: React.FC = () => {
     lastSync: null,
   });
 
+=======
+>>>>>>> 19621d1 (updated5)
   // Rate edit modal state
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editBuyRate, setEditBuyRate] = useState('');
@@ -54,6 +70,7 @@ export const RatesView: React.FC = () => {
   const [editDuration, setEditDuration] = useState('4_hours');
   const [isUpdating, setIsUpdating] = useState(false);
 
+<<<<<<< HEAD
   // Spread Rule Modal State
   const [isSpreadRuleModalOpen, setIsSpreadRuleModalOpen] = useState(false);
   const [ruleBuyMargin, setRuleBuyMargin] = useState('0.40');
@@ -61,6 +78,8 @@ export const RatesView: React.FC = () => {
   const [ruleReason, setRuleReason] = useState('');
   const [isApplyingRule, setIsApplyingRule] = useState(false);
 
+=======
+>>>>>>> 19621d1 (updated5)
   // Rate history drawer state
   const [isHistoryDrawerOpen, setIsHistoryDrawerOpen] = useState(false);
   const [rateHistoryList, setRateHistoryList] = useState<CurrencyRateHistory[]>([]);
@@ -69,6 +88,7 @@ export const RatesView: React.FC = () => {
 
   const loadData = async () => {
     try {
+<<<<<<< HEAD
       const [currData, quotesData] = await Promise.all([
         api.getCurrencies(),
         api.getMarketReferenceQuotes().catch(() => []),
@@ -77,6 +97,12 @@ export const RatesView: React.FC = () => {
       setMarketQuotes(quotesData);
     } catch {
       // Handled via client fallbacks
+=======
+      const data = await api.getCurrencies();
+      setCurrencies(data);
+    } catch {
+      // fallback in api client
+>>>>>>> 19621d1 (updated5)
     }
   };
 
@@ -122,6 +148,7 @@ export const RatesView: React.FC = () => {
     setIsEditModalOpen(true);
   };
 
+<<<<<<< HEAD
   const handleOpenSpreadRule = (c: CurrencyInfo) => {
     setSelectedCurrency(c);
     setRuleBuyMargin('0.40');
@@ -130,6 +157,8 @@ export const RatesView: React.FC = () => {
     setIsSpreadRuleModalOpen(true);
   };
 
+=======
+>>>>>>> 19621d1 (updated5)
   const handleOpenHistory = async (c?: CurrencyInfo) => {
     const code = c ? c.code : '';
     setHistoryCurrencyCode(code);
@@ -184,6 +213,19 @@ export const RatesView: React.FC = () => {
       effectiveUntilISO = eod.toISOString();
     }
 
+    // Calculate effectiveUntil ISO
+    let effectiveUntilISO: string | undefined;
+    const now = new Date();
+    if (editDuration === '1_hour') {
+      effectiveUntilISO = new Date(now.getTime() + 60 * 60 * 1000).toISOString();
+    } else if (editDuration === '4_hours') {
+      effectiveUntilISO = new Date(now.getTime() + 4 * 60 * 60 * 1000).toISOString();
+    } else if (editDuration === 'eod') {
+      const eod = new Date();
+      eod.setHours(23, 59, 59, 999);
+      effectiveUntilISO = eod.toISOString();
+    }
+
     setIsUpdating(true);
     try {
       await api.updateCurrencyRate(
@@ -193,7 +235,11 @@ export const RatesView: React.FC = () => {
         currentUser.fullName,
         {
           source: editSource,
+<<<<<<< HEAD
           reason: editReason.trim() || 'Scheduled dealer market rate fixing',
+=======
+          reason: editReason.trim() || 'Scheduled market benchmark rate fixing',
+>>>>>>> 19621d1 (updated5)
           effectiveUntil: effectiveUntilISO,
         }
       );
@@ -217,6 +263,7 @@ export const RatesView: React.FC = () => {
     }
   };
 
+<<<<<<< HEAD
   const handleApplySpreadRule = async () => {
     if (!selectedCurrency) return;
     const buyMargin = parseFloat(ruleBuyMargin);
@@ -259,6 +306,8 @@ export const RatesView: React.FC = () => {
     }
   };
 
+=======
+>>>>>>> 19621d1 (updated5)
   const renderStatusBadge = (status?: RateStatus) => {
     if (status === 'LIVE' || !status) {
       return (
@@ -294,7 +343,11 @@ export const RatesView: React.FC = () => {
         );
       case 'MARKET_BENCHMARK':
         return (
+<<<<<<< HEAD
           <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+=======
+          <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">
+>>>>>>> 19621d1 (updated5)
             {t.sourceMarket}
           </span>
         );
@@ -333,6 +386,7 @@ export const RatesView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
+<<<<<<< HEAD
           {canEditRates && (
             <Button
               variant="primary"
@@ -346,6 +400,8 @@ export const RatesView: React.FC = () => {
             </Button>
           )}
 
+=======
+>>>>>>> 19621d1 (updated5)
           <Button
             variant="outline"
             size="sm"
@@ -371,6 +427,7 @@ export const RatesView: React.FC = () => {
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Verified Reference Benchmark Information Bar */}
       <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs space-y-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
@@ -523,20 +580,33 @@ export const RatesView: React.FC = () => {
       {/* DESKTOP TABLE VIEW (For large viewports >= 1024px) */}
       <div className="hidden lg:block bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs font-mono">
+=======
+      {/* Responsive Rates Grid / Table */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
+        <table className="w-full text-left border-collapse text-xs font-mono min-w-[700px]">
+>>>>>>> 19621d1 (updated5)
           <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px]">
             <tr>
               <th className="py-3 px-4 font-bold font-sans">{t.currency}</th>
               <th className="py-3 px-4 font-bold font-sans">{t.rateStatus}</th>
+<<<<<<< HEAD
               <th className="py-3 px-4 font-bold text-right">{t.marketReference} (AFN)</th>
               <th className="py-3 px-4 font-bold text-right">{t.buyCurrency} (AFN)</th>
               <th className="py-3 px-4 font-bold text-right">{t.sellCurrency} (AFN)</th>
               <th className="py-3 px-4 font-bold text-right">{t.rateSpread}</th>
+=======
+              <th className="py-3 px-4 font-bold text-right">{t.buyCurrency} (AFN)</th>
+              <th className="py-3 px-4 font-bold text-right">{t.sellCurrency} (AFN)</th>
+              <th className="py-3 px-4 font-bold text-right">{t.rateSpread}</th>
+              <th className="py-3 px-4 font-bold text-right">{t.rateMid}</th>
+>>>>>>> 19621d1 (updated5)
               <th className="py-3 px-4 font-bold font-sans">{t.rateSource}</th>
               <th className="py-3 px-4 font-bold text-right font-sans">{t.date}</th>
               <th className="py-3 px-4 font-bold text-center font-sans">{t.actions}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
+<<<<<<< HEAD
             {activeCurrencies.map(curr => {
               const spread = Math.max(0, curr.sellRate - curr.buyRate);
               const midRate = (curr.sellRate + curr.buyRate) / 2;
@@ -552,6 +622,26 @@ export const RatesView: React.FC = () => {
                         <div className="font-mono font-black text-sm flex items-center gap-1.5">
                           <span>{curr.code}</span>
                           <span className="text-slate-400 text-xs font-normal">/ AFN</span>
+=======
+            {currencies
+              .filter(c => c.code !== 'AFN')
+              .map(curr => {
+                const spread = Math.max(0, curr.sellRate - curr.buyRate);
+                const midRate = (curr.sellRate + curr.buyRate) / 2;
+                const spreadPercent = midRate > 0 ? ((spread / midRate) * 100).toFixed(2) : '0.00';
+
+                return (
+                  <tr key={curr.code} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="py-3.5 px-4 font-sans font-bold text-slate-950">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl shrink-0">{curr.flag}</span>
+                        <div>
+                          <div className="font-mono font-black text-sm flex items-center gap-1.5">
+                            <span>{curr.code}</span>
+                            <span className="text-slate-400 text-xs font-normal">/ AFN</span>
+                          </div>
+                          <span className="text-[11px] text-slate-500 block font-normal">{curr.name}</span>
+>>>>>>> 19621d1 (updated5)
                         </div>
                         <span className="text-[11px] text-slate-500 block font-normal">{curr.name}</span>
                       </div>
@@ -592,6 +682,7 @@ export const RatesView: React.FC = () => {
                       <div className="text-[10px] text-amber-600">
                         {t.effectiveUntil}: {new Date(curr.effectiveUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </div>
+<<<<<<< HEAD
                     )}
                   </td>
 
@@ -599,6 +690,47 @@ export const RatesView: React.FC = () => {
                     <div className="flex items-center justify-center gap-1.5">
                       {canEditRates && (
                         <>
+=======
+                    </td>
+
+                    <td className="py-3.5 px-4">
+                      {renderStatusBadge(curr.status)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right font-black text-sm text-emerald-700">
+                      {formatRate(curr.buyRate)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right font-black text-sm text-blue-700">
+                      {formatRate(curr.sellRate)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right">
+                      <div className="font-bold text-slate-900">{spread.toFixed(4)} AFN</div>
+                      <span className="text-[10px] text-slate-400 font-normal">{spreadPercent}% margin</span>
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right text-slate-600 font-bold">
+                      {formatRate(midRate)}
+                    </td>
+
+                    <td className="py-3.5 px-4">
+                      {renderSourceBadge(curr.source)}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-right text-slate-500 text-[11px] font-sans">
+                      <div>{curr.lastUpdated}</div>
+                      {curr.effectiveUntil && (
+                        <div className="text-[10px] text-amber-600">
+                          {t.effectiveUntil}: {new Date(curr.effectiveUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </div>
+                      )}
+                    </td>
+
+                    <td className="py-3.5 px-4 text-center font-sans">
+                      <div className="flex items-center justify-center gap-1.5">
+                        {canEditRates && (
+>>>>>>> 19621d1 (updated5)
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(curr)}
@@ -606,6 +738,7 @@ export const RatesView: React.FC = () => {
                           >
                             {t.editRate}
                           </button>
+<<<<<<< HEAD
                           <button
                             type="button"
                             onClick={() => handleOpenSpreadRule(curr)}
@@ -629,6 +762,22 @@ export const RatesView: React.FC = () => {
                 </tr>
               );
             })}
+=======
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleOpenHistory(curr)}
+                          title="View Rate History"
+                          className="p-1 rounded text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                        >
+                          <History className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+>>>>>>> 19621d1 (updated5)
           </tbody>
         </table>
       </div>
@@ -639,6 +788,7 @@ export const RatesView: React.FC = () => {
           isOpen={isEditModalOpen}
           onClose={() => setIsEditModalOpen(false)}
           title={`${t.editRate}: ${selectedCurrency.code} / AFN`}
+<<<<<<< HEAD
           subtitle="Authoritative market rate broadcast. Changes immediately update the trading terminal and vault revaluation."
           maxWidth="md"
         >
@@ -650,6 +800,52 @@ export const RatesView: React.FC = () => {
                 <span className="text-blue-700 text-[11px]">
                   {selectedCurrency.referenceSource || 'Open Exchange Rates / Sarai Shahzada'}
                 </span>
+=======
+          subtitle="Authoritative market rate broadcast. Changes immediately affect live quotes and cashbox valuation."
+          maxWidth="md"
+        >
+          <div className="space-y-4 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1 font-sans">
+                  {t.buyCurrency} (Customer sells to Cashier)
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  value={editBuyRate}
+                  onChange={e => setEditBuyRate(e.target.value)}
+                  className="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-bold bg-white outline-none focus:border-slate-900"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1 font-sans">
+                  {t.sellCurrency} (Customer buys from Cashier)
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  value={editSellRate}
+                  onChange={e => setEditSellRate(e.target.value)}
+                  className="w-full p-2.5 border border-slate-300 rounded-lg text-sm font-bold bg-white outline-none focus:border-slate-900"
+                />
+              </div>
+            </div>
+
+            {/* Projected Margin Box */}
+            {editBuyRate && editSellRate && (
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-xs">
+                <span className="font-sans text-slate-600 font-medium">Projected Spread & Mid Rate:</span>
+                <div className="text-right">
+                  <span className="font-black text-slate-900">
+                    {(parseFloat(editSellRate) - parseFloat(editBuyRate)).toFixed(4)} AFN
+                  </span>
+                  <span className="text-slate-400 font-normal block text-[10px]">
+                    Mid: {((parseFloat(editSellRate) + parseFloat(editBuyRate)) / 2).toFixed(4)} AFN
+                  </span>
+                </div>
+>>>>>>> 19621d1 (updated5)
               </div>
               <span className="font-mono font-black text-base text-blue-950">
                 {formatRate(selectedCurrency.referenceMarketRate || selectedCurrency.midRate)} AFN
@@ -710,7 +906,11 @@ export const RatesView: React.FC = () => {
                   onChange={e => setEditSource(e.target.value as RateSource)}
                   className="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-white outline-none font-medium"
                 >
+<<<<<<< HEAD
                   <option value="MARKET_BENCHMARK">{t.sourceMarket} (Sarai Shahzada / OER)</option>
+=======
+                  <option value="MARKET_BENCHMARK">{t.sourceMarket} (Sarai Shahzada)</option>
+>>>>>>> 19621d1 (updated5)
                   <option value="CENTRAL_BANK">{t.sourceCentralBank}</option>
                   <option value="MANUAL_DEALER">{t.sourceDealer}</option>
                   <option value="BRANCH_APPROVED">{t.sourceBranch}</option>
@@ -726,7 +926,11 @@ export const RatesView: React.FC = () => {
                   onChange={e => setEditDuration(e.target.value)}
                   className="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-white outline-none font-medium"
                 >
+<<<<<<< HEAD
                   <option value="1_hour">1 Hour (High Volatility Session)</option>
+=======
+                  <option value="1_hour">1 Hour (High Volatility)</option>
+>>>>>>> 19621d1 (updated5)
                   <option value="4_hours">4 Hours (Standard Session)</option>
                   <option value="eod">End of Day (Trading Close)</option>
                 </select>
@@ -740,7 +944,11 @@ export const RatesView: React.FC = () => {
               </label>
               <input
                 type="text"
+<<<<<<< HEAD
                 placeholder="e.g. Shahzada Sarai auction morning session fixing"
+=======
+                placeholder="e.g. Shahzada Sarai auction morning index adjust"
+>>>>>>> 19621d1 (updated5)
                 value={editReason}
                 onChange={e => setEditReason(e.target.value)}
                 className="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-white outline-none focus:border-slate-900"
@@ -770,6 +978,7 @@ export const RatesView: React.FC = () => {
         </Modal>
       )}
 
+<<<<<<< HEAD
       {/* Spread Rule Application Modal */}
       {selectedCurrency && (
         <Modal
@@ -895,6 +1104,8 @@ export const RatesView: React.FC = () => {
         </Modal>
       )}
 
+=======
+>>>>>>> 19621d1 (updated5)
       {/* Rate Audit History Drawer */}
       <Drawer
         isOpen={isHistoryDrawerOpen}
@@ -903,7 +1114,11 @@ export const RatesView: React.FC = () => {
         subtitle="Complete audit trail of foreign exchange rate changes, market benchmarks, and operator fixings"
         width="lg"
       >
+<<<<<<< HEAD
         <div className="p-4 sm:p-6 space-y-4">
+=======
+        <div className="p-6 space-y-4">
+>>>>>>> 19621d1 (updated5)
           {isLoadingHistory ? (
             <div className="py-12 text-center text-slate-400 font-mono text-xs flex items-center justify-center gap-2">
               <RefreshCw className="w-4 h-4 animate-spin text-emerald-600" />
@@ -922,9 +1137,15 @@ export const RatesView: React.FC = () => {
                 return (
                   <div
                     key={record.id}
+<<<<<<< HEAD
                     className="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2.5 text-xs font-mono"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
+=======
+                    className="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2.5 text-xs font-mono"
+                  >
+                    <div className="flex items-center justify-between">
+>>>>>>> 19621d1 (updated5)
                       <div className="flex items-center gap-2">
                         <span className="font-sans font-black text-slate-900 text-sm">
                           {record.currencyCode} / AFN
@@ -936,7 +1157,11 @@ export const RatesView: React.FC = () => {
                       </span>
                     </div>
 
+<<<<<<< HEAD
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 sm:p-3 bg-slate-50 rounded-lg">
+=======
+                    <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg">
+>>>>>>> 19621d1 (updated5)
                       <div>
                         <span className="text-[10px] text-slate-500 block font-sans uppercase">
                           Buy Rate (AFN)
@@ -982,14 +1207,24 @@ export const RatesView: React.FC = () => {
                       </div>
                     </div>
 
+<<<<<<< HEAD
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] font-sans text-slate-600 pt-1 border-t border-slate-100">
+=======
+                    <div className="flex items-center justify-between text-[11px] font-sans text-slate-600 pt-1 border-t border-slate-100">
+>>>>>>> 19621d1 (updated5)
                       <div>
                         <span className="text-slate-400 mr-1">{t.rateReason}:</span>
                         <span className="font-medium text-slate-800">{record.reason}</span>
                       </div>
+<<<<<<< HEAD
                       <div className="text-left sm:text-right text-slate-400">
                         <span>By: </span>
                         <span className="font-semibold text-slate-700">{record.actor || 'Chief Dealer'}</span>
+=======
+                      <div className="text-right text-slate-400">
+                        <span>By: </span>
+                        <span className="font-semibold text-slate-700">{record.updatedBy}</span>
+>>>>>>> 19621d1 (updated5)
                       </div>
                     </div>
                   </div>

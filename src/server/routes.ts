@@ -101,6 +101,7 @@ apiRouter.get('/rates', async (req, res, next) => {
   }
 });
 
+<<<<<<< HEAD
 apiRouter.get('/rates/market-reference', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);
@@ -146,6 +147,8 @@ apiRouter.post('/rates/:code/spread-rule', async (req, res, next) => {
   }
 });
 
+=======
+>>>>>>> 19621d1 (updated5)
 apiRouter.get('/rates/history', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);

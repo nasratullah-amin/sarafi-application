@@ -20,7 +20,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
   remittance,
   onPayoutSuccess,
 }) => {
-  const { currentUser, addToast } = useApp();
+  const { currentUser, addToast, t, isRTL } = useApp();
   const [receiverIdInput, setReceiverIdInput] = useState('');
   const [fatherNameVerification, setFatherNameVerification] = useState('');
   const [secretCodeInput, setSecretCodeInput] = useState('');
@@ -78,7 +78,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Hawala Payout Verification: ${remittance.hawalaCode}`}
+      title={`${t.payoutHawala}: ${remittance.hawalaCode}`}
       subtitle="Verify claimant identification and authorize physical cash disbursement"
       maxWidth="lg"
     >
@@ -86,15 +86,15 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
         {/* Hawala Summary Card */}
         <div className="grid grid-cols-2 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-mono">
           <div>
-            <span className="text-slate-400 text-[10px] block font-sans uppercase">Expected Receiver</span>
+            <span className="text-slate-400 text-[10px] block font-sans uppercase">{t.receiverName}</span>
             <span className="font-bold text-slate-900 text-sm">{remittance.receiverName}</span>
             <div className="text-[11px] text-slate-500 font-sans">
-              Father: {remittance.receiverFatherName || 'Documented'} • Tel: {remittance.receiverPhone}
+              {t.fatherName}: {remittance.receiverFatherName || 'Documented'} • Tel: {remittance.receiverPhone}
             </div>
           </div>
 
-          <div className="text-right">
-            <span className="text-slate-400 text-[10px] block font-sans uppercase">Disbursement Amount</span>
+          <div className="text-right rtl:text-left">
+            <span className="text-slate-400 text-[10px] block font-sans uppercase">{t.payoutAmount}</span>
             <span className="font-black text-emerald-700 text-base">
               {formatAmount(remittance.payoutAmount, remittance.payoutCurrency)} {remittance.payoutCurrency}
             </span>
@@ -114,7 +114,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                * Claimant Tazkira / National ID Number:
+                * Claimant Tazkira / National ID:
               </label>
               <input
                 type="text"
@@ -127,7 +127,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
 
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                * Father Name on ID:
+                * {t.fatherName}:
               </label>
               <input
                 type="text"
@@ -141,16 +141,16 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
 
           <div>
             <label className="text-[11px] font-bold text-slate-700 block mb-1">
-              * Secret Payout PIN / Counter-Code:
+              * {t.secretCode}:
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" />
+              <KeyRound className="w-4 h-4 text-slate-400 absolute ltr:left-2.5 rtl:right-2.5 top-2.5" />
               <input
                 type="password"
-                placeholder="Secret code given to sender..."
+                placeholder={t.secretCode}
                 value={secretCodeInput}
                 onChange={e => setSecretCodeInput(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-xs font-mono tracking-widest outline-none focus:border-slate-900 bg-white"
+                className="w-full ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3 py-2 border border-slate-300 rounded-lg text-xs font-mono tracking-widest outline-none focus:border-slate-900 bg-white"
               />
             </div>
           </div>
@@ -172,7 +172,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
             onClick={onClose}
             disabled={isProcessing}
           >
-            Cancel
+            {t.cancel}
           </Button>
           <Button
             variant="primary"
@@ -180,9 +180,9 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
             onClick={handleExecutePayout}
             isLoading={isProcessing}
             leftIcon={<CheckCircle2 className="w-4 h-4" />}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
           >
-            Confirm Identity &amp; Disburse Cash
+            {t.confirm}
           </Button>
         </div>
       </div>

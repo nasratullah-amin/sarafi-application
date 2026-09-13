@@ -12,10 +12,8 @@ import {
   LedgerEntry,
   CurrencyRateHistory,
   RateSource,
-<<<<<<< HEAD
   MarketReferenceQuote,
-=======
->>>>>>> 19621d1 (updated5)
+  MarketRateObservation,
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -170,9 +168,27 @@ class SarafiApiService {
     }
   }
 
-<<<<<<< HEAD
   async getMarketReferenceQuotes(): Promise<MarketReferenceQuote[]> {
     return await this.request<MarketReferenceQuote[]>('/rates/market-reference');
+  }
+
+  async getRateObservations(pair = 'USD/AFN', range = '1D'): Promise<MarketRateObservation[]> {
+    return await this.request<MarketRateObservation[]>(`/rates/observations?pair=${encodeURIComponent(pair)}&range=${encodeURIComponent(range)}`);
+  }
+
+  async getAllRateObservations(range = '1D'): Promise<Record<string, MarketRateObservation[]>> {
+    return await this.request<Record<string, MarketRateObservation[]>>(`/rates/all-observations?range=${encodeURIComponent(range)}`);
+  }
+
+  async getProviderMetadata(): Promise<{
+    provider: string;
+    status: 'ACTIVE' | 'DEGRADED' | 'UNAVAILABLE';
+    lastSync: string | null;
+    ttlMinutes: number;
+    disclaimer: string;
+    totalObservationsCount: number;
+  }> {
+    return await this.request('/rates/provider-metadata');
   }
 
   async syncMarketRates(): Promise<{
@@ -222,13 +238,6 @@ class SarafiApiService {
     return await this.request<CurrencyRateHistory[]>(`/rates/history${query}`);
   }
 
-=======
-  async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
-    const query = code ? `?code=${code}` : '';
-    return await this.request<CurrencyRateHistory[]>(`/rates/history${query}`);
-  }
-
->>>>>>> 19621d1 (updated5)
   async updateRate(
     code: CurrencyCode,
     buyRate: number,

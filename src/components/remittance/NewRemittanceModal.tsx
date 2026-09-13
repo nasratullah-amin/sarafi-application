@@ -18,7 +18,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const { currentBranch, currentUser, addToast } = useApp();
+  const { currentBranch, currentUser, addToast, t, isRTL } = useApp();
 
   // Sender details
   const [senderName, setSenderName] = useState('');
@@ -121,7 +121,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Issue New Hawala Remittance"
+      title={t.newRemittance}
       subtitle="Complete sender KYC, receiver credentials, and corridor routing"
       maxWidth="xl"
     >
@@ -142,15 +142,15 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
           <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
             <div className="text-[11px] font-bold text-slate-800 uppercase flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-slate-500" />
-              <span>Sender (KYC Verified)</span>
+              <span>{t.senderName} (KYC)</span>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Sender Full Name *</label>
+              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.senderName} *</label>
               <input
                 type="text"
                 required
-                placeholder="E.g., Mohammad Omar Farooq"
+                placeholder="Mohammad Omar"
                 value={senderName}
                 onChange={e => setSenderName(e.target.value)}
                 className="w-full p-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-slate-900 text-xs"
@@ -159,7 +159,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Phone Number *</label>
+                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.senderPhone} *</label>
                 <input
                   type="text"
                   required
@@ -186,15 +186,15 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
           <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
             <div className="text-[11px] font-bold text-slate-800 uppercase flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-slate-500" />
-              <span>Beneficiary / Receiver</span>
+              <span>{t.receiverName}</span>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Receiver Full Name *</label>
+              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.receiverName} *</label>
               <input
                 type="text"
                 required
-                placeholder="E.g., Tariq Barekzai"
+                placeholder="Tariq Barekzai"
                 value={receiverName}
                 onChange={e => setReceiverName(e.target.value)}
                 className="w-full p-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-slate-900 text-xs"
@@ -203,17 +203,17 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Father Name</label>
+                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.fatherName}</label>
                 <input
                   type="text"
-                  placeholder="Father's full name"
+                  placeholder={t.fatherName}
                   value={receiverFatherName}
                   onChange={e => setReceiverFatherName(e.target.value)}
                   className="w-full p-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-slate-900 text-xs"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Phone Number *</label>
+                <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.receiverPhone} *</label>
                 <input
                   type="text"
                   required
@@ -231,12 +231,12 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
         <div className="p-3.5 bg-white border border-slate-200 rounded-xl space-y-2.5">
           <div className="text-[11px] font-bold text-slate-800 uppercase flex items-center gap-1.5">
             <Building className="w-3.5 h-3.5 text-slate-500" />
-            <span>Destination Clearing Corridor</span>
+            <span>{t.destination}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Destination City</label>
+              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.destination}</label>
               <select
                 value={destinationCity}
                 onChange={e => setDestinationCity(e.target.value)}
@@ -252,7 +252,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">Partner Agent / Payout Office</label>
+              <label className="text-[10px] font-bold text-slate-600 block mb-0.5">{t.agents} / Payout Office</label>
               <input
                 type="text"
                 value={destinationAgent}
@@ -265,11 +265,11 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
 
         {/* Financial Flow & Conversion */}
         <div className="p-4 bg-slate-900 text-white rounded-xl space-y-3 font-mono">
-          <div className="text-xs text-slate-400 font-bold uppercase">Transaction Economics</div>
+          <div className="text-xs text-slate-400 font-bold uppercase">{t.exchange} &amp; {t.amount}</div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
-              <label className="text-[10px] text-slate-400 block mb-0.5">Sent Amount</label>
+              <label className="text-[10px] text-slate-400 block mb-0.5">{t.sendAmount}</label>
               <div className="flex gap-1">
                 <input
                   type="number"
@@ -293,7 +293,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[10px] text-slate-400 block mb-0.5">Corridor Rate</label>
+              <label className="text-[10px] text-slate-400 block mb-0.5">{t.rate}</label>
               <input
                 type="number"
                 step="any"
@@ -304,7 +304,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[10px] text-slate-400 block mb-0.5">Commission Fee</label>
+              <label className="text-[10px] text-slate-400 block mb-0.5">{t.fee}</label>
               <input
                 type="number"
                 step="any"
@@ -315,7 +315,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
             </div>
 
             <div>
-              <label className="text-[10px] text-emerald-400 block mb-0.5">Beneficiary Receives</label>
+              <label className="text-[10px] text-emerald-400 block mb-0.5">{t.payoutAmount}</label>
               <div className="text-base font-black text-emerald-400 p-2 bg-slate-800/80 rounded-lg border border-slate-700">
                 {formatAmount(calculatedPayout, payoutCurrency)} {payoutCurrency}
               </div>
@@ -326,7 +326,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
         {/* Action Buttons */}
         <div className="flex items-center justify-between pt-3 border-t border-slate-200">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-slate-500">Security PIN:</span>
+            <span className="text-[11px] font-mono text-slate-500">{t.secretCode}:</span>
             <input
               type="text"
               value={secretCode}
@@ -343,7 +343,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
               onClick={onClose}
               disabled={isSubmitting}
             >
-              Cancel
+              {t.cancel}
             </Button>
             <Button
               type="submit"
@@ -351,9 +351,9 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
               size="sm"
               isLoading={isSubmitting}
               leftIcon={<Send className="w-3.5 h-3.5" />}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
             >
-              {isHighValue ? 'Submit for Manager Approval' : 'Authorize & Issue Hawala'}
+              {isHighValue ? 'Submit for Manager Approval' : t.confirm}
             </Button>
           </div>
         </div>

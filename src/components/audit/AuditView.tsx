@@ -11,7 +11,7 @@ import { formatDateTime } from '../../utils/formatters';
 import { Button } from '../common/Button';
 
 export const AuditView: React.FC = () => {
-  const { addToast } = useApp();
+  const { addToast, t, isRTL } = useApp();
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -33,7 +33,7 @@ export const AuditView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-slate-900" />
-            <span>Authoritative Audit &amp; Compliance Trail</span>
+            <span>{t.navAudit}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Immutable log of every user action, rate change, reversal, cashbox variance, and approval event
@@ -53,7 +53,7 @@ export const AuditView: React.FC = () => {
             }}
             leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            Export Compliance Bundle
+            Export
           </Button>
         </div>
       </div>
@@ -61,28 +61,28 @@ export const AuditView: React.FC = () => {
       {/* Search Bar */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 absolute ltr:left-3 rtl:right-3 top-2.5" />
           <input
             type="text"
-            placeholder="Search action, actor, entity ID..."
+            placeholder={`${t.searchPlaceholder}...`}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
+            className="w-full ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
           />
         </div>
       </div>
 
       {/* Logs Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-        <table className="w-full text-left border-collapse text-xs font-mono">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
+        <table className="w-full text-left rtl:text-right border-collapse text-xs font-mono">
           <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px]">
             <tr>
-              <th className="py-3 px-4 font-bold font-sans">TIMESTAMP</th>
-              <th className="py-3 px-4 font-bold font-sans">ACTOR / OPERATOR</th>
-              <th className="py-3 px-4 font-bold font-sans">ACTION</th>
-              <th className="py-3 px-4 font-bold font-sans">TARGET ENTITY</th>
-              <th className="py-3 px-4 font-bold font-sans">DETAILS &amp; REASON</th>
-              <th className="py-3 px-4 font-bold font-sans text-right">IP ADDRESS</th>
+              <th className="py-3 px-4 font-bold font-sans">{t.dateTime}</th>
+              <th className="py-3 px-4 font-bold font-sans">{t.cashier}</th>
+              <th className="py-3 px-4 font-bold font-sans">{t.type}</th>
+              <th className="py-3 px-4 font-bold font-sans">{t.reference}</th>
+              <th className="py-3 px-4 font-bold font-sans">{t.notes}</th>
+              <th className="py-3 px-4 font-bold font-sans text-right rtl:text-left">IP</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -101,7 +101,7 @@ export const AuditView: React.FC = () => {
                 <td className="py-3 px-4 font-sans text-slate-700 max-w-md truncate">
                   {log.details}
                 </td>
-                <td className="py-3 px-4 text-right text-slate-400">{log.ipAddress}</td>
+                <td className="py-3 px-4 text-right rtl:text-left text-slate-400">{log.ipAddress}</td>
               </tr>
             ))}
           </tbody>

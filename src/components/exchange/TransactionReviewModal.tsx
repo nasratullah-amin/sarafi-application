@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, Check, Lock } from 'lucide-react';
 import { ExchangeRequest } from '../../services/api/apiClient';
 import { formatAmount, formatRate } from '../../utils/formatters';
 import { Button } from '../common/Button';
+import { useApp } from '../../context/AppContext';
 
 interface TransactionReviewModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
   onConfirm,
   isProcessing,
 }) => {
+  const { t, isRTL } = useApp();
   const [hasConfirmedAwareness, setHasConfirmedAwareness] = useState(false);
 
   if (!isOpen) return null;
@@ -33,7 +35,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
           </div>
           <div>
             <h3 className="text-sm font-bold text-amber-950 uppercase tracking-wide">
-              Financial Commitment Authorization
+              {t.reviewTransaction}
             </h3>
             <p className="text-xs text-amber-800 mt-0.5">
               You are about to commit an authoritative currency exchange.
@@ -46,11 +48,11 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
           {/* Customer & Operator Meta */}
           <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
             <div>
-              <span className="text-slate-500 font-medium">Customer:</span>
+              <span className="text-slate-500 font-medium">{t.customer}:</span>
               <div className="font-bold text-slate-900 text-sm">{request.customerName}</div>
             </div>
             <div>
-              <span className="text-slate-500 font-medium">Operator / Teller:</span>
+              <span className="text-slate-500 font-medium">{t.cashier}:</span>
               <div className="font-bold text-slate-900 text-sm">{request.operatorName}</div>
             </div>
             <div>
@@ -58,7 +60,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
               <div className="font-semibold text-slate-800">{request.branchName}</div>
             </div>
             <div>
-              <span className="text-slate-500 font-medium">Payment Mode:</span>
+              <span className="text-slate-500 font-medium">{t.type}:</span>
               <div className="font-semibold text-slate-800 uppercase font-mono">{request.paymentMethod}</div>
             </div>
           </div>
@@ -67,14 +69,14 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
           <div className="border border-slate-200 rounded-lg p-4 space-y-3 bg-white">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase text-slate-500">Tendered (Inflow)</span>
+                <span className="text-[11px] font-bold uppercase text-slate-500">{t.give}</span>
                 <div className="text-lg font-black font-mono text-slate-900">
                   {formatAmount(request.sourceAmount, request.sourceCurrency)} {request.sourceCurrency}
                 </div>
               </div>
-              <ArrowRight className="w-5 h-5 text-slate-400" />
-              <div className="text-right">
-                <span className="text-[11px] font-bold uppercase text-slate-500">Customer Receives (Outflow)</span>
+              <ArrowRight className="w-5 h-5 text-slate-400 rtl:rotate-180" />
+              <div className="text-right rtl:text-left">
+                <span className="text-[11px] font-bold uppercase text-slate-500">{t.receive}</span>
                 <div className="text-lg font-black font-mono text-emerald-700">
                   {formatAmount(request.destinationAmount, request.destinationCurrency)} {request.destinationCurrency}
                 </div>
@@ -82,14 +84,14 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-slate-600 font-mono">
-              <span>Execution Exchange Rate:</span>
+              <span>{t.appliedRate}:</span>
               <span className="font-bold text-slate-900">
                 1 {request.sourceCurrency} = {formatRate(request.rate)} {request.destinationCurrency}
               </span>
             </div>
 
             <div className="flex items-center justify-between text-slate-600 font-mono">
-              <span>Operational Fee:</span>
+              <span>{t.fee}:</span>
               <span className="font-bold text-slate-900">
                 {formatAmount(request.fee, request.feeCurrency)} {request.feeCurrency}
               </span>
@@ -126,7 +128,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             disabled={isProcessing}
             size="md"
           >
-            Cancel / Edit
+            {t.cancel}
           </Button>
 
           <Button
@@ -136,9 +138,9 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             isLoading={isProcessing}
             leftIcon={<Check className="w-4 h-4" />}
             size="md"
-            className="bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 text-white font-bold"
+            className="bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 text-white font-bold cursor-pointer"
           >
-            {isProcessing ? 'Locking Ledger...' : 'Commit & Print Voucher'}
+            {isProcessing ? 'Locking Ledger...' : t.confirm}
           </Button>
         </div>
       </div>

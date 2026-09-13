@@ -6,7 +6,7 @@ import { api } from '../../services/api/apiClient';
 import { SystemNotification } from '../../types/finance';
 
 export const NotificationDrawer: React.FC = () => {
-  const { isNotificationsOpen, setIsNotificationsOpen, setActiveNav } = useApp();
+  const { isNotificationsOpen, setIsNotificationsOpen, setActiveNav, t, isRTL } = useApp();
   const [notifications, setNotifications] = useState<SystemNotification[]>([]);
   const [filterCategory, setFilterCategory] = useState<string>('all');
 
@@ -56,7 +56,7 @@ export const NotificationDrawer: React.FC = () => {
     <Drawer
       isOpen={isNotificationsOpen}
       onClose={() => setIsNotificationsOpen(false)}
-      title="Operational Notifications"
+      title={t.notifications}
       subtitle="Critical approvals, cash variances, and security events"
       width="md"
     >
@@ -70,16 +70,16 @@ export const NotificationDrawer: React.FC = () => {
               onChange={e => setFilterCategory(e.target.value)}
               className="text-xs font-semibold bg-slate-100 border-0 rounded px-2 py-1 text-slate-700 outline-none"
             >
-              <option value="all">All Categories</option>
-              <option value="cash">Cashbox Alerts</option>
-              <option value="approval">Approvals</option>
-              <option value="settlement">Settlements</option>
-              <option value="system">Market Rates</option>
+              <option value="all">{t.all}</option>
+              <option value="cash">{t.cashbox}</option>
+              <option value="approval">{t.approvals}</option>
+              <option value="settlement">{t.settlement}</option>
+              <option value="system">{t.marketRates}</option>
             </select>
           </div>
           <button
             onClick={handleMarkAllRead}
-            className="text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1"
+            className="text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
           >
             <CheckCheck className="w-3.5 h-3.5" />
             Mark all read

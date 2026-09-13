@@ -10,7 +10,7 @@ import { formatAmount, formatDateTime } from '../../utils/formatters';
 import { Button } from '../common/Button';
 
 export const AccountingView: React.FC = () => {
-  const { addToast } = useApp();
+  const { addToast, t, isRTL } = useApp();
   const [ledgerEntries, setLedgerEntries] = useState<LedgerEntry[]>([]);
   const [activeTab, setActiveTab] = useState<'gl' | 'pnl' | 'coa'>('gl');
 
@@ -25,7 +25,7 @@ export const AccountingView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-slate-900" />
-            <span>General Ledger &amp; Financial Control</span>
+            <span>{t.navAccounting}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Double-entry journal postings, Chart of Accounts, trial balance, and operating P&amp;L
@@ -45,7 +45,7 @@ export const AccountingView: React.FC = () => {
             }}
             leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            Export Trial Balance
+            Export
           </Button>
         </div>
       </div>
@@ -58,7 +58,7 @@ export const AccountingView: React.FC = () => {
             activeTab === 'gl' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          General Ledger Entries
+          {t.navAccounting}
         </button>
         <button
           onClick={() => setActiveTab('pnl')}
@@ -66,7 +66,7 @@ export const AccountingView: React.FC = () => {
             activeTab === 'pnl' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          Income Statement (P&amp;L)
+          P&amp;L
         </button>
         <button
           onClick={() => setActiveTab('coa')}
@@ -74,23 +74,23 @@ export const AccountingView: React.FC = () => {
             activeTab === 'coa' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          Chart of Accounts
+          Accounts
         </button>
       </div>
 
       {/* General Ledger Tab */}
       {activeTab === 'gl' && (
         <div className="space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-            <table className="w-full text-left border-collapse text-xs font-mono">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
+            <table className="w-full text-left rtl:text-right border-collapse text-xs font-mono">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px]">
                 <tr>
-                  <th className="py-3 px-4 font-bold font-sans">POSTING DATE</th>
-                  <th className="py-3 px-4 font-bold font-sans">JOURNAL REF</th>
-                  <th className="py-3 px-4 font-bold font-sans">ACCOUNT CODE &amp; TITLE</th>
-                  <th className="py-3 px-4 font-bold font-sans">DESCRIPTION</th>
-                  <th className="py-3 px-4 font-bold text-right font-sans">DEBIT</th>
-                  <th className="py-3 px-4 font-bold text-right font-sans">CREDIT</th>
+                  <th className="py-3 px-4 font-bold font-sans">{t.dateTime}</th>
+                  <th className="py-3 px-4 font-bold font-sans">{t.reference}</th>
+                  <th className="py-3 px-4 font-bold font-sans">{t.account}</th>
+                  <th className="py-3 px-4 font-bold font-sans">{t.notes}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">DEBIT</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">CREDIT</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -104,10 +104,10 @@ export const AccountingView: React.FC = () => {
                       <span className="font-sans text-slate-700">{entry.accountName}</span>
                     </td>
                     <td className="py-3 px-4 font-sans text-slate-600 truncate max-w-xs">{entry.description}</td>
-                    <td className="py-3 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3 px-4 text-right rtl:text-left font-bold text-slate-900">
                       {entry.debit > 0 ? `${formatAmount(entry.debit, entry.currency)} ${entry.currency}` : '—'}
                     </td>
-                    <td className="py-3 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3 px-4 text-right rtl:text-left font-bold text-slate-900">
                       {entry.credit > 0 ? `${formatAmount(entry.credit, entry.currency)} ${entry.currency}` : '—'}
                     </td>
                   </tr>
@@ -173,8 +173,8 @@ export const AccountingView: React.FC = () => {
 
       {/* Chart of Accounts Tab */}
       {activeTab === 'coa' && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-          <table className="w-full text-left border-collapse text-xs">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
+          <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
               <tr>
                 <th className="py-3 px-4 font-bold">CODE</th>

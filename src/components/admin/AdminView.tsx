@@ -1,8 +1,11 @@
 import React from 'react';
 import { Settings, Check } from 'lucide-react';
 import { INITIAL_USERS } from '../../data/mockData';
+import { useApp } from '../../context/AppContext';
 
 export const AdminView: React.FC = () => {
+  const { t, isRTL } = useApp();
+
   const permissionsMatrix = [
     { name: 'Create Exchange Voucher (OTC)', cashier: true, manager: true, owner: true, accountant: false, auditor: false, admin: true },
     { name: 'Issue Hawala Remittance', cashier: true, manager: true, owner: true, accountant: false, auditor: false, admin: true },
@@ -23,7 +26,7 @@ export const AdminView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <Settings className="w-5 h-5 text-slate-900" />
-            <span>Administration &amp; Role-Based Access Control (RBAC)</span>
+            <span>{t.navAdmin}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Operational segregation of duties, staff credentials, and permission hierarchy
@@ -39,37 +42,39 @@ export const AdminView: React.FC = () => {
           </h3>
           <span className="text-xs text-slate-500 font-mono">{INITIAL_USERS.length} Registered Personnel</span>
         </div>
-        <table className="w-full text-left border-collapse text-xs">
-          <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
-            <tr>
-              <th className="py-2.5 px-4 font-bold">OPERATOR NAME</th>
-              <th className="py-2.5 px-4 font-bold">USERNAME</th>
-              <th className="py-2.5 px-4 font-bold">ROLE PRIVILEGE</th>
-              <th className="py-2.5 px-4 font-bold">BRANCH</th>
-              <th className="py-2.5 px-4 font-bold text-right">SESSION STATUS</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 font-mono">
-            {INITIAL_USERS.map(u => (
-              <tr key={u.id} className="hover:bg-slate-50">
-                <td className="py-3 px-4 font-sans font-bold text-slate-950">{u.fullName}</td>
-                <td className="py-3 px-4 text-slate-600">{u.username}</td>
-                <td className="py-3 px-4">
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-900 text-white">
-                    {u.role}
-                  </span>
-                </td>
-                <td className="py-3 px-4 font-sans text-slate-700">{u.branchId.toUpperCase()}</td>
-                <td className="py-3 px-4 text-right">
-                  <span className="text-emerald-700 font-bold text-[11px] flex items-center justify-end gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Authorized
-                  </span>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left rtl:text-right border-collapse text-xs">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
+              <tr>
+                <th className="py-2.5 px-4 font-bold">{t.cashier}</th>
+                <th className="py-2.5 px-4 font-bold">USERNAME</th>
+                <th className="py-2.5 px-4 font-bold">{t.role}</th>
+                <th className="py-2.5 px-4 font-bold">BRANCH</th>
+                <th className="py-2.5 px-4 font-bold text-right rtl:text-left">{t.status}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100 font-mono">
+              {INITIAL_USERS.map(u => (
+                <tr key={u.id} className="hover:bg-slate-50">
+                  <td className="py-3 px-4 font-sans font-bold text-slate-950">{u.fullName}</td>
+                  <td className="py-3 px-4 text-slate-600">{u.username}</td>
+                  <td className="py-3 px-4">
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-900 text-white">
+                      {u.role}
+                    </span>
+                  </td>
+                  <td className="py-3 px-4 font-sans text-slate-700">{u.branchId.toUpperCase()}</td>
+                  <td className="py-3 px-4 text-right rtl:text-left">
+                    <span className="text-emerald-700 font-bold text-[11px] flex items-center justify-end rtl:justify-start gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      Authorized
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Role-Based Permissions Matrix (Section 23 requirement) */}
@@ -82,7 +87,7 @@ export const AdminView: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-mono text-[10px]">
               <tr>
                 <th className="py-2.5 px-4 font-bold font-sans">OPERATIONAL CAPABILITY</th>

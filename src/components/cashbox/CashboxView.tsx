@@ -16,7 +16,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
 export const CashboxView: React.FC = () => {
-  const { currentBranch, currentUser, addToast, refreshKey, triggerRefresh } = useApp();
+  const { currentBranch, currentUser, addToast, refreshKey, triggerRefresh, t, isRTL } = useApp();
   const [cashboxes, setCashboxes] = useState<Cashbox[]>([]);
   const [selectedBox, setSelectedBox] = useState<Cashbox | null>(null);
 
@@ -119,10 +119,10 @@ export const CashboxView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <Landmark className="w-5 h-5 text-slate-900" />
-            <span>Cashbox &amp; Physical Vault Operations</span>
+            <span>{t.cashboxTitle}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Real-time expected ledger balance vs. physical drawer cash counts with denomination verification
+            {t.cashboxSubtitle}
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export const CashboxView: React.FC = () => {
           onClick={loadData}
           leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
         >
-          Refresh Balances
+          {t.refresh}
         </Button>
       </div>
 
@@ -145,16 +145,16 @@ export const CashboxView: React.FC = () => {
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-rose-950">
-                Operational Cash Discrepancy Active
+                {t.discrepancy}
               </h3>
               <p className="text-xs text-rose-800 mt-0.5">
-                One or more teller drawers have an unresolved physical variance. Daily balancing cannot be closed until signed off.
+                {t.cashVarianceDesc}
               </p>
             </div>
           </div>
 
           <span className="px-3 py-1 bg-rose-200 text-rose-950 font-mono font-bold text-xs rounded-md border border-rose-300">
-            -$300.00 Variance
+            -$300.00 {t.variance}
           </span>
         </div>
       )}
@@ -188,21 +188,21 @@ export const CashboxView: React.FC = () => {
                       : 'bg-rose-50 text-rose-700 border border-rose-200'
                   }`}
                 >
-                  {isBalanced ? 'Balanced' : 'Discrepancy'}
+                  {isBalanced ? t.balanced : t.discrepancy}
                 </span>
               </div>
 
-              {/* Financial Balance Trio (Section 13 requirement) */}
+              {/* Financial Balance Trio */}
               <div className="space-y-2 pt-2 border-t border-slate-100 font-mono text-xs">
                 <div className="flex justify-between items-center text-slate-500">
-                  <span>Expected (Ledger):</span>
+                  <span>{t.expectedBalance}:</span>
                   <span className="font-bold text-slate-900">
                     {formatAmount(cb.expectedBalance, cb.currency)} {cb.currency}
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center text-slate-500">
-                  <span>Physical (Counted):</span>
+                  <span>{t.physicalBalance}:</span>
                   <span className="font-bold text-slate-900">
                     {formatAmount(cb.physicalBalance, cb.currency)} {cb.currency}
                   </span>
@@ -213,7 +213,7 @@ export const CashboxView: React.FC = () => {
                     isBalanced ? 'bg-slate-50 text-slate-700' : 'bg-rose-50 text-rose-900 font-black'
                   }`}
                 >
-                  <span className="text-[11px] font-bold uppercase">Variance:</span>
+                  <span className="text-[11px] font-bold uppercase">{t.variance}:</span>
                   <span className="font-black text-sm">
                     {cb.difference > 0 ? `+${formatAmount(cb.difference, cb.currency)}` : formatAmount(cb.difference, cb.currency)}{' '}
                     {cb.currency}
@@ -227,7 +227,7 @@ export const CashboxView: React.FC = () => {
                 className="w-full py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Calculator className="w-3.5 h-3.5" />
-                <span>Count &amp; Audit Cash</span>
+                <span>{t.auditCashbox}</span>
               </button>
             </div>
           );
@@ -239,14 +239,14 @@ export const CashboxView: React.FC = () => {
         <Modal
           isOpen={isCountModalOpen}
           onClose={() => setIsCountModalOpen(false)}
-          title={`Physical Cash Audit: ${selectedBox.name}`}
-          subtitle={`Currency: ${selectedBox.currency} • Last Counted: ${selectedBox.lastCountedAt}`}
+          title={`${t.auditCashbox}: ${selectedBox.name}`}
+          subtitle={`${t.currency}: ${selectedBox.currency} • ${t.date}: ${selectedBox.lastCountedAt}`}
           maxWidth="md"
         >
           <div className="space-y-4 text-xs">
             {/* Ledger Reference */}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex justify-between items-center font-mono">
-              <span className="text-slate-500">Authoritative Ledger Expectation:</span>
+              <span className="text-slate-500">{t.expectedBalance}:</span>
               <span className="font-black text-slate-900 text-sm">
                 {formatAmount(selectedBox.expectedBalance, selectedBox.currency)} {selectedBox.currency}
               </span>
@@ -255,27 +255,27 @@ export const CashboxView: React.FC = () => {
             {/* Toggle Denomination Sheet */}
             <div className="flex items-center justify-between">
               <label className="font-bold text-slate-800 uppercase tracking-wide">
-                Physical Cash Tender
+                {t.physicalBalance}
               </label>
               <button
                 type="button"
                 onClick={() => setUseDenominations(!useDenominations)}
-                className="text-blue-600 hover:underline flex items-center gap-1 font-semibold"
+                className="text-blue-600 hover:underline flex items-center gap-1 font-semibold cursor-pointer"
               >
                 <Calculator className="w-3.5 h-3.5" />
-                <span>{useDenominations ? 'Enter Lump Sum' : 'Use Denomination Counter'}</span>
+                <span>{useDenominations ? t.startCount : t.denominationCounter}</span>
               </button>
             </div>
 
             {useDenominations ? (
               <div className="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2.5">
                 <div className="text-[11px] font-bold text-slate-600 uppercase">
-                  Denomination Breakdown ({selectedBox.currency})
+                  {t.denominationCounter} ({selectedBox.currency})
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {[100, 50, 20, 10, 5, 1].map(unit => (
                     <div key={unit} className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-slate-700 w-12 text-right">
+                      <span className="font-mono font-bold text-slate-700 w-12 text-right rtl:text-left">
                         {unit}x
                       </span>
                       <input
@@ -292,7 +292,7 @@ export const CashboxView: React.FC = () => {
                   ))}
                 </div>
                 <div className="pt-2 border-t border-slate-200 flex items-center justify-between font-mono">
-                  <span className="font-bold text-slate-700">Calculated Subtotal:</span>
+                  <span className="font-bold text-slate-700">{t.physicalBalance}:</span>
                   <span className="font-black text-slate-900 text-sm">
                     {formatAmount(calculatedDenomTotal, selectedBox.currency)} {selectedBox.currency}
                   </span>
@@ -300,10 +300,10 @@ export const CashboxView: React.FC = () => {
                 <Button
                   variant="secondary"
                   size="sm"
-                  className="w-full"
+                  className="w-full cursor-pointer"
                   onClick={handleApplyDenomTotal}
                 >
-                  Apply Count to Input
+                  {t.save}
                 </Button>
               </div>
             ) : (
@@ -313,7 +313,7 @@ export const CashboxView: React.FC = () => {
                   step="any"
                   value={physicalCountInput}
                   onChange={e => setPhysicalCountInput(e.target.value)}
-                  placeholder="Enter counted physical amount..."
+                  placeholder="0.00"
                   className="w-full text-xl font-black font-mono p-3 border-2 border-slate-300 rounded-xl outline-none focus:border-slate-900 bg-white"
                 />
               </div>
@@ -328,7 +328,7 @@ export const CashboxView: React.FC = () => {
                     : 'bg-rose-50 text-rose-900 border border-rose-200'
                 }`}
               >
-                <span>Projected Variance:</span>
+                <span>{t.variance}:</span>
                 <span className="font-black text-sm">
                   {parseFloat(physicalCountInput) - selectedBox.expectedBalance > 0 ? '+' : ''}
                   {formatAmount(
@@ -345,12 +345,12 @@ export const CashboxView: React.FC = () => {
               parseFloat(physicalCountInput) - selectedBox.expectedBalance !== 0 && (
                 <div className="space-y-1">
                   <label className="font-bold text-rose-900 block text-[11px]">
-                    * Mandatory Discrepancy Investigation Notes:
+                    * {t.investigationNotes}:
                   </label>
                   <textarea
                     value={investigationNotes}
                     onChange={e => setInvestigationNotes(e.target.value)}
-                    placeholder="Provide details on banknote count verification, shift notes, or suspected cause..."
+                    placeholder={t.investigationNotes}
                     className="w-full p-2.5 border border-slate-300 rounded-lg text-xs outline-none focus:border-slate-900 bg-white"
                     rows={2}
                   />
@@ -364,7 +364,7 @@ export const CashboxView: React.FC = () => {
                 onClick={() => setIsCountModalOpen(false)}
                 disabled={isSubmittingCount}
               >
-                Cancel
+                {t.cancel}
               </Button>
               <Button
                 variant="primary"
@@ -372,7 +372,7 @@ export const CashboxView: React.FC = () => {
                 onClick={handleSaveCount}
                 isLoading={isSubmittingCount}
               >
-                Commit Audit Count
+                {t.confirm}
               </Button>
             </div>
           </div>

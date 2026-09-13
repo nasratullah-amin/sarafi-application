@@ -34,7 +34,7 @@ export const Sidebar: React.FC = () => {
 
   const navSections: { title: string; items: NavItem[] }[] = [
     {
-      title: 'Overview',
+      title: t.navOverview,
       items: [
         {
           key: 'dashboard',
@@ -60,7 +60,7 @@ export const Sidebar: React.FC = () => {
           label: t.navRemittance,
           icon: <Send className="w-4 h-4" />,
           allowedRoles: ['cashier', 'manager', 'owner', 'admin'],
-          badge: '1 Pending',
+          badge: `1 ${t.pendingBadge}`,
           badgeType: 'info',
         },
         {
@@ -73,14 +73,14 @@ export const Sidebar: React.FC = () => {
         },
         {
           key: 'transactions',
-          label: 'Transaction Ledger',
+          label: t.navTransactionLedger,
           icon: <FileText className="w-4 h-4" />,
           allowedRoles: ['cashier', 'manager', 'owner', 'accountant', 'auditor', 'admin'],
         },
       ],
     },
     {
-      title: 'Entities & Counterparties',
+      title: t.navEntities,
       items: [
         {
           key: 'customers',
@@ -103,14 +103,14 @@ export const Sidebar: React.FC = () => {
       ],
     },
     {
-      title: 'Financial Control',
+      title: t.navFinancialControl,
       items: [
         {
           key: 'reconciliation',
           label: t.navReconciliation,
           icon: <Scale className="w-4 h-4" />,
           allowedRoles: ['manager', 'accountant', 'auditor', 'owner', 'admin'],
-          badge: 'Review',
+          badge: t.reviewBadge,
           badgeType: 'warning',
         },
         {
@@ -128,7 +128,7 @@ export const Sidebar: React.FC = () => {
       ],
     },
     {
-      title: 'Governance & Security',
+      title: t.navGovernance,
       items: [
         {
           key: 'audit',
@@ -247,11 +247,7 @@ export const Sidebar: React.FC = () => {
 
       {/* Mobile Slide-Over Drawer */}
       {isMobileMenuOpen && (
-<<<<<<< HEAD
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-start">
-=======
-        <div className="fixed inset-0 z-50 lg:hidden flex">
->>>>>>> 19621d1 (updated5)
+        <div className={`fixed inset-0 z-50 lg:hidden flex ${isRTL ? 'justify-end' : 'justify-start'}`}>
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs transition-opacity"
@@ -261,13 +257,9 @@ export const Sidebar: React.FC = () => {
 
           {/* Drawer Container */}
           <div
-<<<<<<< HEAD
-            className="relative w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col z-10 shadow-2xl h-full border-slate-800 rtl:border-l ltr:border-r"
-=======
             className={`relative w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col z-10 shadow-2xl h-full border-slate-800 ${
-              isRTL ? 'mr-auto border-l' : 'ml-0 border-r'
+              isRTL ? 'border-l' : 'border-r'
             }`}
->>>>>>> 19621d1 (updated5)
           >
             <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800 bg-slate-950/60 shrink-0">
               <div className="flex items-center gap-2.5">
@@ -285,7 +277,7 @@ export const Sidebar: React.FC = () => {
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                aria-label="Close navigation"
+                aria-label={t.close}
               >
                 <X className="w-5 h-5" />
               </button>

@@ -12,7 +12,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
 export const ReconciliationView: React.FC = () => {
-  const { currentUser, addToast, triggerRefresh, refreshKey } = useApp();
+  const { currentUser, addToast, triggerRefresh, refreshKey, t, isRTL } = useApp();
   const [cashboxes, setCashboxes] = useState<Cashbox[]>([]);
   const [selectedDiscrepancy, setSelectedDiscrepancy] = useState<Cashbox | null>(null);
   const [resolutionAction, setResolutionAction] = useState<'recount_clear' | 'gl_writeoff'>('recount_clear');
@@ -94,7 +94,7 @@ export const ReconciliationView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <Scale className="w-5 h-5 text-slate-900" />
-            <span>Operational Reconciliation Workspace</span>
+            <span>{t.navReconciliation}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             End-of-day cash counts, vault verification, variance investigations, and supervisor sign-offs
@@ -103,7 +103,7 @@ export const ReconciliationView: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-slate-200 text-slate-700">
-            Active Discrepancies: {flaggedBoxes.length}
+            {t.discrepancies}: {flaggedBoxes.length}
           </span>
         </div>
       </div>
@@ -133,30 +133,30 @@ export const ReconciliationView: React.FC = () => {
                   <div>
                     <h3 className="font-black text-sm text-slate-950">{box.name}</h3>
                     <span className="text-[11px] text-slate-500 font-mono">
-                      Teller: {box.cashierName} • Last Count: {box.lastCountedAt}
+                      {t.cashier}: {box.cashierName} • {t.date}: {box.lastCountedAt}
                     </span>
                   </div>
                   <span className="text-xs font-mono font-black px-2.5 py-1 rounded bg-rose-100 text-rose-800 border border-rose-200">
-                    Needs Review
+                    {t.auditPending}
                   </span>
                 </div>
 
                 {/* Mathematical Variance Triad */}
                 <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-lg border border-slate-200 font-mono text-center">
                   <div>
-                    <span className="text-[10px] text-slate-400 block font-sans uppercase">Expected</span>
+                    <span className="text-[10px] text-slate-400 block font-sans uppercase">{t.expectedBalance}</span>
                     <span className="font-bold text-xs text-slate-900">
                       {formatAmount(box.expectedBalance, box.currency)} {box.currency}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 block font-sans uppercase">Actual Count</span>
+                    <span className="text-[10px] text-slate-400 block font-sans uppercase">{t.physicalBalance}</span>
                     <span className="font-bold text-xs text-slate-900">
                       {formatAmount(box.physicalBalance, box.currency)} {box.currency}
                     </span>
                   </div>
                   <div className="bg-rose-100 rounded p-1">
-                    <span className="text-[10px] text-rose-800 block font-sans uppercase font-bold">Variance</span>
+                    <span className="text-[10px] text-rose-800 block font-sans uppercase font-bold">{t.variance}</span>
                     <span className="font-black text-xs text-rose-900">
                       {formatAmount(box.difference, box.currency)} {box.currency}
                     </span>
@@ -166,7 +166,7 @@ export const ReconciliationView: React.FC = () => {
                 {/* Teller Notes */}
                 {box.notes && (
                   <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700">
-                    <span className="font-bold text-slate-500">Teller Note:</span> {box.notes}
+                    <span className="font-bold text-slate-500">{t.notes}:</span> {box.notes}
                   </div>
                 )}
 
@@ -174,10 +174,10 @@ export const ReconciliationView: React.FC = () => {
                 <Button
                   variant="primary"
                   size="sm"
-                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold"
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer"
                   onClick={() => handleOpenResolve(box)}
                 >
-                  Investigate &amp; Authorize Resolution
+                  {t.auditCashbox}
                 </Button>
               </div>
             ))}
@@ -189,7 +189,7 @@ export const ReconciliationView: React.FC = () => {
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">All Cashboxes Fully Balanced</h3>
+            <h3 className="text-sm font-bold text-slate-900">{t.allBalanced}</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
               Every teller drawer matches expected general ledger balances with zero net variance.
             </p>
@@ -202,8 +202,8 @@ export const ReconciliationView: React.FC = () => {
         <Modal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          title={`Reconciliation Sign-Off: ${selectedDiscrepancy.name}`}
-          subtitle={`Variance Amount: ${formatAmount(selectedDiscrepancy.difference, selectedDiscrepancy.currency)} ${selectedDiscrepancy.currency}`}
+          title={`${t.navReconciliation}: ${selectedDiscrepancy.name}`}
+          subtitle={`${t.variance}: ${formatAmount(selectedDiscrepancy.difference, selectedDiscrepancy.currency)} ${selectedDiscrepancy.currency}`}
           maxWidth="md"
         >
           <div className="space-y-4 text-xs">
@@ -254,12 +254,12 @@ export const ReconciliationView: React.FC = () => {
 
             <div className="space-y-1">
               <label className="font-bold text-slate-700 block">
-                * Official Supervisor Audit Justification:
+                * {t.investigationNotes}:
               </label>
               <textarea
                 value={resolutionNote}
                 onChange={e => setResolutionNote(e.target.value)}
-                placeholder="Document dual-custody verification steps or rationale..."
+                placeholder={t.investigationNotes}
                 className="w-full p-2.5 border border-slate-300 rounded-lg text-xs outline-none focus:border-slate-900 bg-white"
                 rows={3}
               />
@@ -272,15 +272,16 @@ export const ReconciliationView: React.FC = () => {
                 onClick={() => setIsModalOpen(false)}
                 disabled={isResolving}
               >
-                Cancel
+                {t.cancel}
               </Button>
               <Button
                 variant="primary"
                 size="sm"
                 onClick={handleCommitResolution}
                 isLoading={isResolving}
+                className="cursor-pointer"
               >
-                Confirm &amp; Commit Sign-Off
+                {t.confirm}
               </Button>
             </div>
           </div>

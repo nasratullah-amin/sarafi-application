@@ -1,5 +1,4 @@
 import { db } from '../../database/db';
-<<<<<<< HEAD
 import {
   CurrencyCode,
   CurrencyInfo,
@@ -8,9 +7,6 @@ import {
   RateSource,
   RateStatus,
 } from '../../../types/finance';
-=======
-import { CurrencyCode, CurrencyInfo, CurrencyRateHistory, RateSource, RateStatus } from '../../../types/finance';
->>>>>>> 19621d1 (updated5)
 import { NotFoundError, ValidationError, RateExpiredError } from '../../common/errors';
 import { RateQuote, RequestContext } from '../../common/types';
 import { Money } from '../../common/money';
@@ -20,7 +16,6 @@ class RateService {
   // Quote cache with TTL
   private quotes = new Map<string, RateQuote>();
 
-<<<<<<< HEAD
   constructor() {
     // Perform non-blocking initial market rate hydration
     marketRateProvider.fetchMarketRates(false).catch(err => {
@@ -28,8 +23,6 @@ class RateService {
     });
   }
 
-=======
->>>>>>> 19621d1 (updated5)
   /**
    * Computes server-authoritative rate freshness
    */
@@ -37,7 +30,6 @@ class RateService {
     const ageMs = Date.now() - new Date(lastUpdatedStr).getTime();
     const ageMinutes = ageMs / (1000 * 60);
     if (ageMinutes <= 30) return 'LIVE';
-<<<<<<< HEAD
     if (ageMinutes <= 240) return 'STALE';
     return 'OFFLINE';
   }
@@ -76,34 +68,6 @@ class RateService {
     const found = all.find(item => item.code === code);
     if (!found) throw new NotFoundError('Currency', code);
     return found;
-=======
-    if (ageMinutes <= 180) return 'STALE';
-    return 'OFFLINE';
-  }
-
-  async getCurrencies(): Promise<CurrencyInfo[]> {
-    return db.currencies.map(c => ({
-      ...c,
-      status: this.calculateFreshness(c.lastUpdated),
-    }));
-  }
-
-  async getCurrency(code: CurrencyCode): Promise<CurrencyInfo> {
-    const c = db.currencies.find(item => item.code === code);
-    if (!c) throw new NotFoundError('Currency', code);
-    return {
-      ...c,
-      status: this.calculateFreshness(c.lastUpdated),
-    };
-  }
-
-  async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
-    let history = [...db.rateHistory];
-    if (code) {
-      history = history.filter(h => h.currencyCode === code);
-    }
-    return history.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
->>>>>>> 19621d1 (updated5)
   }
 
   /**
@@ -147,6 +111,18 @@ class RateService {
     };
   }
 
+  async getRateObservations(pair: string, range?: string) {
+    return marketRateProvider.getObservations(pair, range);
+  }
+
+  async getAllRateObservations(range?: string) {
+    return marketRateProvider.getAllObservations(range);
+  }
+
+  getProviderMetadata() {
+    return marketRateProvider.getProviderMetadata();
+  }
+
   async getRateHistory(code?: CurrencyCode): Promise<CurrencyRateHistory[]> {
     let history = [...db.rateHistory];
     if (code) {
@@ -178,21 +154,12 @@ class RateService {
 
     const old = db.currencies[index];
     const beforeState = `${old.buyRate}/${old.sellRate}`;
-<<<<<<< HEAD
     const midRate = Math.round(((buyRate + sellRate) / 2) * 10000) / 10000;
     const spread = Math.round(Math.abs(sellRate - buyRate) * 10000) / 10000;
     const now = new Date();
     const timestamp = now.toISOString();
     const source: RateSource = options?.source || 'MANUAL_DEALER';
     const reason = options?.reason || 'Authorized dealer rate adjustment';
-=======
-    const midRate = (buyRate + sellRate) / 2;
-    const spread = Math.abs(sellRate - buyRate);
-    const now = new Date();
-    const timestamp = now.toISOString();
-    const source: RateSource = options?.source || 'MANUAL_DEALER';
-    const reason = options?.reason || 'Dealer market quote broadcast';
->>>>>>> 19621d1 (updated5)
     const effectiveFrom = timestamp;
     const effectiveUntil = options?.effectiveUntil || new Date(now.getTime() + 86400000).toISOString();
     const newVersion = (old.version || 1) + 1;
@@ -233,11 +200,7 @@ class RateService {
     };
     db.rateHistory.unshift(historyEntry);
 
-<<<<<<< HEAD
     // Log to audit trail
-=======
-    // Log to audit
->>>>>>> 19621d1 (updated5)
     db.auditLogs.unshift({
       id: `AUD-${Date.now()}`,
       timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19),
@@ -247,11 +210,7 @@ class RateService {
       action: 'RATE_MODIFIED',
       entityType: 'rate',
       entityId: code,
-<<<<<<< HEAD
       details: `Operational rate for ${code}/AFN updated by ${ctx.fullName}: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)}, Source: ${source}, Reason: ${reason})`,
-=======
-      details: `Rate for ${code}/AFN updated by ${ctx.fullName}: Buy ${buyRate}, Sell ${sellRate} (Spread: ${spread.toFixed(4)}, Source: ${source}, Reason: ${reason})`,
->>>>>>> 19621d1 (updated5)
       beforeState,
       afterState: `${buyRate}/${sellRate}`,
       severity: 'info',

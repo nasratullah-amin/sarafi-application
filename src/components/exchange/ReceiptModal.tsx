@@ -3,6 +3,7 @@ import { Printer, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 import { Transaction } from '../../types/finance';
 import { formatAmount, formatRate, formatDateTime } from '../../utils/formatters';
 import { Button } from '../common/Button';
+import { useApp } from '../../context/AppContext';
 
 interface ReceiptModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
   transaction,
   onNewTransaction,
 }) => {
+  const { t, isRTL } = useApp();
   const receiptRef = useRef<HTMLDivElement>(null);
 
   if (!isOpen) return null;
@@ -32,11 +34,11 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
         <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            <span className="font-bold text-sm text-slate-900">Official Sarafi Voucher</span>
+            <span className="font-bold text-sm text-slate-900">{t.voucherRef}</span>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
+            className="text-slate-400 hover:text-slate-600 p-1 rounded-md cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -64,15 +66,15 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             {/* Reference & Time */}
             <div className="space-y-1 text-[11px] pb-3 border-b border-dashed border-slate-300">
               <div className="flex justify-between">
-                <span className="text-slate-500">VOUCHER REF:</span>
+                <span className="text-slate-500">{t.reference}:</span>
                 <span className="font-bold text-slate-900">{transaction.reference}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">DATE & TIME:</span>
+                <span className="text-slate-500">{t.dateTime}:</span>
                 <span className="text-slate-900">{formatDateTime(transaction.createdAt)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">OPERATOR:</span>
+                <span className="text-slate-500">{t.cashier}:</span>
                 <span className="text-slate-900">{transaction.operatorName}</span>
               </div>
               <div className="flex justify-between">
@@ -84,7 +86,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             {/* Customer Details */}
             <div className="space-y-1 text-[11px] pb-3 border-b border-dashed border-slate-300">
               <div className="flex justify-between">
-                <span className="text-slate-500">CUSTOMER:</span>
+                <span className="text-slate-500">{t.customer}:</span>
                 <span className="font-bold text-slate-900">{transaction.customerName}</span>
               </div>
               {transaction.customerPhone && (
@@ -98,14 +100,14 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             {/* Financial Amounts Breakdown */}
             <div className="space-y-2 py-1">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-slate-600 font-semibold">TENDERED ({transaction.sourceCurrency}):</span>
+                <span className="text-slate-600 font-semibold">{t.give} ({transaction.sourceCurrency}):</span>
                 <span className="font-bold text-slate-950 font-mono">
                   {formatAmount(transaction.sourceAmount, transaction.sourceCurrency)} {transaction.sourceCurrency}
                 </span>
               </div>
 
               <div className="flex justify-between text-slate-600 text-[11px]">
-                <span>APPLIED RATE:</span>
+                <span>{t.appliedRate}:</span>
                 <span className="font-mono font-semibold">
                   1 {transaction.sourceCurrency} = {formatRate(transaction.rate)} {transaction.destinationCurrency}
                 </span>
@@ -113,7 +115,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
 
               {transaction.fee > 0 && (
                 <div className="flex justify-between text-slate-600 text-[11px]">
-                  <span>FEE CHARGED:</span>
+                  <span>{t.fee}:</span>
                   <span className="font-mono">
                     {formatAmount(transaction.fee, transaction.feeCurrency)} {transaction.feeCurrency}
                   </span>
@@ -138,7 +140,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               )}
 
               <div className="pt-2 border-t-2 border-slate-900 flex justify-between items-center text-sm">
-                <span className="font-bold text-slate-900">DISBURSED ({transaction.destinationCurrency}):</span>
+                <span className="font-bold text-slate-900">{t.receive} ({transaction.destinationCurrency}):</span>
                 <span className="font-black text-slate-950 font-mono text-base">
                   {formatAmount(transaction.destinationAmount, transaction.destinationCurrency)} {transaction.destinationCurrency}
                 </span>
@@ -166,7 +168,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             onClick={onNewTransaction}
             size="sm"
           >
-            New Exchange
+            {t.newExchange}
           </Button>
 
           <div className="flex items-center gap-2">
@@ -176,14 +178,14 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               leftIcon={<Printer className="w-4 h-4" />}
               size="sm"
             >
-              Print Receipt
+              {t.printReceipt}
             </Button>
             <Button
               variant="secondary"
               onClick={onClose}
               size="sm"
             >
-              Done
+              {t.close}
             </Button>
           </div>
         </div>

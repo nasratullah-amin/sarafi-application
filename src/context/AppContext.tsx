@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { UserRole, Branch, SystemUser } from '../types/finance';
-import { Language, translations, TranslationDict } from '../i18n/translations';
+import { Language, translations, TranslationDict, normalizeLanguage, isLanguageRTL } from '../i18n/translations';
 import { INITIAL_BRANCHES, INITIAL_USERS } from '../data/mockData';
 import { api } from '../services/api/apiClient';
 
@@ -63,7 +63,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [role, setRoleState] = useState<UserRole>('cashier');
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = typeof window !== 'undefined' ? (localStorage.getItem('khan_sarafi_language') as Language) : null;
-    if (saved === 'en' || saved === 'da' || saved === 'ps') return saved;
+    if (saved === 'en' || saved === 'fa-AF' || saved === 'ps-AF' || saved === 'da' || saved === 'ps') return saved;
     return 'en';
   });
   const [theme, setThemeState] = useState<ThemeMode>(() => {
@@ -79,14 +79,16 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const isRTL = language === 'da' || language === 'ps';
-  const t = translations[language] || translations.en;
+  const isRTL = isLanguageRTL(language);
+  const normalizedLang = normalizeLanguage(language);
+  const t = translations[language] || translations[normalizedLang] || translations.en;
 
   // Keep HTML attributes in sync with language & direction
   useEffect(() => {
-    const rtl = language === 'da' || language === 'ps';
+    const rtl = isLanguageRTL(language);
+    const norm = normalizeLanguage(language);
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    document.documentElement.lang = language;
+    document.documentElement.lang = norm;
     try {
       localStorage.setItem('khan_sarafi_language', language);
     } catch {

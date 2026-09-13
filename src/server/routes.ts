@@ -101,12 +101,44 @@ apiRouter.get('/rates', async (req, res, next) => {
   }
 });
 
-<<<<<<< HEAD
 apiRouter.get('/rates/market-reference', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);
     const quotes = await rateService.getMarketReferenceQuotes(false);
     sendSuccess(res, quotes, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.get('/rates/observations', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const pair = (req.query.pair as string) || 'USD/AFN';
+    const range = (req.query.range as string) || '1D';
+    const observations = await rateService.getRateObservations(pair, range);
+    sendSuccess(res, observations, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.get('/rates/all-observations', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const range = (req.query.range as string) || '1D';
+    const all = await rateService.getAllRateObservations(range);
+    sendSuccess(res, all, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.get('/rates/provider-metadata', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const meta = rateService.getProviderMetadata();
+    sendSuccess(res, meta, ctx);
   } catch (err) {
     next(err);
   }
@@ -147,8 +179,6 @@ apiRouter.post('/rates/:code/spread-rule', async (req, res, next) => {
   }
 });
 
-=======
->>>>>>> 19621d1 (updated5)
 apiRouter.get('/rates/history', async (req, res, next) => {
   try {
     const ctx = extractRequestContext(req);

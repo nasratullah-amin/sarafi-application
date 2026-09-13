@@ -11,7 +11,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 
 export const AgentsView: React.FC = () => {
-  const { addToast, refreshKey, triggerRefresh } = useApp();
+  const { addToast, refreshKey, triggerRefresh, t, isRTL } = useApp();
   const [agents, setAgents] = useState<Agent[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
 
@@ -79,7 +79,7 @@ export const AgentsView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <Building2 className="w-5 h-5 text-slate-900" />
-            <span>Agent Network &amp; Corridor Settlements</span>
+            <span>{t.navAgents}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Hawala partner clearing balances, credit exposures, and inter-city settlement reconciliations
@@ -116,20 +116,20 @@ export const AgentsView: React.FC = () => {
                 {/* Financial Balance Summary */}
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2 font-mono text-xs">
                   <div className="flex justify-between items-center text-slate-500">
-                    <span>Credit Limit:</span>
+                    <span>{t.limit}:</span>
                     <span className="font-bold text-slate-900">
                       ${formatAmount(agent.creditLimitUSD, 'USD')}
                     </span>
                   </div>
 
                   <div className="flex justify-between items-center text-slate-500">
-                    <span>Commission Split:</span>
+                    <span>{t.fee}:</span>
                     <span className="font-bold text-slate-900">{agent.commissionRate ?? 0.5}%</span>
                   </div>
 
                   <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
                     <span className="text-[11px] font-bold uppercase text-slate-600">
-                      {isReceivable ? 'Due From Agent:' : isPayable ? 'Due To Agent:' : 'Net Position:'}
+                      {isReceivable ? 'Due From Agent:' : isPayable ? 'Due To Agent:' : `${t.currentBalance}:`}
                     </span>
                     <span
                       className={`font-black text-sm ${
@@ -142,7 +142,7 @@ export const AgentsView: React.FC = () => {
                 </div>
 
                 <div className="text-[11px] text-slate-500 font-mono">
-                  Contact: {agent.contactPerson} • {agent.phone}
+                  {agent.contactPerson} • {agent.phone}
                 </div>
               </div>
 
@@ -151,11 +151,11 @@ export const AgentsView: React.FC = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full"
+                  className="w-full cursor-pointer"
                   onClick={() => handleOpenSettlement(agent)}
                   leftIcon={<ArrowRightLeft className="w-3.5 h-3.5" />}
                 >
-                  Record Settlement
+                  {t.settlement}
                 </Button>
               </div>
             </div>
@@ -168,14 +168,14 @@ export const AgentsView: React.FC = () => {
         <Modal
           isOpen={isSettlementOpen}
           onClose={() => setIsSettlementOpen(false)}
-          title={`Corridor Settlement: ${selectedAgent.name}`}
-          subtitle={`Current Clearing Exposure: $${formatAmount(selectedAgent.currentBalanceUSD, 'USD')} USD`}
+          title={`${t.settlement}: ${selectedAgent.name}`}
+          subtitle={`${t.currentBalance}: $${formatAmount(selectedAgent.currentBalanceUSD, 'USD')} USD`}
           maxWidth="md"
         >
           <div className="space-y-4 text-xs">
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                Settlement Amount (USD)
+                {t.amount} (USD)
               </label>
               <input
                 type="number"
@@ -188,7 +188,7 @@ export const AgentsView: React.FC = () => {
 
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                Settlement Channel
+                {t.type}
               </label>
               <select
                 value={settlementMethod}
@@ -203,12 +203,12 @@ export const AgentsView: React.FC = () => {
 
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                Settlement Voucher / Memo
+                {t.notes}
               </label>
               <textarea
                 value={settlementNotes}
                 onChange={e => setSettlementNotes(e.target.value)}
-                placeholder="Reference wire batch number or physical handover receipt..."
+                placeholder={t.notes}
                 className="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white outline-none focus:border-slate-900"
                 rows={2}
               />
@@ -221,16 +221,16 @@ export const AgentsView: React.FC = () => {
                 onClick={() => setIsSettlementOpen(false)}
                 disabled={isProcessing}
               >
-                Cancel
+                {t.cancel}
               </Button>
               <Button
                 variant="primary"
                 size="sm"
                 onClick={handleCommitSettlement}
                 isLoading={isProcessing}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
               >
-                Commit Clearing Voucher
+                {t.confirm}
               </Button>
             </div>
           </div>

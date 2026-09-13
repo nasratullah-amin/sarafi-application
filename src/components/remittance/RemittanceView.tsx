@@ -19,7 +19,7 @@ import { HawalaPayoutModal } from './HawalaPayoutModal';
 import { NewRemittanceModal } from './NewRemittanceModal';
 
 export const RemittanceView: React.FC = () => {
-  const { role, currentUser, addToast, refreshKey, triggerRefresh } = useApp();
+  const { role, currentUser, addToast, refreshKey, triggerRefresh, t, isRTL } = useApp();
   const [remittances, setRemittances] = useState<Remittance[]>([]);
   const [activeTab, setActiveTab] = useState<'all' | 'approvals'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -108,10 +108,10 @@ export const RemittanceView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <Send className="w-5 h-5 text-slate-900" />
-            <span>Hawala &amp; Remittance Operations</span>
+            <span>{t.remittanceTitle}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Inter-city transfers, agent settlements, beneficiary KYC payouts, and dual-control approvals
+            {t.remittanceSubtitle}
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export const RemittanceView: React.FC = () => {
             leftIcon={<PlusCircle className="w-3.5 h-3.5" />}
             className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
           >
-            Issue New Hawala
+            {t.newHawala}
           </Button>
         </div>
       </div>
@@ -139,7 +139,7 @@ export const RemittanceView: React.FC = () => {
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            All Hawala Records ({remittances.length})
+            {t.remittanceTitle} ({remittances.length})
           </button>
           <button
             onClick={() => setActiveTab('approvals')}
@@ -149,7 +149,7 @@ export const RemittanceView: React.FC = () => {
                 : 'bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200'
             }`}
           >
-            <span>Pending Approvals</span>
+            <span>{t.pendingApprovals}</span>
             {pendingApprovals.length > 0 && (
               <span className="w-4 h-4 rounded-full bg-white text-amber-900 flex items-center justify-center text-[10px] font-black">
                 {pendingApprovals.length}
@@ -159,13 +159,13 @@ export const RemittanceView: React.FC = () => {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 absolute ltr:left-3 rtl:right-3 top-2.5" />
           <input
             type="text"
-            placeholder="Search Hawala code, sender, receiver..."
+            placeholder={`${t.searchPlaceholder}...`}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
+            className="w-full ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
           />
         </div>
       </div>
@@ -174,7 +174,7 @@ export const RemittanceView: React.FC = () => {
       <div className="space-y-3">
         {filteredRemittances.length === 0 ? (
           <div className="p-12 text-center bg-white border border-slate-200 rounded-xl text-xs text-slate-400">
-            No remittance records found matching your search.
+            {t.searchPlaceholder}
           </div>
         ) : (
           filteredRemittances.map(rem => {
@@ -199,14 +199,14 @@ export const RemittanceView: React.FC = () => {
                   </div>
 
                   <div className="text-xs text-slate-400 font-mono">
-                    Created: {formatDateTime(rem.createdAt)} by {rem.operatorName}
+                    {t.dateTime}: {formatDateTime(rem.createdAt)} • {rem.operatorName}
                   </div>
                 </div>
 
                 {/* Routing & Parties */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Sender (Origin)</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase block">{t.sender}</span>
                     <div className="font-bold text-slate-900">{rem.senderName}</div>
                     <div className="text-[11px] text-slate-500 font-mono">
                       {rem.senderPhone} • {rem.originBranchOrCity}
@@ -214,7 +214,7 @@ export const RemittanceView: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Receiver (Destination)</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase block">{t.receiver}</span>
                     <div className="font-bold text-slate-900">{rem.receiverName}</div>
                     <div className="text-[11px] text-slate-500 font-mono">
                       {rem.receiverPhone} • {rem.destinationCity}
@@ -222,10 +222,10 @@ export const RemittanceView: React.FC = () => {
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Disbursement Agent</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase block">{t.destinationAgent}</span>
                     <div className="font-bold text-slate-900 truncate">{rem.destinationBranchOrAgent}</div>
                     <div className="text-[11px] text-slate-500 font-mono">
-                      Corridor Rate: {rem.exchangeRate}
+                      {t.exchangeRate}: {rem.exchangeRate}
                     </div>
                   </div>
                 </div>
@@ -234,16 +234,16 @@ export const RemittanceView: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                   <div className="flex items-center gap-4 font-mono text-xs">
                     <div>
-                      <span className="text-[10px] text-slate-400 block font-sans uppercase">Sent</span>
+                      <span className="text-[10px] text-slate-400 block font-sans uppercase">{t.sendAmount}</span>
                       <span className="font-bold text-slate-900">
                         {formatAmount(rem.sentAmount, rem.sentCurrency)} {rem.sentCurrency}
                       </span>
                     </div>
 
-                    <ArrowRight className="w-4 h-4 text-slate-300" />
+                    <ArrowRight className="w-4 h-4 text-slate-300 rtl:rotate-180" />
 
                     <div>
-                      <span className="text-[10px] text-slate-400 block font-sans uppercase">Payout</span>
+                      <span className="text-[10px] text-slate-400 block font-sans uppercase">{t.payoutAmount}</span>
                       <span className="font-black text-emerald-700 text-sm">
                         {formatAmount(rem.payoutAmount, rem.payoutCurrency)} {rem.payoutCurrency}
                       </span>
@@ -251,7 +251,7 @@ export const RemittanceView: React.FC = () => {
 
                     {rem.fee > 0 && (
                       <div className="hidden sm:block text-slate-400 text-[11px]">
-                        (Fee: {formatAmount(rem.fee, rem.feeCurrency)} {rem.feeCurrency})
+                        ({t.fee}: {formatAmount(rem.fee, rem.feeCurrency)} {rem.feeCurrency})
                       </div>
                     )}
                   </div>
@@ -267,7 +267,7 @@ export const RemittanceView: React.FC = () => {
                           onClick={() => handleReject(rem.hawalaCode)}
                           leftIcon={<XCircle className="w-3.5 h-3.5 text-rose-600" />}
                         >
-                          Reject
+                          {t.reject}
                         </Button>
                         <Button
                           variant="primary"
@@ -276,7 +276,7 @@ export const RemittanceView: React.FC = () => {
                           leftIcon={<CheckCircle2 className="w-3.5 h-3.5" />}
                           className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                         >
-                          Approve Transfer
+                          {t.approve}
                         </Button>
                       </div>
                     )}
@@ -290,14 +290,14 @@ export const RemittanceView: React.FC = () => {
                         leftIcon={<DollarSign className="w-3.5 h-3.5" />}
                         className="bg-slate-900 hover:bg-slate-800 text-white font-bold"
                       >
-                        Disburse Payout
+                        {t.payoutHawala}
                       </Button>
                     )}
 
                     {rem.status === 'paid' && (
                       <span className="text-xs font-mono font-bold text-emerald-700 flex items-center gap-1">
                         <CheckCircle2 className="w-4 h-4" />
-                        Disbursed by {rem.payoutOperatorName}
+                        {t.disbursed}: {rem.payoutOperatorName}
                       </span>
                     )}
                   </div>

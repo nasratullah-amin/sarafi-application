@@ -36,7 +36,7 @@ export function formatAmount(
 /**
  * Precision rate formatter (e.g. 68.25 for USD/AFN, 0.01466 for AFN/USD, 1.0850 for EUR/USD)
  */
-export function formatRate(rate: number): string {
+export function formatRate(rate: number, _currency?: CurrencyCode): string {
   if (isNaN(rate) || rate === 0) return '0.0000';
   if (rate >= 100) return rate.toFixed(2);
   if (rate >= 1) return rate.toFixed(4);

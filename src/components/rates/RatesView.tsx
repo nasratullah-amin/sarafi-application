@@ -9,7 +9,6 @@ import {
   SlidersHorizontal,
   CheckCircle2,
   ExternalLink,
-  ShieldCheck,
   Zap,
   Activity,
 } from 'lucide-react';
@@ -386,41 +385,12 @@ export const RatesView: React.FC = () => {
         </div>
       </div>
 
-      {/* Verified Reference Benchmark Information Bar */}
-      <div className="p-3 bg-white border border-slate-200 rounded-xl shadow-2xs space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-semibold text-[11px]">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-              {t.verifiedFeed}
-            </span>
-            <span className="text-slate-600 font-medium font-sans">
-              Open Exchange Rates (OER) & Composite Sarai Shahzada
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-slate-500 text-[11px] font-mono">
-            <span>Cache TTL: 10m</span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Active Feed
-            </span>
-          </div>
+      {hasAnomalies && (
+        <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2 text-amber-800 text-xs font-sans">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>High market volatility (&gt;15% delta against historical benchmark) detected on selected pairs. Review operational spreads before trading.</span>
         </div>
-
-        <div className="text-[11px] text-slate-500 font-sans border-t border-slate-100 pt-2 flex items-start gap-1.5">
-          <span className="font-semibold text-slate-700 shrink-0">Policy Note:</span>
-          <span>{t.referenceDisclaimer}</span>
-        </div>
-
-        {hasAnomalies && (
-          <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2 text-amber-800 text-xs font-sans">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>High market volatility (&gt;15% delta against historical benchmark) detected on selected pairs. Review operational spreads before trading.</span>
-          </div>
-        )}
-      </div>
+      )}
 
       {/* INDIVIDUAL DEDICATED LIVE CHART (PART 6 REQUIREMENTS) */}
       {(() => {
@@ -435,9 +405,6 @@ export const RatesView: React.FC = () => {
                   <h2 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
                     {t.liveChartHeader}
                   </h2>
-                  <p className="text-[11px] text-slate-500">
-                    {t.liveChartSubtitle}
-                  </p>
                 </div>
               </div>
 

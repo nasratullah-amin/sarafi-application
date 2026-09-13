@@ -37,9 +37,6 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             <h3 className="text-sm font-bold text-amber-950 uppercase tracking-wide">
               {t.reviewTransaction}
             </h3>
-            <p className="text-xs text-amber-800 mt-0.5">
-              You are about to commit an authoritative currency exchange.
-            </p>
           </div>
         </div>
 

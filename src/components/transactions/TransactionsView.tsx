@@ -17,7 +17,7 @@ import { Button } from '../common/Button';
 import { TransactionDetailDrawer } from './TransactionDetailDrawer';
 
 export const TransactionsView: React.FC = () => {
-  const { refreshKey, addToast } = useApp();
+  const { refreshKey, addToast, t, isRTL } = useApp();
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
@@ -118,8 +118,8 @@ export const TransactionsView: React.FC = () => {
     if (filteredAndSorted.length === 0) {
       addToast({
         type: 'warning',
-        title: 'No Records',
-        message: 'No transactions match current filters to export.',
+        title: t.noTransactionsFound,
+        message: t.noTransactionsFound,
       });
       return;
     }
@@ -152,8 +152,8 @@ export const TransactionsView: React.FC = () => {
 
     addToast({
       type: 'success',
-      title: 'Ledger Exported',
-      message: `Exported ${filteredAndSorted.length} transactions to CSV.`,
+      title: t.exportCsv,
+      message: `${t.exportCsv} (${filteredAndSorted.length})`,
     });
   };
 
@@ -164,10 +164,10 @@ export const TransactionsView: React.FC = () => {
         <div>
           <h1 className="text-xl font-black text-slate-950 tracking-tight flex items-center gap-2">
             <FileText className="w-5 h-5 text-slate-900" />
-            <span>Authoritative Transaction Explorer</span>
+            <span>{t.transactionLedger}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Audit-grade record of foreign exchange, remittances, transfers, and ledger adjustments
+            {t.generalLedger} • {t.exchangeTerminalF2} • {t.hawalaDesk}
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export const TransactionsView: React.FC = () => {
             onClick={handleExportCsv}
             leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            Export CSV
+            {t.exportCsv}
           </Button>
         </div>
       </div>
@@ -188,16 +188,16 @@ export const TransactionsView: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           {/* Search */}
           <div className="relative lg:col-span-2">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute ltr:left-3 rtl:right-3 top-2.5" />
             <input
               type="text"
-              placeholder="Search reference, customer, teller..."
+              placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={e => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
+              className="w-full ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-slate-900 bg-white"
             />
           </div>
 
@@ -211,10 +211,10 @@ export const TransactionsView: React.FC = () => {
               }}
               className="w-full py-1.5 px-2.5 text-xs font-medium border border-slate-300 rounded-lg outline-none bg-white text-slate-700"
             >
-              <option value="all">All Statuses</option>
-              <option value="completed">Completed</option>
-              <option value="reversed">Reversed</option>
-              <option value="pending_approval">Pending Approval</option>
+              <option value="all">{t.all} ({t.status})</option>
+              <option value="completed">{t.statusCompleted}</option>
+              <option value="reversed">{t.statusReversed}</option>
+              <option value="pending_approval">{t.statusPending}</option>
             </select>
           </div>
 
@@ -228,11 +228,11 @@ export const TransactionsView: React.FC = () => {
               }}
               className="w-full py-1.5 px-2.5 text-xs font-medium border border-slate-300 rounded-lg outline-none bg-white text-slate-700"
             >
-              <option value="all">All Types</option>
-              <option value="exchange">Exchange</option>
-              <option value="remittance_send">Remittance Send</option>
-              <option value="remittance_payout">Remittance Payout</option>
-              <option value="settlement">Settlement</option>
+              <option value="all">{t.all} ({t.type})</option>
+              <option value="exchange">{t.exchange}</option>
+              <option value="remittance_send">{t.hawalaSend}</option>
+              <option value="remittance_payout">{t.hawalaPayout}</option>
+              <option value="settlement">{t.settlement}</option>
             </select>
           </div>
 
@@ -246,7 +246,7 @@ export const TransactionsView: React.FC = () => {
               }}
               className="w-full py-1.5 px-2.5 text-xs font-medium border border-slate-300 rounded-lg outline-none bg-white text-slate-700"
             >
-              <option value="all">All Currencies</option>
+              <option value="all">{t.all} ({t.currency})</option>
               <option value="USD">USD</option>
               <option value="AFN">AFN</option>
               <option value="EUR">EUR</option>
@@ -259,7 +259,7 @@ export const TransactionsView: React.FC = () => {
         {/* Date presets & Quick counter */}
         <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Period:</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">{t.time}:</span>
             <button
               onClick={() => {
                 setDateRangePreset('today');
@@ -269,7 +269,7 @@ export const TransactionsView: React.FC = () => {
                 dateRangePreset === 'today' ? 'bg-slate-900 text-white font-bold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              Today
+              {t.timeRange1D}
             </button>
             <button
               onClick={() => {
@@ -280,19 +280,19 @@ export const TransactionsView: React.FC = () => {
                 dateRangePreset === 'all' ? 'bg-slate-900 text-white font-bold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              All Time
+              {t.all}
             </button>
           </div>
 
           <div className="text-slate-500 font-mono text-[11px]">
-            Showing <span className="font-bold text-slate-900">{filteredAndSorted.length}</span> matching vouchers
+            {filteredAndSorted.length} {t.recentTransactions}
           </div>
         </div>
       </div>
 
       {/* Enterprise Data Table (Desktop) */}
       <div className="hidden md:block bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-        <table className="w-full text-left border-collapse text-xs">
+        <table className="w-full text-left rtl:text-right border-collapse text-xs">
           <thead className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
             <tr>
               <th
@@ -300,7 +300,7 @@ export const TransactionsView: React.FC = () => {
                 className="py-3 px-4 font-bold cursor-pointer hover:text-slate-900"
               >
                 <div className="flex items-center gap-1">
-                  <span>REFERENCE</span>
+                  <span>{t.referenceNumber}</span>
                   <ArrowUpDown className="w-3 h-3" />
                 </div>
               </th>
@@ -309,33 +309,33 @@ export const TransactionsView: React.FC = () => {
                 className="py-3 px-4 font-bold cursor-pointer hover:text-slate-900"
               >
                 <div className="flex items-center gap-1">
-                  <span>DATE / TIME</span>
+                  <span>{t.date}</span>
                   <ArrowUpDown className="w-3 h-3" />
                 </div>
               </th>
-              <th className="py-3 px-4 font-bold">CUSTOMER</th>
-              <th className="py-3 px-4 font-bold">TYPE</th>
+              <th className="py-3 px-4 font-bold">{t.customer}</th>
+              <th className="py-3 px-4 font-bold">{t.type}</th>
               <th
                 onClick={() => handleToggleSort('sourceAmount')}
-                className="py-3 px-4 font-bold text-right cursor-pointer hover:text-slate-900"
+                className="py-3 px-4 font-bold text-right rtl:text-left cursor-pointer hover:text-slate-900"
               >
-                <div className="flex items-center justify-end gap-1">
-                  <span>TENDERED</span>
+                <div className="flex items-center justify-end rtl:justify-start gap-1">
+                  <span>{t.amount}</span>
                   <ArrowUpDown className="w-3 h-3" />
                 </div>
               </th>
-              <th className="py-3 px-4 font-bold text-right">DISBURSED</th>
-              <th className="py-3 px-4 font-bold text-right">RATE</th>
-              <th className="py-3 px-4 font-bold text-center">STATUS</th>
-              <th className="py-3 px-4 font-bold text-right">OPERATOR</th>
-              <th className="py-3 px-4 font-bold text-center">VIEW</th>
+              <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.disbursed}</th>
+              <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.rate}</th>
+              <th className="py-3 px-4 font-bold text-center">{t.status}</th>
+              <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.cashier}</th>
+              <th className="py-3 px-4 font-bold text-center">{t.viewAll}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 font-mono">
             {paginatedList.length === 0 ? (
               <tr>
                 <td colSpan={10} className="py-12 text-center text-slate-400 font-sans text-xs">
-                  No transaction records found matching your filters.
+                  {t.noTransactionsFound}
                 </td>
               </tr>
             ) : (
@@ -359,19 +359,19 @@ export const TransactionsView: React.FC = () => {
                       {tx.type.replace('_', ' ')}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right font-bold text-slate-900">
+                  <td className="py-3 px-4 text-right rtl:text-left font-bold text-slate-900">
                     {formatAmount(tx.sourceAmount, tx.sourceCurrency)} {tx.sourceCurrency}
                   </td>
-                  <td className="py-3 px-4 text-right font-bold text-emerald-700">
+                  <td className="py-3 px-4 text-right rtl:text-left font-bold text-emerald-700">
                     {formatAmount(tx.destinationAmount, tx.destinationCurrency)} {tx.destinationCurrency}
                   </td>
-                  <td className="py-3 px-4 text-right text-slate-600">
+                  <td className="py-3 px-4 text-right rtl:text-left text-slate-600">
                     {formatRate(tx.rate)}
                   </td>
                   <td className="py-3 px-4 text-center">
                     <StatusBadge status={tx.status} />
                   </td>
-                  <td className="py-3 px-4 text-right text-slate-500 font-sans text-[11px] truncate max-w-[100px]">
+                  <td className="py-3 px-4 text-right rtl:text-left text-slate-500 font-sans text-[11px] truncate max-w-[100px]">
                     {tx.operatorName.split(' ')[0]}
                   </td>
                   <td className="py-3 px-4 text-center">
@@ -388,7 +388,7 @@ export const TransactionsView: React.FC = () => {
         {/* Pagination Bar */}
         <div className="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
           <div>
-            Page <span className="font-bold text-slate-900">{currentPage}</span> of{' '}
+            {t.page} <span className="font-bold text-slate-900">{currentPage}</span> {t.of}{' '}
             <span className="font-bold text-slate-900">{totalPages}</span>
           </div>
 
@@ -398,18 +398,18 @@ export const TransactionsView: React.FC = () => {
               size="sm"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-              leftIcon={<ChevronLeft className="w-3.5 h-3.5" />}
+              leftIcon={<ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />}
             >
-              Previous
+              {t.previous}
             </Button>
             <Button
               variant="outline"
               size="sm"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-              rightIcon={<ChevronRight className="w-3.5 h-3.5" />}
+              rightIcon={<ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />}
             >
-              Next
+              {t.next}
             </Button>
           </div>
         </div>
@@ -435,13 +435,13 @@ export const TransactionsView: React.FC = () => {
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 font-mono text-xs">
               <div>
-                <span className="text-[9px] text-slate-400 block uppercase">In</span>
+                <span className="text-[9px] text-slate-400 block uppercase">{t.source}</span>
                 <span className="font-bold text-slate-900">
                   {formatAmount(tx.sourceAmount, tx.sourceCurrency)} {tx.sourceCurrency}
                 </span>
               </div>
-              <div className="text-right">
-                <span className="text-[9px] text-slate-400 block uppercase">Out</span>
+              <div className="text-right rtl:text-left">
+                <span className="text-[9px] text-slate-400 block uppercase">{t.destination}</span>
                 <span className="font-bold text-emerald-700">
                   {formatAmount(tx.destinationAmount, tx.destinationCurrency)} {tx.destinationCurrency}
                 </span>
@@ -459,14 +459,14 @@ export const TransactionsView: React.FC = () => {
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               className="px-3 py-1 bg-slate-100 rounded disabled:opacity-50"
             >
-              Prev
+              {t.previous}
             </button>
             <button
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               className="px-3 py-1 bg-slate-100 rounded disabled:opacity-50"
             >
-              Next
+              {t.next}
             </button>
           </div>
         </div>

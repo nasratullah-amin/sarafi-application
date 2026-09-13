@@ -211,8 +211,8 @@ export const Sidebar: React.FC = () => {
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
           <div className="truncate">
-            <div className="text-white font-semibold truncate leading-tight capitalize">{role} Mode</div>
-            <div className="text-slate-400 text-[10px] font-mono truncate">SSL Pinning Active</div>
+            <div className="text-white font-semibold truncate leading-tight capitalize">{t.role}: {role}</div>
+            <div className="text-slate-400 text-[10px] font-mono truncate">{t.online} • TLS 1.3</div>
           </div>
         </div>
       </div>

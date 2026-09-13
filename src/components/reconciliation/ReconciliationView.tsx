@@ -42,8 +42,8 @@ export const ReconciliationView: React.FC = () => {
     if (!resolutionNote.trim()) {
       addToast({
         type: 'error',
-        title: 'Resolution Justification Required',
-        message: 'Please document why this variance is being resolved.',
+        title: t.error,
+        message: `${t.investigationNotes}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -70,8 +70,8 @@ export const ReconciliationView: React.FC = () => {
 
       addToast({
         type: 'success',
-        title: 'Discrepancy Resolved',
-        message: `Ledger reconciliation updated for ${selectedDiscrepancy.name}.`,
+        title: t.statusCompleted,
+        message: `${selectedDiscrepancy.name} - ${t.statusCompleted}`,
       });
 
       setIsModalOpen(false);
@@ -79,8 +79,8 @@ export const ReconciliationView: React.FC = () => {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Resolution Failed',
-        message: err.message || 'Server failed to commit reconciliation entry.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsResolving(false);
@@ -97,13 +97,13 @@ export const ReconciliationView: React.FC = () => {
             <span>{t.navReconciliation}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            End-of-day cash counts, vault verification, variance investigations, and supervisor sign-offs
+            {t.cashVarianceDesc}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-slate-200 text-slate-700">
-            {t.discrepancies}: {flaggedBoxes.length}
+            {t.discrepancy}: {flaggedBoxes.length}
           </span>
         </div>
       </div>
@@ -115,10 +115,10 @@ export const ReconciliationView: React.FC = () => {
             <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div>
               <h3 className="font-bold text-amber-950 text-xs uppercase tracking-wider">
-                Unresolved Operational Discrepancies Require Supervisor Sign-off
+                {t.cashVarianceDetected}
               </h3>
               <p className="text-xs text-amber-800 mt-0.5 leading-relaxed">
-                The Sarafi accounting protocol mandates that before the branch day can be closed, every physical cash variance must either be resolved by a physical recount or posted to Account 5040 (Cash Shortage / Overage).
+                {t.cashVarianceDesc}
               </p>
             </div>
           </div>
@@ -191,7 +191,7 @@ export const ReconciliationView: React.FC = () => {
           <div>
             <h3 className="text-sm font-bold text-slate-900">{t.allBalanced}</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-              Every teller drawer matches expected general ledger balances with zero net variance.
+              {t.statusCompleted}
             </p>
           </div>
         </div>
@@ -209,7 +209,7 @@ export const ReconciliationView: React.FC = () => {
           <div className="space-y-4 text-xs">
             <div className="space-y-2">
               <label className="font-bold text-slate-800 uppercase block">
-                Select Resolution Method
+                {t.type}
               </label>
               <div className="space-y-2">
                 <label className="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
@@ -223,10 +223,10 @@ export const ReconciliationView: React.FC = () => {
                   />
                   <div>
                     <span className="font-bold text-slate-900 block">
-                      Supervisor Recount Verified (Clear Discrepancy)
+                      {t.recountClear}
                     </span>
                     <span className="text-[11px] text-slate-500">
-                      Physical cash recount performed under dual supervision confirmed all notes are accounted for.
+                      {t.physicalBalance} = {t.expectedBalance}
                     </span>
                   </div>
                 </label>
@@ -242,10 +242,10 @@ export const ReconciliationView: React.FC = () => {
                   />
                   <div>
                     <span className="font-bold text-slate-900 block">
-                      Post Compensatory Journal Entry (Account 5040)
+                      {t.journalAdjustment}
                     </span>
                     <span className="text-[11px] text-slate-500">
-                      Authorizes double-entry posting to Cash Over/Short account with audit log retention.
+                      {t.navAccounting} 5040
                     </span>
                   </div>
                 </label>

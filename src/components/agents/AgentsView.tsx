@@ -44,8 +44,8 @@ export const AgentsView: React.FC = () => {
     if (isNaN(amt) || amt <= 0) {
       addToast({
         type: 'error',
-        title: 'Invalid Amount',
-        message: 'Enter a valid settlement amount.',
+        title: t.error,
+        message: `${t.amount}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -55,8 +55,8 @@ export const AgentsView: React.FC = () => {
       await api.settleAgentBalance(selectedAgent.id, amt, settlementNotes || 'Corridor clearing settlement');
       addToast({
         type: 'success',
-        title: 'Settlement Committed',
-        message: `Settlement of $${amt.toLocaleString()} posted to ${selectedAgent.name}.`,
+        title: t.statusCompleted,
+        message: `${t.settlement}: $${amt.toLocaleString()} - ${selectedAgent.name}`,
       });
       setIsSettlementOpen(false);
       triggerRefresh();
@@ -64,8 +64,8 @@ export const AgentsView: React.FC = () => {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Settlement Error',
-        message: err.message || 'Could not record settlement.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsProcessing(false);
@@ -82,7 +82,7 @@ export const AgentsView: React.FC = () => {
             <span>{t.navAgents}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Hawala partner clearing balances, credit exposures, and inter-city settlement reconciliations
+            {t.hawalaCorridors} • {t.currentBalance} • {t.settlement}
           </p>
         </div>
       </div>
@@ -129,7 +129,7 @@ export const AgentsView: React.FC = () => {
 
                   <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
                     <span className="text-[11px] font-bold uppercase text-slate-600">
-                      {isReceivable ? 'Due From Agent:' : isPayable ? 'Due To Agent:' : `${t.currentBalance}:`}
+                      {isReceivable ? `${t.receivables}:` : isPayable ? `${t.payables}:` : `${t.currentBalance}:`}
                     </span>
                     <span
                       className={`font-black text-sm ${
@@ -195,9 +195,9 @@ export const AgentsView: React.FC = () => {
                 onChange={e => setSettlementMethod(e.target.value as any)}
                 className="w-full p-2.5 border border-slate-300 rounded-lg text-xs bg-white outline-none font-medium"
               >
-                <option value="cash">Physical Cash Delivery (Handover)</option>
-                <option value="bank_wire">Bank Wire Transfer (SWIFT / Local IBAN)</option>
-                <option value="contra_clearing">Contra Clearing (Offset Hawala Pool)</option>
+                <option value="cash">{t.handover}</option>
+                <option value="bank_wire">{t.bankWire}</option>
+                <option value="contra_clearing">{t.contraClearing}</option>
               </select>
             </div>
 

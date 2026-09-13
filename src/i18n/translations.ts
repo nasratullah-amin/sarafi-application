@@ -330,6 +330,192 @@ export interface TranslationDict {
   account: string;
   navAdmin: string;
   limit: string;
+
+  // System Security & Header
+  sslPinningActive: string;
+  allBranches: string;
+
+  // Status Badges
+  statusCompleted: string;
+  statusPendingApproval: string;
+  statusPendingReview: string;
+  statusPending: string;
+  statusDraft: string;
+  statusInvestigating: string;
+  statusDiscrepancy: string;
+  statusBalanced: string;
+  statusVerified: string;
+  statusRejected: string;
+  statusCancelled: string;
+  statusReversed: string;
+  statusAuthorized: string;
+  statusResolved: string;
+  statusApprovedAdjustment: string;
+
+  // Transaction Detail & Ledger
+  financialRecord: string;
+  copyRef: string;
+  copied: string;
+  tenderedInflow: string;
+  disbursedOutflow: string;
+  teller: string;
+  operationNotes: string;
+  auditComplianceTrail: string;
+  ledgerAccountingPosting: string;
+  accountCodeAndTitle: string;
+  debit: string;
+  credit: string;
+  printAuditedSlip: string;
+  reversalReasonRequired: string;
+  reversalReasonPlaceholder: string;
+  executeReversal: string;
+  reversalConfirmNotice: string;
+  searchTxPlaceholder: string;
+  period: string;
+  today: string;
+  last7Days: string;
+  allTime: string;
+  inflow: string;
+  outflow: string;
+  noTransactionsFound: string;
+
+  // Exchange Terminal & Modals
+  quickPreset: string;
+  noCustomerFound: string;
+  branchLocation: string;
+  tel: string;
+  teller1: string;
+  signedReceiptProof: string;
+  customerSignature: string;
+  cashierSeal: string;
+  verifiedReceipt: string;
+  confirmPhysicalCashAgreement: string;
+  idempotencyGuardActive: string;
+  txSuccessNotice: string;
+  candlestickView: string;
+  lineView: string;
+  openPrice: string;
+  highPrice: string;
+  lowPrice: string;
+  closePrice: string;
+
+  // Customers & KYC
+  customersSubtitle: string;
+  searchCustomerPlaceholder: string;
+  totalKycRegistered: string;
+  corporateTraders: string;
+  totalBalanceUSD: string;
+  noCustomersMatch: string;
+  onboardCustomer: string;
+  tazkiraId: string;
+  accountType: string;
+  individual: string;
+  corporate: string;
+
+  // Agents & Counterparties
+  agentsSubtitle: string;
+  netReceivable: string;
+  netPayable: string;
+  settleBalance: string;
+  settlementMethod: string;
+  contraClearing: string;
+  bankWire: string;
+
+  // Accounting & Reports
+  accountingSubtitle: string;
+  pnl: string;
+  chartOfAccounts: string;
+  operatingPnlYtd: string;
+  revenueStreams: string;
+  netOperatingMargin: string;
+  totalSystemExposure: string;
+  prudentialCompliance: string;
+  withinDabThresholds: string;
+  portfolioPercent: string;
+  statusCompliant: string;
+
+  // Reconciliation & Cash Count
+  reconciliationSubtitle: string;
+  varianceAudit: string;
+  recountAndClear: string;
+  glWriteoff: string;
+  resolveDiscrepancy: string;
+
+  // Audit & Administration
+  auditSubtitle: string;
+  adminSubtitle: string;
+  activeOperators: string;
+  segregationMatrix: string;
+  capability: string;
+  authorized: string;
+
+  // Security & Hardening
+  securityTitle: string;
+  securitySubtitle: string;
+  interfaceDisplayTheme: string;
+  cleanLightMode: string;
+  cleanLightModeDesc: string;
+  proEliteDarkMode: string;
+  proEliteDarkModeDesc: string;
+  sessionLock: string;
+  requireDualApproval: string;
+  enforceIpWhitelist: string;
+  applySecurityPolicy: string;
+
+  // Command Palette & Notifications
+  openExchangeTerminal: string;
+  startHawala: string;
+  cashboxBalancing: string;
+  viewMarketBoard: string;
+  switchToDark: string;
+  switchToLight: string;
+  notificationSubtitle: string;
+  markAllRead: string;
+  noNotifications: string;
+
+  // Additional Operational & Verification Keys
+  identityDocument: string;
+  trader: string;
+  agent: string;
+  statusInvalid: string;
+  actionFailed: string;
+  noResultsFound: string;
+  source: string;
+  spread: string;
+  securityLogs: string;
+  highValueWarning: string;
+  marketVolatilityNotice: string;
+  saveRate: string;
+  recountClear: string;
+  journalAdjustment: string;
+  verificationCode: string;
+  auditStatus: string;
+  usdEquivalent: string;
+  grossProfit: string;
+  spreadRate: string;
+  commissionFee: string;
+  expenses: string;
+  complianceOfficer: string;
+  saveChanges: string;
+  generalLedger: string;
+  hawalaSend: string;
+  hawalaPayout: string;
+  referenceNumber: string;
+  page: string;
+  of: string;
+  previous: string;
+  next: string;
+
+  profitAndLoss: string;
+  revenue: string;
+  commissionShare: string;
+  totalTradeVolume: string;
+  netIncome: string;
+  hawalaCorridors: string;
+  receivables: string;
+  payables: string;
+  handover: string;
+  actionReversal: string;
 }
 
 const enDict: TranslationDict = {
@@ -648,6 +834,191 @@ const enDict: TranslationDict = {
   account: 'Account',
   navAdmin: 'Administration & Security',
   limit: 'Credit Limit',
+
+  // System Security & Header
+  sslPinningActive: 'SSL Pinning Active',
+  allBranches: 'All Branches',
+
+  // Status Badges
+  statusCompleted: 'Completed',
+  statusPendingApproval: 'Pending Approval',
+  statusPendingReview: 'Pending Review',
+  statusPending: 'Pending',
+  statusDraft: 'Draft',
+  statusInvestigating: 'Investigating',
+  statusDiscrepancy: 'Discrepancy',
+  statusBalanced: 'Balanced',
+  statusVerified: 'Verified',
+  statusRejected: 'Rejected',
+  statusCancelled: 'Cancelled',
+  statusReversed: 'Reversed',
+  statusAuthorized: 'Authorized',
+  statusResolved: 'Resolved',
+  statusApprovedAdjustment: 'Approved Adjustment',
+
+  // Transaction Detail & Ledger
+  financialRecord: 'Financial Record',
+  copyRef: 'Copy Reference',
+  copied: 'Copied',
+  tenderedInflow: 'Tendered Inflow (Customer Paid)',
+  disbursedOutflow: 'Disbursed Outflow (Customer Received)',
+  teller: 'Teller',
+  operationNotes: 'Operation Notes',
+  auditComplianceTrail: 'Audit & Compliance Trail',
+  ledgerAccountingPosting: 'Ledger & Accounting Posting',
+  accountCodeAndTitle: 'Account Code & Title',
+  debit: 'Debit',
+  credit: 'Credit',
+  printAuditedSlip: 'Print Audited Slip',
+  reversalReasonRequired: 'Reversal Reason Required',
+  reversalReasonPlaceholder: 'Enter official audit justification for reversal...',
+  executeReversal: 'Execute Reversal',
+  reversalConfirmNotice: 'Compensating ledger entries will be posted. This action is immutable.',
+  searchTxPlaceholder: 'Search reference, customer, teller...',
+  period: 'Period',
+  today: 'Today',
+  last7Days: 'Last 7 Days',
+  allTime: 'All Time',
+  inflow: 'Inflow',
+  outflow: 'Outflow',
+  noTransactionsFound: 'No transactions match the selected filters.',
+
+  // Exchange Terminal & Modals
+  quickPreset: 'Presets',
+  noCustomerFound: 'No customer found',
+  branchLocation: 'Branch Location',
+  tel: 'Phone / Tel',
+  teller1: 'Teller Station #1',
+  signedReceiptProof: 'Receipt valid as official proof of exchange.',
+  customerSignature: 'Customer Signature',
+  cashierSeal: 'Cashier Stamp & Seal',
+  verifiedReceipt: 'System Signed • Central Ledger Synced',
+  confirmPhysicalCashAgreement: 'I verify physical cash has been counted and customer agreement confirmed.',
+  idempotencyGuardActive: 'Idempotency Guard Active • Non-reversible financial commit',
+  txSuccessNotice: 'Transaction Authorized & Recorded',
+  candlestickView: 'Candlestick (OHLC)',
+  lineView: 'Line Chart',
+  openPrice: 'Open',
+  highPrice: 'High',
+  lowPrice: 'Low',
+  closePrice: 'Close',
+
+  // Customers & KYC
+  customersSubtitle: 'KYC compliance registry, Tazkira national IDs, trade balances, and credit limits',
+  searchCustomerPlaceholder: 'Search customer by name, code (CUST-...), or mobile phone...',
+  totalKycRegistered: 'Total KYC Registered',
+  corporateTraders: 'Corporate Traders',
+  totalBalanceUSD: 'Total Balance (USD)',
+  noCustomersMatch: 'No customers match your search criteria.',
+  onboardCustomer: 'Onboard Customer',
+  tazkiraId: 'Tazkira / National ID',
+  accountType: 'Account Type',
+  individual: 'Individual',
+  corporate: 'Corporate',
+
+  // Agents & Counterparties
+  agentsSubtitle: 'Hawala partner clearing balances, credit exposures, and inter-city settlement reconciliations',
+  netReceivable: 'Net Receivable (Sarafi Claims)',
+  netPayable: 'Net Payable (Agent Claims)',
+  settleBalance: 'Settle Balance',
+  settlementMethod: 'Settlement Method',
+  contraClearing: 'Contra Clearing (Corridor Offset)',
+  bankWire: 'Bank Wire / Hawala Transfer',
+
+  // Accounting & Reports
+  accountingSubtitle: 'Double-entry journal postings, Chart of Accounts, trial balance, and operating P&L',
+  pnl: 'Profit & Loss (P&L)',
+  chartOfAccounts: 'Chart of Accounts',
+  operatingPnlYtd: 'Operating Profit & Loss Statement (YTD)',
+  revenueStreams: 'Revenue Streams',
+  netOperatingMargin: 'Net Operating Margin',
+  totalSystemExposure: 'Total System Exposure (USD Equivalent)',
+  prudentialCompliance: 'Prudential Limit Compliance',
+  withinDabThresholds: 'Within DAB Thresholds (< 20% Net Single Asset)',
+  portfolioPercent: 'Portfolio %',
+  statusCompliant: 'Compliant',
+
+  // Reconciliation & Cash Count
+  reconciliationSubtitle: 'End-of-day cash counts, vault verification, variance investigations, and supervisor sign-offs',
+  varianceAudit: 'Cashbox Reconciliation & Physical Variance Audit',
+  recountAndClear: 'Physical Recount Matched (Clear Variance)',
+  glWriteoff: 'Write-off to General Ledger Loss',
+  resolveDiscrepancy: 'Resolve Discrepancy',
+
+  // Audit & Administration
+  auditSubtitle: 'Immutable log of every user action, rate change, reversal, cashbox variance, and approval event',
+  adminSubtitle: 'Operational segregation of duties, staff credentials, and permission hierarchy',
+  activeOperators: 'Active System Operators & Assigned Roles',
+  segregationMatrix: 'Enterprise Segregation of Duties Matrix',
+  capability: 'Operational Capability',
+  authorized: 'Authorized',
+
+  // Security & Hardening
+  securityTitle: 'Operational Application Security & Station Hardening',
+  securitySubtitle: 'Financial grade security posture: session timeouts, anti-replay guards, and branch IP whitelisting',
+  interfaceDisplayTheme: 'Interface Display Theme Mode',
+  cleanLightMode: 'Clean Light Mode',
+  cleanLightModeDesc: 'High-contrast daylight banking workspace with crisp typography.',
+  proEliteDarkMode: 'Pro Elite Dark Mode',
+  proEliteDarkModeDesc: 'High-throughput trading floor aesthetic, deep obsidian tones, and low eye strain.',
+  sessionLock: 'Automatic Inactivity Session Lock',
+  requireDualApproval: 'Require Dual Supervisor Approval on High-Value Trades (> $5,000)',
+  enforceIpWhitelist: 'Enforce Branch Subnet / IP Range Whitelisting',
+  applySecurityPolicy: 'Apply Security Policy',
+
+  // Command Palette & Notifications
+  openExchangeTerminal: 'Open FX Exchange Terminal',
+  startHawala: 'Start New Hawala Remittance',
+  cashboxBalancing: 'Cashbox Physical Count & Balancing',
+  viewMarketBoard: 'View Live Market Rates Board',
+  switchToDark: 'Switch to Pro Elite Dark Mode',
+  switchToLight: 'Switch to Clean Light Mode',
+  notificationSubtitle: 'Critical approvals, cash variances, and security events',
+  markAllRead: 'Mark all as read',
+  noNotifications: 'No notifications found.',
+
+  identityDocument: 'Identity Document / Tazkira',
+  trader: 'Trader',
+  agent: 'Agent',
+  statusInvalid: 'Invalid Entry',
+  actionFailed: 'Action Failed',
+  noResultsFound: 'No matching records found',
+  source: 'Source',
+  spread: 'Spread',
+  securityLogs: 'Security Audit Logs',
+  highValueWarning: 'High-Value Regulatory Compliance Alert',
+  marketVolatilityNotice: 'Notice: Market rates reflect Sarai Shahzada real-time benchmarking',
+  saveRate: 'Save Operational Rate',
+  recountClear: 'Recount & Clear',
+  journalAdjustment: 'Post Journal Adjustment',
+  verificationCode: 'Verification Code',
+  auditStatus: 'Audit Status',
+  usdEquivalent: 'USD Equivalent',
+  grossProfit: 'Gross Profit',
+  spreadRate: 'Spread Rate',
+  commissionFee: 'Commission Fee',
+  expenses: 'Operating Expenses',
+  complianceOfficer: 'Compliance Officer',
+  saveChanges: 'Save Changes',
+  generalLedger: 'General Ledger',
+  hawalaSend: 'Send Hawala',
+  hawalaPayout: 'Payout Hawala',
+  referenceNumber: 'Reference Number',
+  page: 'Page',
+  of: 'of',
+  previous: 'Previous',
+  next: 'Next',
+
+  profitAndLoss: 'Profit & Loss Statement',
+  revenue: 'Revenue',
+  commissionShare: 'Commission Revenue Share',
+  totalTradeVolume: 'Total Trade Volume',
+  netIncome: 'Net Operating Income',
+  hawalaCorridors: 'Active Hawala Corridors',
+  receivables: 'Receivables',
+  payables: 'Payables',
+  handover: 'Cash Handover',
+  actionReversal: 'Transaction Reversal',
 };
 
 const faDict: TranslationDict = {
@@ -966,6 +1337,191 @@ const faDict: TranslationDict = {
   account: 'حساب مالی',
   navAdmin: 'ادمین و مدیریت امنیت',
   limit: 'سقف اعتبار',
+
+  // System Security & Header
+  sslPinningActive: 'رمزنگاری امن SSL فعال',
+  allBranches: 'تمام شعبات',
+
+  // Status Badges
+  statusCompleted: 'تکمیل شده',
+  statusPendingApproval: 'در انتظار تایید',
+  statusPendingReview: 'در انتظار بررسی',
+  statusPending: 'در انتظار',
+  statusDraft: 'پیش‌نویس',
+  statusInvestigating: 'تحت بررسی',
+  statusDiscrepancy: 'دارای مغایرت',
+  statusBalanced: 'تراز شده',
+  statusVerified: 'تصدیق شده',
+  statusRejected: 'رد شده',
+  statusCancelled: 'لغو شده',
+  statusReversed: 'مسترد شده',
+  statusAuthorized: 'مجاز شده',
+  statusResolved: 'حل شده',
+  statusApprovedAdjustment: 'تعدیل تایید شده',
+
+  // Transaction Detail & Ledger
+  financialRecord: 'سند مالی معامله',
+  copyRef: 'کاپی شماره معامله',
+  copied: 'کاپی شد',
+  tenderedInflow: 'ورودی نقدی (پرداخت مشتری)',
+  disbursedOutflow: 'خروجی نقدی (دریافت مشتری)',
+  teller: 'صراف / متصدی',
+  operationNotes: 'یادداشت‌های معامله',
+  auditComplianceTrail: 'ردیابی تفتیش و انطباق',
+  ledgerAccountingPosting: 'ثبت در ژورنال و دفتر کل',
+  accountCodeAndTitle: 'کد و عنوان حساب',
+  debit: 'دبیت (بدهکار)',
+  credit: 'کردیت (بستانکار)',
+  printAuditedSlip: 'چاپ سند رسمی تفتیش',
+  reversalReasonRequired: 'دلیل استرداد الزامی است',
+  reversalReasonPlaceholder: 'دلیل رسمی استرداد جهت تفتیش را وارد نمایید...',
+  executeReversal: 'اجرای استرداد معامله',
+  reversalConfirmNotice: 'سند معکوس در دفتر کل ثبت خواهد شد. این عملیات غیرقابل بازگشت است.',
+  searchTxPlaceholder: 'جستجوی شماره معامله، مشتری، صراف...',
+  period: 'دوره زمانی',
+  today: 'امروز',
+  last7Days: '۷ روز اخیر',
+  allTime: 'کل دوره',
+  inflow: 'ورودی',
+  outflow: 'خروجی',
+  noTransactionsFound: 'هیچ معامله‌ای با فیلترهای انتخابی یافت نشد.',
+
+  // Exchange Terminal & Modals
+  quickPreset: 'مقادیر سریع',
+  noCustomerFound: 'مشتری یافت نشد',
+  branchLocation: 'موقعیت شعبه',
+  tel: 'شماره تماس',
+  teller1: 'میز شماره ۱ صرافی',
+  signedReceiptProof: 'این رسید سند رسمی و معتبر تبادله اسعار می‌باشد.',
+  customerSignature: 'امضای مشتری',
+  cashierSeal: 'مهر و امضای صراف',
+  verifiedReceipt: 'امضای دیجیتال سیستم • همگام با دفتر کل',
+  confirmPhysicalCashAgreement: 'تایید می‌گردد که نقدینگی فیزیکی دقیقاً شمارش شده و توافق مشتری اخذ گردید.',
+  idempotencyGuardActive: 'محافظت از ثبت تکراری فعال است • ثبت قطعی و غیرقابل بازگشت',
+  txSuccessNotice: 'معامله با موفقیت تایید و در دفاتر ثبت گردید',
+  candlestickView: 'نمودار شمعی (OHLC)',
+  lineView: 'نمودار خطی',
+  openPrice: 'آغاز',
+  highPrice: 'بالاترین',
+  lowPrice: 'پایین‌ترین',
+  closePrice: 'پایان',
+
+  // Customers & KYC
+  customersSubtitle: 'مرکز ثبت هویت KYC، تذکره، بیلانس و حدود اعتباری مشتریان',
+  searchCustomerPlaceholder: 'جستجوی نام مشتری، کد (CUST-...) یا شماره تلفن...',
+  totalKycRegistered: 'مجموع مشتریان تایید شده',
+  corporateTraders: 'مشتریان تجاری / شرکتی',
+  totalBalanceUSD: 'مجموع بیلانس (دالر)',
+  noCustomersMatch: 'هیچ مشتری با این مشخصات یافت نشد.',
+  onboardCustomer: 'ثبت مشتری جدید',
+  tazkiraId: 'نمبر تذکره یا پاسپورت',
+  accountType: 'نوعیت حساب',
+  individual: 'انفرادی / حقیقی',
+  corporate: 'تجاری / شرکتی',
+
+  // Agents & Counterparties
+  agentsSubtitle: 'حسابات تسویه‌حساب نمایندگان حواله، حدود اعتباری و موازنه شهری',
+  netReceivable: 'طلب صرافی از نماینده',
+  netPayable: 'بدهی صرافی به نماینده',
+  settleBalance: 'تسویه حساب',
+  settlementMethod: 'روش تسویه حساب',
+  contraClearing: 'تهاتر و تصفیه متقابل',
+  bankWire: 'انتقال بانکی یا حواله‌ای',
+
+  // Accounting & Reports
+  accountingSubtitle: 'دفتر روزنامه دوبل، جدول حساب‌ها (COA)، بیلانس آزمایشی و سود و زیان',
+  pnl: 'سود و زیان (P&L)',
+  chartOfAccounts: 'جدول کل حساب‌ها (COA)',
+  operatingPnlYtd: 'صورت سود و زیان عملیاتی (از ابتدای سال)',
+  revenueStreams: 'منابع عواید',
+  netOperatingMargin: 'حاشیه سود خالص عملیاتی',
+  totalSystemExposure: 'مجموع ریسک اسعار سیستم (معادل دالر)',
+  prudentialCompliance: 'رعایت مقررات احتیاطی',
+  withinDabThresholds: 'مطابق معیارات د افغانستان بانک (کمتر از ۲۰٪ در یک دارایی)',
+  portfolioPercent: 'فیصدی پورتفولیو',
+  statusCompliant: 'مطابق مقررات',
+
+  // Reconciliation & Cash Count
+  reconciliationSubtitle: 'شمارش پایان روز نقدینه، تایید خزانه، بررسی مغایرت‌ها و تایید مدیریت',
+  varianceAudit: 'تطبیق صندوق و تفتیش مغایرت فیزیکی',
+  recountAndClear: 'شمارش مجدد مطابقت دارد (رفع مغایرت)',
+  glWriteoff: 'ثبت در حساب کسری/اضافی صندوق (دفتر کل)',
+  resolveDiscrepancy: 'حل و تسویه مغایرت',
+
+  // Audit & Administration
+  auditSubtitle: 'ثبت تغییرناپذیر تمام اقدامات کاربران، تغییرات نرخ، استردادها و تفتیش',
+  adminSubtitle: 'تفکیک وظایف و اختیارات، مشخصات کارمندان و سطوح دسترسی',
+  activeOperators: 'اپراتورهای فعال سیستم و نقش‌های تخصیص‌یافته',
+  segregationMatrix: 'ماتریس تفکیک وظایف و امنیت مالی',
+  capability: 'صلاحیت عملیاتی',
+  authorized: 'مجاز',
+
+  // Security & Hardening
+  securityTitle: 'امنیت عملیاتی سیستم و ایمن‌سازی ایستگاه کاری',
+  securitySubtitle: 'امنیت پیشرفته بانکی: انقضای نشست، محافظت از ارسال مجدد و محدودیت IP',
+  interfaceDisplayTheme: 'حالت تم نمایشی سیستم',
+  cleanLightMode: 'حالت روشن استاندارد',
+  cleanLightModeDesc: 'فضای کاری استاندارد با کنتراست بالا برای استفاده در روشنایی روز.',
+  proEliteDarkMode: 'حالت تاریک حرفه‌ای (Elite)',
+  proEliteDarkModeDesc: 'محیط تاریک مخصوص صرافان با پس‌زمینه تیره و کاهش خستگی چشم.',
+  sessionLock: 'قفل خودکار نشست در صورت عدم فعالیت',
+  requireDualApproval: 'الزام تایید دومرحله‌ای مدیر برای معاملات کلان (بیش از ۵٬۰۰۰ دالر)',
+  enforceIpWhitelist: 'اعمال محدودیت شبکه محلی و آدرس IP مجاز شعبه',
+  applySecurityPolicy: 'ذخیره و اعمال پالیسی امنیتی',
+
+  // Command Palette & Notifications
+  openExchangeTerminal: 'ترمینال تبادله اسعار',
+  startHawala: 'ثبت حواله جدید',
+  cashboxBalancing: 'شمارش و تراز فیزیکی صندوق',
+  viewMarketBoard: 'مشاهده تابلوی نرخ‌های زنده بازار',
+  switchToDark: 'تغییر به حالت تاریک حرفه‌ای',
+  switchToLight: 'تغییر به حالت روشن استاندارد',
+  notificationSubtitle: 'تاییدات فوری، مغایرت‌های نقدی و هشدارهای امنیتی',
+  markAllRead: 'علامت‌گذاری همه به عنوان خوانده‌شده',
+  noNotifications: 'هیچ اعلانیه‌ای وجود ندارد.',
+
+  identityDocument: 'سند هویت / تذکره',
+  trader: 'تاجر / معامله‌دار',
+  agent: 'نماینده / کارگزار',
+  statusInvalid: 'ورودی نامعتبر',
+  actionFailed: 'عملیات ناموفق بود',
+  noResultsFound: 'هیچ ریکاردی یافت نشد',
+  source: 'مبدأ / منبع',
+  spread: 'تفاوت نرخ (اسپرد)',
+  securityLogs: 'گزارش‌های نظارتی و امنیتی',
+  highValueWarning: 'هشدار معاملات مبالغ بالا (DAB)',
+  marketVolatilityNotice: 'توجه: نرخ‌های بازار نشان‌دهنده مرجع لحظه‌ای سرای شهزاده است',
+  saveRate: 'ثبت نرخ عملیاتی',
+  recountClear: 'شمارش مجدد و تصفیه',
+  journalAdjustment: 'ثبت تعدیل روزنامچه',
+  verificationCode: 'کد تایید / رمز',
+  auditStatus: 'وضعیت تفتیش',
+  usdEquivalent: 'معادل دالری',
+  grossProfit: 'مفاد ناخالص',
+  spreadRate: 'نرخ تفاوت (مارجین)',
+  commissionFee: 'کارمزد / کمیشن',
+  expenses: 'مصارف عملیاتی',
+  complianceOfficer: 'مسئول انطباق و نظارت',
+  saveChanges: 'ذخیره تغییرات',
+  generalLedger: 'دفتر کل',
+  hawalaSend: 'ارسال حواله',
+  hawalaPayout: 'تادیات حواله',
+  referenceNumber: 'شماره مرجع / رفرنس',
+  page: 'صفحه',
+  of: 'از',
+  previous: 'قبلی',
+  next: 'بعدی',
+
+  profitAndLoss: 'صورت مفاد و ضرر',
+  revenue: 'عواید',
+  commissionShare: 'سهم کارمزد و کمیشن',
+  totalTradeVolume: 'مجموع حجم معاملات',
+  netIncome: 'درآمد خالص عملیاتی',
+  hawalaCorridors: 'کریدورهای فعال حواله',
+  receivables: 'طلبکاری‌ها (دریافتنی)',
+  payables: 'بدهکاری‌ها (پرداختنی)',
+  handover: 'تحویل و تسلیمی نقد',
+  actionReversal: 'فسخ و برگشت معامله',
 };
 
 const psDict: TranslationDict = {
@@ -1284,6 +1840,191 @@ const psDict: TranslationDict = {
   account: 'مالي حساب',
   navAdmin: 'اداره او مالي امنیت',
   limit: 'د کریډیټ حد',
+
+  // System Security & Header
+  sslPinningActive: 'فعاله امنه SSL اړیکه',
+  allBranches: 'ټولې څانګې',
+
+  // Status Badges
+  statusCompleted: 'بشپړ شوی',
+  statusPendingApproval: 'د تایید په تمه',
+  statusPendingReview: 'د کتنې په تمه',
+  statusPending: 'په تمه',
+  statusDraft: 'مسوده',
+  statusInvestigating: 'تر پلټنې لاندې',
+  statusDiscrepancy: 'توپیر لرونکی',
+  statusBalanced: 'تراز / برابر',
+  statusVerified: 'تصدیق شوی',
+  statusRejected: 'رد شوی',
+  statusCancelled: 'لغوه شوی',
+  statusReversed: 'بېرته ګرځول شوی',
+  statusAuthorized: 'مجاز شوی',
+  statusResolved: 'حل شوی',
+  statusApprovedAdjustment: 'تایید شوی سمون',
+
+  // Transaction Detail & Ledger
+  financialRecord: 'د معاملې مالي سند',
+  copyRef: 'د معاملې شمېره کاپي کړئ',
+  copied: 'کاپي شو',
+  tenderedInflow: 'نغده داخله (پیرودونکي ورکړل)',
+  disbursedOutflow: 'نغده وتنه (پیرودونکي واخیستل)',
+  teller: 'صراف / تحویلدار',
+  operationNotes: 'د معاملې یادښتونه',
+  auditComplianceTrail: 'د پلټنې او اطاعت تعقیب',
+  ledgerAccountingPosting: 'په ژورنال او عمومي دفتر کې ثبت',
+  accountCodeAndTitle: 'د حساب کوډ او سرلیک',
+  debit: 'ډیبیټ (پوروړی)',
+  credit: 'کریډیټ (پور ورکوونکی)',
+  printAuditedSlip: 'د تفتیش رسمي رسید چاپ کړئ',
+  reversalReasonRequired: 'د بېرته ګرځولو دلیل اړین دی',
+  reversalReasonPlaceholder: 'د بېرته ګرځولو رسمي لامل دلته ولیکئ...',
+  executeReversal: 'معامله بېرته وګرځوئ',
+  reversalConfirmNotice: 'په عمومي دفتر کې به برعکس سند ثبت شي. دا عمل نه بدلیدونکی دی.',
+  searchTxPlaceholder: 'د معاملې شمېره، پیرودونکی، صراف وپلټئ...',
+  period: 'موده',
+  today: 'نن',
+  last7Days: 'وروستۍ ۷ ورځې',
+  allTime: 'ټول وخت',
+  inflow: 'داخله',
+  outflow: 'وتنه',
+  noTransactionsFound: 'د ټاکل شویو فلټرونو سره هیڅ معامله ونه موندل شوه.',
+
+  // Exchange Terminal & Modals
+  quickPreset: 'چټک مقدارونه',
+  noCustomerFound: 'پیرودونکی ونه موندل شو',
+  branchLocation: 'د څانګې موقعیت',
+  tel: 'د اړیکې شمېره',
+  teller1: 'د صرافۍ ۱ شمېره مېز',
+  signedReceiptProof: 'دا رسید د اسعارو د تبادلې رسمي او معتبر سند دی.',
+  customerSignature: 'د پیرودونکي لاسلیک',
+  cashierSeal: 'د صراف ټاپه او لاسلیک',
+  verifiedReceipt: 'د سیستم ډیجیټل لاسلیک • له عمومي دفتر سره همغږی',
+  confirmPhysicalCashAgreement: 'زه تایید کوم چې نغدې پیسې شمېرل شوي او د پیرودونکي رضایت اخیستل شوی دی.',
+  idempotencyGuardActive: 'د تکراري ثبت ضد محافظ فعال دی • قطعي او نه بدلیدونکی ثبت',
+  txSuccessNotice: 'معامله په بریالیتوب سره تایید او ثبت شوه',
+  candlestickView: 'شمعي چارټ (OHLC)',
+  lineView: 'خطي چارټ',
+  openPrice: 'پیل',
+  highPrice: 'لوړ',
+  lowPrice: 'ټیټ',
+  closePrice: 'پای',
+
+  // Customers & KYC
+  customersSubtitle: 'د KYC د پېژندنې ثبت، تذکره، بیلانس او د پیرودونکو د کریډیټ حدونه',
+  searchCustomerPlaceholder: 'د پیرودونکي نوم، کوډ (CUST-...) یا د ټیلیفون شمېره وپلټئ...',
+  totalKycRegistered: 'ټول راجسټر شوي پیرودونکي',
+  corporateTraders: 'تجارتي / شرکتي پیرودونکي',
+  totalBalanceUSD: 'ټول بیلانس (ډالر)',
+  noCustomersMatch: 'د دې مشخصاتو سره هیڅ پیرودونکی ونه موندل شو.',
+  onboardCustomer: 'نوی پیرودونکی ثبت کړئ',
+  tazkiraId: 'د تذکرې یا پاسپورټ شمېره',
+  accountType: 'د حساب ډول',
+  individual: 'انفرادي / حقیقي',
+  corporate: 'تجارتي / شرکتي',
+
+  // Agents & Counterparties
+  agentsSubtitle: 'د حوالې د استازو د حساب تصفیه، د اعتبار کچه او توازن',
+  netReceivable: 'له استازي څخه د صرافۍ طلب',
+  netPayable: 'استازي ته د صرافۍ پور',
+  settleBalance: 'حساب تصفیه کړئ',
+  settlementMethod: 'د حساب تصفیه کولو طریقه',
+  contraClearing: 'متقابله تصفیه او تهاتر',
+  bankWire: 'بانکي لېږد یا حواله',
+
+  // Accounting & Reports
+  accountingSubtitle: 'دوه ګونی ژورنال، د حسابونو جدول (COA)، آزمایښتي بیلانس او ګټه او تاوان',
+  pnl: 'ګټه او تاوان (P&L)',
+  chartOfAccounts: 'د حسابونو عمومي جدول',
+  operatingPnlYtd: 'د عملیاتي ګټې او تاوان بیانیه (د کال له پیله)',
+  revenueStreams: 'د عوایدو سرچینې',
+  netOperatingMargin: 'خالصه عملیاتي ګټه',
+  totalSystemExposure: 'د سیستم ټول اسعاري خطر (د ډالرو معادل)',
+  prudentialCompliance: 'د بانکي احتیاطي مقرراتو رعایت',
+  withinDabThresholds: 'د افغانستان بانک د مقرراتو مطابق (له ۲۰٪ کم په یوه شتمنۍ کې)',
+  portfolioPercent: 'د پانګې سلنه',
+  statusCompliant: 'د مقرراتو مطابق',
+
+  // Reconciliation & Cash Count
+  reconciliationSubtitle: 'د ورځې په پای کې د نغدو پیسو شمېر، د خزانې تصدیق او د توپیرونو پلټنه',
+  varianceAudit: 'د صندوق تصفیه او د فزیکي توپیر تفتیش',
+  recountAndClear: 'بیا شمېر سم ووت (د توپیر پاکول)',
+  glWriteoff: 'په عمومي دفتر کې د کمښت/زیاتوالي ثبت',
+  resolveDiscrepancy: 'د توپیر حلول',
+
+  // Audit & Administration
+  auditSubtitle: 'د کاروونکو د ټولو کړنو، د نرخ بدلونونو او تفتیش نه بدلیدونکی ثبت',
+  adminSubtitle: 'د دندو جلاوالی، د کارکوونکو مشخصات او د واک کچې',
+  activeOperators: 'د سیستم فعال متصدیان او ځانګړي شوي رولونه',
+  segregationMatrix: 'د دندو د جلاوالي او مالي امنیت جدول',
+  capability: 'عملیاتي صلاحیت',
+  authorized: 'مجاز',
+
+  // Security & Hardening
+  securityTitle: 'د سیستم عملیاتي امنیت او د کاري سټیشن خوندي کول',
+  securitySubtitle: 'پرمختللی بانکي امنیت: د سیشن بندول او د IP محدودیت',
+  interfaceDisplayTheme: 'د ښودلو بڼه (روښانه / تیاره)',
+  cleanLightMode: 'معیاري روښانه حالت',
+  cleanLightModeDesc: 'د روښانه ورځې لپاره معیاري کاري چاپېریال.',
+  proEliteDarkMode: 'مسلکي تیاره حالت (Elite)',
+  proEliteDarkModeDesc: 'د سترګو د ساتنې او شپې د کار لپاره مسلکي تیاره بڼه.',
+  sessionLock: 'د نه فعالیت په صورت کې د سیشن اتومات تړل',
+  requireDualApproval: 'د لویو معاملو لپاره د مدیر دوه پړاویزه تاییدي (له ۵٬۰۰۰ ډالرو پورته)',
+  enforceIpWhitelist: 'د څانګې د مجاز IP محدودیت پلي کول',
+  applySecurityPolicy: 'د امنیتي پالیسۍ تطبیق',
+
+  // Command Palette & Notifications
+  openExchangeTerminal: 'د اسعارو د تبادلې ترمینل',
+  startHawala: 'نوې حواله ولېږئ',
+  cashboxBalancing: 'د صندوق فزیکي شمېر او برابرول',
+  viewMarketBoard: 'د بازار د ژوندیو نرخونو تخته وګورئ',
+  switchToDark: 'مسلکي تیاره حالت ته واړوئ',
+  switchToLight: 'معیاري روښانه حالت ته واړوئ',
+  notificationSubtitle: 'سملاسي تاییدونه، نغدي توپیرونه او امنیتي خبرتیاوې',
+  markAllRead: 'ټول لوستل شوي په نښه کړئ',
+  noNotifications: 'هیڅ خبرتیا نشته.',
+
+  identityDocument: 'د هویت سند / تذکره',
+  trader: 'سوداګر / سوداګریز',
+  agent: 'استازی / صراف',
+  statusInvalid: 'ناسم معلومات',
+  actionFailed: 'عملیات ناکام شو',
+  noResultsFound: 'هیڅ ریکارډ ونه موندل شو',
+  source: 'سرچینه / مبدا',
+  spread: 'د نرخ توپیر (سپریډ)',
+  securityLogs: 'د امنیتي څارنې راپورونه',
+  highValueWarning: 'د لوړو معاملو د څارنې خبرتیا',
+  marketVolatilityNotice: 'یادونه: د بازار نرخونه د سرای شهزاده د نرخونو پر بنسټ دي',
+  saveRate: 'عملیاتي نرخ ثبت کړئ',
+  recountClear: 'بیا شمېرنه او تصفیه',
+  journalAdjustment: 'د روزنامچې سمون ثبت کړئ',
+  verificationCode: 'د تایید کوډ',
+  auditStatus: 'د پلټنې حالت',
+  usdEquivalent: 'د ډالرو معادل',
+  grossProfit: 'ناخالصه ګټه',
+  spreadRate: 'د تفاوت نرخ',
+  commissionFee: 'کمیشن / حق الزحمه',
+  expenses: 'عملیاتي لګښتونه',
+  complianceOfficer: 'د څارنې او اطاعت مسؤل',
+  saveChanges: 'بدلونونه خوندي کړئ',
+  generalLedger: 'عمومي دفتر',
+  hawalaSend: 'حواله لېږل',
+  hawalaPayout: 'د حوالې تادیه',
+  referenceNumber: 'د ریفرینس شمېره',
+  page: 'پاڼه',
+  of: 'له',
+  previous: 'مخکینی',
+  next: 'بل',
+
+  profitAndLoss: 'د ګټې او تاوان بیانیه',
+  revenue: 'عواید',
+  commissionShare: 'د کمیشن او حق الزحمي برخه',
+  totalTradeVolume: 'د معاملو ټولیز حجم',
+  netIncome: 'خالصه عملیاتي ګټه',
+  hawalaCorridors: 'د حوالې فعالې لارې (کوریډور)',
+  receivables: 'ترلاسه کېدونکي (طلب)',
+  payables: 'ورکړل کېدونکي (پور)',
+  handover: 'نغدي تسلیمي',
+  actionReversal: 'د معاملي فسخه او بېرته ګرځول',
 };
 
 export const translations: Record<Language, TranslationDict> = {

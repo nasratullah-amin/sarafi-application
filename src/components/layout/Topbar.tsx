@@ -38,8 +38,8 @@ export const Topbar: React.FC = () => {
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
           className="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-          aria-label="Open Navigation Menu"
-          title="Open Navigation Menu"
+          aria-label={t.navOverview}
+          title={t.navOverview}
         >
           <Menu className="w-5 h-5" />
         </button>

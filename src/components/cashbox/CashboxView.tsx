@@ -73,8 +73,8 @@ export const CashboxView: React.FC = () => {
     if (isNaN(count)) {
       addToast({
         type: 'error',
-        title: 'Invalid Number',
-        message: 'Please enter a valid counted amount.',
+        title: t.error,
+        message: `${t.amount}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -90,11 +90,11 @@ export const CashboxView: React.FC = () => {
 
       addToast({
         type: updated.difference === 0 ? 'success' : 'warning',
-        title: updated.difference === 0 ? 'Cashbox Balanced' : 'Discrepancy Logged',
+        title: updated.difference === 0 ? t.balanced : t.discrepancy,
         message:
           updated.difference === 0
-            ? `${selectedBox.name} matches expected ledger balance perfectly.`
-            : `Variance of ${updated.difference} ${selectedBox.currency} flagged for branch supervisor.`,
+            ? `${selectedBox.name} - ${t.balanced}`
+            : `${t.variance}: ${updated.difference} ${selectedBox.currency}`,
       });
 
       setIsCountModalOpen(false);
@@ -102,8 +102,8 @@ export const CashboxView: React.FC = () => {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Audit Failed',
-        message: err.message || 'Could not record cashbox audit.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsSubmittingCount(false);

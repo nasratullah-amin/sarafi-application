@@ -38,18 +38,18 @@ export const AdminView: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
         <div className="px-5 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-            Active System Operators &amp; Assigned Roles
+            {t.role} &amp; {t.securityLogs}
           </h3>
-          <span className="text-xs text-slate-500 font-mono">{INITIAL_USERS.length} Registered Personnel</span>
+          <span className="text-xs text-slate-500 font-mono">{INITIAL_USERS.length} {t.role}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
               <tr>
                 <th className="py-2.5 px-4 font-bold">{t.cashier}</th>
-                <th className="py-2.5 px-4 font-bold">USERNAME</th>
+                <th className="py-2.5 px-4 font-bold">{t.customer}</th>
                 <th className="py-2.5 px-4 font-bold">{t.role}</th>
-                <th className="py-2.5 px-4 font-bold">BRANCH</th>
+                <th className="py-2.5 px-4 font-bold">{t.branch}</th>
                 <th className="py-2.5 px-4 font-bold text-right rtl:text-left">{t.status}</th>
               </tr>
             </thead>
@@ -67,7 +67,7 @@ export const AdminView: React.FC = () => {
                   <td className="py-3 px-4 text-right rtl:text-left">
                     <span className="text-emerald-700 font-bold text-[11px] flex items-center justify-end rtl:justify-start gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      Authorized
+                      {t.statusCompleted}
                     </span>
                   </td>
                 </tr>
@@ -81,22 +81,22 @@ export const AdminView: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
         <div className="px-5 py-3 border-b border-slate-100 bg-slate-50">
           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-            Enterprise Segregation of Duties Matrix
+            {t.role} • {t.securityLogs}
           </h3>
-          <p className="text-[11px] text-slate-500">Dual-custody and operational role rights enforcement</p>
+          <p className="text-[11px] text-slate-500">{t.complianceOfficer}</p>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-mono text-[10px]">
               <tr>
-                <th className="py-2.5 px-4 font-bold font-sans">OPERATIONAL CAPABILITY</th>
-                <th className="py-2.5 px-2 text-center font-bold">CASHIER</th>
-                <th className="py-2.5 px-2 text-center font-bold">MANAGER</th>
-                <th className="py-2.5 px-2 text-center font-bold">OWNER</th>
-                <th className="py-2.5 px-2 text-center font-bold">ACCOUNTANT</th>
-                <th className="py-2.5 px-2 text-center font-bold">AUDITOR</th>
-                <th className="py-2.5 px-2 text-center font-bold">ADMIN</th>
+                <th className="py-2.5 px-4 font-bold font-sans">{t.type}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleCashier}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleManager}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleOwner}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleAccountant}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleAuditor}</th>
+                <th className="py-2.5 px-2 text-center font-bold uppercase">{t.roleAdmin}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

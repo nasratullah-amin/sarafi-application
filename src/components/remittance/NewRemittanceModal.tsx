@@ -56,8 +56,8 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
     if (!senderName || !senderPhone || !receiverName || !receiverPhone) {
       addToast({
         type: 'error',
-        title: 'Incomplete Details',
-        message: 'Please fill in required Sender and Receiver contact information.',
+        title: t.error,
+        message: `${t.sender} / ${t.receiver}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -65,8 +65,8 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
     if (numSent <= 0) {
       addToast({
         type: 'error',
-        title: 'Invalid Amount',
-        message: 'Sent amount must be greater than zero.',
+        title: t.error,
+        message: `${t.amount}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -98,10 +98,8 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
 
       addToast({
         type: isHighValue ? 'warning' : 'success',
-        title: isHighValue ? 'Remittance Sent for Manager Approval' : 'Hawala Issued',
-        message: isHighValue
-          ? `Transfer ${rem.hawalaCode} exceeds $5,000 threshold and is queued in Manager Approvals.`
-          : `Hawala Code ${rem.hawalaCode} is active and ready for counterparty transmission.`,
+        title: isHighValue ? t.pendingApprovals : t.statusCompleted,
+        message: `${t.hawalaCode} ${rem.hawalaCode} - ${isHighValue ? t.statusPending : t.statusCompleted}`,
       });
 
       onSuccess();
@@ -109,8 +107,8 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Submission Failed',
-        message: err.message || 'Could not register Hawala.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsSubmitting(false);
@@ -122,7 +120,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title={t.newRemittance}
-      subtitle="Complete sender KYC, receiver credentials, and corridor routing"
+      subtitle={`${t.sender} (KYC) • ${t.receiver} • ${t.destination}`}
       maxWidth="xl"
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
@@ -131,7 +129,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
           <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2.5 text-amber-900">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
             <span className="font-medium">
-              Transactions ≥ $5,000 USD automatically trigger dual-control approval protocol by the Branch Manager.
+              {t.pendingApprovalsDesc} (≥ $5,000 USD)
             </span>
           </div>
         )}
@@ -353,7 +351,7 @@ export const NewRemittanceModal: React.FC<NewRemittanceModalProps> = ({
               leftIcon={<Send className="w-3.5 h-3.5" />}
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer"
             >
-              {isHighValue ? 'Submit for Manager Approval' : t.confirm}
+              {isHighValue ? t.pendingApprovals : t.confirm}
             </Button>
           </div>
         </div>

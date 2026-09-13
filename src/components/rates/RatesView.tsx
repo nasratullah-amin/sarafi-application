@@ -110,8 +110,8 @@ export const RatesView: React.FC = () => {
       });
       addToast({
         type: 'success',
-        title: 'Market Feed Synchronized',
-        message: `Received ${result.quotes.length} verified quotes from ${result.providerMeta.provider}.`,
+        title: t.statusVerified,
+        message: `${t.ratesTitle}: ${result.quotes.length} ${t.sourceMarket} (${result.providerMeta.provider})`,
       });
       triggerRefresh();
       loadData();
@@ -214,8 +214,8 @@ export const RatesView: React.FC = () => {
 
       addToast({
         type: 'success',
-        title: 'Rate Broadcasted & Audited',
-        message: `${selectedCurrency.code}/AFN rates updated. New Spread: ${(sell - buy).toFixed(4)} AFN.`,
+        title: t.statusVerified,
+        message: `${selectedCurrency.code}/AFN ${t.statusCompleted}. ${t.rateSpread}: ${(sell - buy).toFixed(4)} AFN.`,
       });
       setIsEditModalOpen(false);
       triggerRefresh();
@@ -388,7 +388,7 @@ export const RatesView: React.FC = () => {
       {hasAnomalies && (
         <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2 text-amber-800 text-xs font-sans">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-          <span>High market volatility (&gt;15% delta against historical benchmark) detected on selected pairs. Review operational spreads before trading.</span>
+          <span>{t.marketVolatilityNotice || 'High market volatility detected on selected pairs. Review operational spreads before trading.'}</span>
         </div>
       )}
 
@@ -489,7 +489,7 @@ export const RatesView: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-center font-mono">
                   <span className="text-[10px] text-emerald-800 font-sans font-bold block uppercase">
-                    {t.buyCurrency} (We Pay)
+                    {t.buyCurrency}
                   </span>
                   <span className="text-base font-black text-emerald-900 block mt-0.5">
                     {formatRate(curr.buyRate)}
@@ -499,7 +499,7 @@ export const RatesView: React.FC = () => {
 
                 <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 text-center font-mono">
                   <span className="text-[10px] text-blue-800 font-sans font-bold block uppercase">
-                    {t.sellCurrency} (We Charge)
+                    {t.sellCurrency}
                   </span>
                   <span className="text-base font-black text-blue-900 block mt-0.5">
                     {formatRate(curr.sellRate)}
@@ -510,8 +510,8 @@ export const RatesView: React.FC = () => {
 
               {/* Spread and Margin Summary */}
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 px-1">
-                <span>Spread: <strong className="text-slate-900">{spread.toFixed(4)} AFN</strong> ({spreadPercent}%)</span>
-                <span>Margin vs Mkt: <strong className="text-slate-900">+{vsMarket}%</strong></span>
+                <span>{t.rateSpread}: <strong className="text-slate-900">{spread.toFixed(4)} AFN</strong> ({spreadPercent}%)</span>
+                <span>{t.spread}: <strong className="text-slate-900">+{vsMarket}%</strong></span>
               </div>
 
               {/* Action Buttons */}
@@ -793,7 +793,7 @@ export const RatesView: React.FC = () => {
                 isLoading={isUpdating}
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
               >
-                Broadcast & Audit Rate
+                {t.saveRate}
               </Button>
             </div>
           </div>
@@ -918,7 +918,7 @@ export const RatesView: React.FC = () => {
                 isLoading={isApplyingRule}
                 className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
               >
-                Apply Margin Rule
+                {t.confirm}
               </Button>
             </div>
           </div>
@@ -969,7 +969,7 @@ export const RatesView: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 sm:p-3 bg-slate-50 rounded-lg">
                       <div>
                         <span className="text-[10px] text-slate-500 block font-sans uppercase">
-                          Buy Rate (AFN)
+                          {t.buyCurrency} (AFN)
                         </span>
                         <div className="flex items-center gap-2 font-bold">
                           <span className="text-slate-400 line-through">
@@ -991,7 +991,7 @@ export const RatesView: React.FC = () => {
 
                       <div>
                         <span className="text-[10px] text-slate-500 block font-sans uppercase">
-                          Sell Rate (AFN)
+                          {t.sellCurrency} (AFN)
                         </span>
                         <div className="flex items-center gap-2 font-bold">
                           <span className="text-slate-400 line-through">

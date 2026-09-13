@@ -57,7 +57,7 @@ export const NotificationDrawer: React.FC = () => {
       isOpen={isNotificationsOpen}
       onClose={() => setIsNotificationsOpen(false)}
       title={t.notifications}
-      subtitle="Critical approvals, cash variances, and security events"
+      subtitle={`${t.approvals} • ${t.discrepancies} • ${t.securityLogs}`}
       width="md"
     >
       <div className="space-y-4">
@@ -82,7 +82,7 @@ export const NotificationDrawer: React.FC = () => {
             className="text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
           >
             <CheckCheck className="w-3.5 h-3.5" />
-            Mark all read
+            {t.statusCompleted}
           </button>
         </div>
 
@@ -90,7 +90,7 @@ export const NotificationDrawer: React.FC = () => {
         <div className="space-y-2.5">
           {filtered.length === 0 ? (
             <div className="py-12 text-center text-slate-400 text-xs">
-              No notifications matching current filter.
+              {t.noTransactionsFound}
             </div>
           ) : (
             filtered.map(notif => (
@@ -117,7 +117,7 @@ export const NotificationDrawer: React.FC = () => {
                       </span>
                       {notif.severity === 'urgent' && (
                         <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">
-                          Urgent
+                          {t.highValueWarning}
                         </span>
                       )}
                     </div>

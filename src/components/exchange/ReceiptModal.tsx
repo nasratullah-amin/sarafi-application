@@ -53,13 +53,13 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             {/* Header */}
             <div className="text-center pb-3 border-b border-dashed border-slate-300">
               <div className="text-base font-black tracking-wider uppercase text-slate-950">
-                KHAN SARAFI FINANCIAL
+                {t.appName}
               </div>
               <div className="text-[10px] text-slate-500 mt-0.5">
-                KHAN SARAFI CENTRAL MARKET • KABUL
+                {t.appSubtitle}
               </div>
               <div className="text-[10px] text-slate-500">
-                DAB Central Bank License #489-FX
+                DAB Central Bank License #489-FX • {transaction.branchName}
               </div>
             </div>
 
@@ -67,7 +67,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             <div className="space-y-1 text-[11px] pb-3 border-b border-dashed border-slate-300">
               <div className="flex justify-between">
                 <span className="text-slate-500">{t.reference}:</span>
-                <span className="font-bold text-slate-900">{transaction.reference}</span>
+                <span className="font-bold text-slate-900 font-mono">{transaction.reference}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">{t.dateTime}:</span>
@@ -78,7 +78,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
                 <span className="text-slate-900">{transaction.operatorName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">BRANCH:</span>
+                <span className="text-slate-500">{t.branch}:</span>
                 <span className="text-slate-900">{transaction.branchName}</span>
               </div>
             </div>
@@ -91,8 +91,8 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               </div>
               {transaction.customerPhone && (
                 <div className="flex justify-between">
-                  <span className="text-slate-500">TEL:</span>
-                  <span className="text-slate-900">{transaction.customerPhone}</span>
+                  <span className="text-slate-500">{t.tel}:</span>
+                  <span className="text-slate-900 font-mono">{transaction.customerPhone}</span>
                 </div>
               )}
             </div>
@@ -125,15 +125,15 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               {transaction.rateSnapshot && (
                 <div className="p-2 bg-slate-50 rounded border border-slate-200 text-[10px] space-y-0.5 text-slate-600">
                   <div className="flex justify-between">
-                    <span>BENCHMARK SNAPSHOT:</span>
+                    <span>{t.marketRate}:</span>
                     <span className="font-semibold font-mono">{formatRate(transaction.rateSnapshot.referenceRate)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>RATE SOURCE:</span>
+                    <span>{t.source}:</span>
                     <span>{transaction.rateSnapshot.source}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>SPREAD MARGIN:</span>
+                    <span>{t.spread}:</span>
                     <span className="font-mono">{transaction.rateSnapshot.spreadVsReference >= 0 ? '+' : ''}{transaction.rateSnapshot.spreadVsReference.toFixed(2)}%</span>
                   </div>
                 </div>
@@ -151,11 +151,11 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             <div className="pt-3 border-t border-dashed border-slate-300 text-center space-y-1 text-[9px] text-slate-500">
               <div className="flex items-center justify-center gap-1 text-emerald-700 font-bold uppercase">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>AML/CFT Compliant • Verified &amp; Ledger Committed</span>
+                <span>{t.verifiedReceipt}</span>
               </div>
-              <div>IDEMPOTENCY HASH: {transaction.idempotencyKey.slice(0, 24)}...</div>
+              <div className="font-mono">IDEMPOTENCY: {transaction.idempotencyKey.slice(0, 24)}...</div>
               <div className="text-[8px] text-slate-400 mt-2">
-                Customer Signature confirms receipt of correct count and banknote quality.
+                {t.signedReceiptProof}
               </div>
             </div>
           </div>

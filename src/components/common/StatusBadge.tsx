@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Clock, AlertTriangle, XCircle, ArrowRightLeft, ShieldCheck } from 'lucide-react';
 import { TransactionStatus } from '../../types/finance';
+import { useApp } from '../../context/AppContext';
 
 interface StatusBadgeProps {
   status: TransactionStatus | 'balanced' | 'discrepancy' | 'verified' | 'pending' | 'rejected' | 'investigating' | 'resolved' | 'approved_adjustment' | 'active';
@@ -9,7 +10,48 @@ interface StatusBadgeProps {
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, size = 'sm' }) => {
-  const displayLabel = label || status.replace(/_/g, ' ').toUpperCase();
+  const { t } = useApp();
+
+  const getLocalizedDefaultLabel = () => {
+    switch (status) {
+      case 'completed':
+        return t.statusCompleted;
+      case 'balanced':
+        return t.statusBalanced;
+      case 'verified':
+        return t.statusVerified;
+      case 'resolved':
+        return t.statusResolved;
+      case 'active':
+        return t.statusActive;
+      case 'pending_approval':
+        return t.statusPendingApproval;
+      case 'pending_review':
+        return t.statusPendingReview;
+      case 'pending':
+        return t.statusPending;
+      case 'draft':
+        return t.statusDraft;
+      case 'investigating':
+        return t.statusInvestigating;
+      case 'discrepancy':
+        return t.statusDiscrepancy;
+      case 'rejected':
+        return t.statusRejected;
+      case 'cancelled':
+        return t.statusCancelled;
+      case 'reversed':
+        return t.statusReversed;
+      case 'authorized':
+        return t.statusAuthorized;
+      case 'approved_adjustment':
+        return t.statusApprovedAdjustment;
+      default:
+        return status.replace(/_/g, ' ').toUpperCase();
+    }
+  };
+
+  const displayLabel = label || getLocalizedDefaultLabel();
 
   const getStyle = () => {
     switch (status) {

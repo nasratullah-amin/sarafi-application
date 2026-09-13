@@ -32,8 +32,8 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
     if (!receiverIdInput.trim()) {
       addToast({
         type: 'error',
-        title: 'ID Verification Required',
-        message: 'Please enter and verify the claimant’s Tazkira / Passport ID.',
+        title: t.error,
+        message: `${t.identityDocument}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -41,8 +41,8 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
     if (!secretCodeInput.trim()) {
       addToast({
         type: 'error',
-        title: 'Secret Code Required',
-        message: 'Please provide the secret verification code.',
+        title: t.error,
+        message: `${t.secretCode}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -57,8 +57,8 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
 
       addToast({
         type: 'success',
-        title: 'Hawala Disbursed Successfully',
-        message: `Cash payout of ${formatAmount(remittance.payoutAmount, remittance.payoutCurrency)} ${remittance.payoutCurrency} disbursed to ${remittance.receiverName}.`,
+        title: t.statusCompleted,
+        message: `${t.hawalaCode} ${remittance.hawalaCode} - ${t.statusCompleted}`,
       });
 
       onPayoutSuccess();
@@ -66,8 +66,8 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Payout Failed',
-        message: err.message || 'Server rejected payout request.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsProcessing(false);
@@ -79,7 +79,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title={`${t.payoutHawala}: ${remittance.hawalaCode}`}
-      subtitle="Verify claimant identification and authorize physical cash disbursement"
+      subtitle={`${t.identityDocument} • ${t.verificationCode}`}
       maxWidth="lg"
     >
       <div className="space-y-4 text-xs">
@@ -89,7 +89,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
             <span className="text-slate-400 text-[10px] block font-sans uppercase">{t.receiverName}</span>
             <span className="font-bold text-slate-900 text-sm">{remittance.receiverName}</span>
             <div className="text-[11px] text-slate-500 font-sans">
-              {t.fatherName}: {remittance.receiverFatherName || 'Documented'} • Tel: {remittance.receiverPhone}
+              {t.fatherName}: {remittance.receiverFatherName || 'Documented'} • {t.tel}: {remittance.receiverPhone}
             </div>
           </div>
 
@@ -99,7 +99,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
               {formatAmount(remittance.payoutAmount, remittance.payoutCurrency)} {remittance.payoutCurrency}
             </span>
             <div className="text-[10px] text-slate-400 font-sans">
-              From: {remittance.senderName} ({remittance.originBranchOrCity})
+              {t.sender}: {remittance.senderName} ({remittance.originBranchOrCity})
             </div>
           </div>
         </div>
@@ -108,13 +108,13 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
         <div className="space-y-3 p-3.5 bg-white border border-slate-200 rounded-xl">
           <h4 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
             <UserCheck className="w-4 h-4 text-emerald-600" />
-            <span>Identity &amp; Tazkira Verification</span>
+            <span>{t.identityDocument}</span>
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                * Claimant Tazkira / National ID:
+                * {t.identityDocument}:
               </label>
               <input
                 type="text"
@@ -131,7 +131,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
               </label>
               <input
                 type="text"
-                placeholder="Verify father name match..."
+                placeholder={t.fatherName}
                 value={fatherNameVerification}
                 onChange={e => setFatherNameVerification(e.target.value)}
                 className="w-full p-2 border border-slate-300 rounded-lg text-xs outline-none focus:border-slate-900 bg-white"
@@ -160,7 +160,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
         <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-[11px] flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
           <span>
-            Executing payout will immediately disburse funds from your cashbox drawer and credit the agent clearing ledger.
+            {t.confirmPhysicalCashAgreement}
           </span>
         </div>
 

@@ -62,16 +62,16 @@ export const RemittanceView: React.FC = () => {
       await api.approveRemittance(hawalaCode, currentUser.fullName);
       addToast({
         type: 'success',
-        title: 'Remittance Approved',
-        message: `Hawala ${hawalaCode} authorized and routed to corridor queue.`,
+        title: t.statusCompleted,
+        message: `${t.hawalaCode} ${hawalaCode} - ${t.statusVerified}`,
       });
       triggerRefresh();
       loadData();
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Approval Failed',
-        message: err.message || 'Could not approve remittance.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     }
   };
@@ -82,16 +82,16 @@ export const RemittanceView: React.FC = () => {
       await api.rejectRemittance(hawalaCode, 'Manager rejected authorization.', currentUser.fullName);
       addToast({
         type: 'warning',
-        title: 'Remittance Rejected',
-        message: `Hawala ${hawalaCode} cancelled and returned to originator.`,
+        title: t.statusRejected,
+        message: `${t.hawalaCode} ${hawalaCode} - ${t.statusCancelled}`,
       });
       triggerRefresh();
       loadData();
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Action Failed',
-        message: err.message,
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     }
   };

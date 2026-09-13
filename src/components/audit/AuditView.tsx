@@ -36,7 +36,7 @@ export const AuditView: React.FC = () => {
             <span>{t.navAudit}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Immutable log of every user action, rate change, reversal, cashbox variance, and approval event
+            {t.securityLogs} • {t.complianceOfficer} • {t.actionReversal}
           </p>
         </div>
 
@@ -47,13 +47,13 @@ export const AuditView: React.FC = () => {
             onClick={() => {
               addToast({
                 type: 'success',
-                title: 'Audit Vault Exported',
-                message: 'Signed cryptographic audit manifest exported for central bank inspection.',
+                title: t.statusCompleted,
+                message: `${t.navAudit} - ${t.exportReport}`,
               });
             }}
             leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            Export
+            {t.exportReport}
           </Button>
         </div>
       </div>

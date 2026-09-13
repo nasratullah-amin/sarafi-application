@@ -30,7 +30,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
   transaction,
   onTransactionUpdated,
 }) => {
-  const { role, currentUser, addToast, triggerRefresh } = useApp();
+  const { role, currentUser, addToast, triggerRefresh, t, isRTL } = useApp();
   const [isReversing, setIsReversing] = useState(false);
   const [reversalReason, setReversalReason] = useState('');
   const [isSubmittingReversal, setIsSubmittingReversal] = useState(false);
@@ -48,8 +48,8 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
     if (!reversalReason.trim()) {
       addToast({
         type: 'error',
-        title: 'Reversal Reason Required',
-        message: 'Please provide an official audit justification for this financial reversal.',
+        title: t.reversalReasonRequired,
+        message: t.reversalReasonPlaceholder,
       });
       return;
     }
@@ -59,8 +59,8 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
       await api.reverseTransaction(transaction.reference, reversalReason, currentUser.fullName);
       addToast({
         type: 'success',
-        title: 'Transaction Reversed',
-        message: `Compensating double-entry ledger adjustment created for ${transaction.reference}.`,
+        title: t.statusReversed,
+        message: `${t.reversalConfirmNotice} (${transaction.reference})`,
       });
       setIsReversing(false);
       triggerRefresh();
@@ -69,7 +69,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Reversal Failed',
+        title: t.error,
         message: err.message || 'Could not reverse transaction.',
       });
     } finally {
@@ -81,8 +81,8 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
     <Drawer
       isOpen={isOpen}
       onClose={onClose}
-      title={`Financial Record: ${transaction.reference}`}
-      subtitle={`Created at ${formatDateTime(transaction.createdAt)} by ${transaction.operatorName}`}
+      title={`${t.financialRecord}: ${transaction.reference}`}
+      subtitle={`${formatDateTime(transaction.createdAt)} • ${transaction.operatorName}`}
       width="lg"
     >
       <div className="space-y-6 text-xs">
@@ -92,10 +92,10 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
             <StatusBadge status={transaction.status} size="md" />
             <button
               onClick={handleCopyRef}
-              className="flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-slate-900 transition-colors"
+              className="flex items-center gap-1 text-[11px] font-mono text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
             >
               {copiedRef ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedRef ? 'Copied' : 'Copy Reference'}</span>
+              <span>{copiedRef ? t.copied : t.copyRef}</span>
             </button>
           </div>
 
@@ -106,7 +106,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
               onClick={() => window.print()}
               leftIcon={<Printer className="w-3.5 h-3.5" />}
             >
-              Print Record
+              {t.print}
             </Button>
             {transaction.status === 'completed' && (role === 'manager' || role === 'owner' || role === 'admin') && (
               <Button
@@ -115,7 +115,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                 onClick={() => setIsReversing(true)}
                 leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
               >
-                Reverse
+                {t.reverse}
               </Button>
             )}
           </div>
@@ -126,19 +126,19 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
           <div className="p-4 rounded-xl border-2 border-rose-300 bg-rose-50 space-y-3 animate-in fade-in">
             <div className="flex items-center gap-2 text-rose-900 font-bold">
               <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-              <span>Initiate Authoritative Reversal Protocol</span>
+              <span>{t.reverseTransaction}</span>
             </div>
             <p className="text-slate-700 text-[11px] leading-relaxed">
-              This will mark the voucher as REVERSED, debit/credit compensating adjustments in the general ledger, and return funds to vault drawers.
+              {t.reversalConfirmNotice}
             </p>
             <div>
               <label className="text-[11px] font-bold text-slate-700 block mb-1">
-                Audit Reason & Supervisor PIN Justification
+                {t.reversalReason}
               </label>
               <textarea
                 value={reversalReason}
                 onChange={e => setReversalReason(e.target.value)}
-                placeholder="E.g., Customer clerical error in requested payout currency; verified by Farhad Rahmani."
+                placeholder={t.reversalReasonPlaceholder}
                 className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-xs outline-none focus:border-rose-600"
                 rows={2}
               />
@@ -150,7 +150,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                 onClick={() => setIsReversing(false)}
                 disabled={isSubmittingReversal}
               >
-                Cancel
+                {t.cancel}
               </Button>
               <Button
                 variant="destructive"
@@ -158,7 +158,7 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                 onClick={handleExecuteReversal}
                 isLoading={isSubmittingReversal}
               >
-                Commit Reversal
+                {t.executeReversal}
               </Button>
             </div>
           </div>
@@ -169,14 +169,14 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
           <div className="p-3 bg-slate-100 border border-slate-300 rounded-lg text-slate-800 space-y-1">
             <div className="font-bold text-slate-900 flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
-              <span>Transaction Reversed</span>
+              <span>{t.statusReversed}</span>
             </div>
             <div className="text-[11px] text-slate-600 font-mono">
-              Reason: {transaction.reversalReason || 'Clerical adjustment'}
+              {t.notes}: {transaction.reversalReason || '—'}
             </div>
             {transaction.reversalApprovedBy && (
               <div className="text-[10px] text-slate-500">
-                Authorized by: {transaction.reversalApprovedBy}
+                {t.authorized}: {transaction.reversalApprovedBy}
               </div>
             )}
           </div>
@@ -185,18 +185,18 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
         {/* Financial Flow Card */}
         <div className="border border-slate-200 rounded-xl p-4 bg-white space-y-4 shadow-2xs">
           <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Funds Flow Breakdown
+            {t.financialRecord}
           </h4>
           <div className="grid grid-cols-2 gap-4">
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="text-[10px] font-bold text-slate-500 uppercase">Tendered Inflow</span>
+              <span className="text-[10px] font-bold text-slate-500 uppercase">{t.tenderedInflow}</span>
               <div className="text-base font-black font-mono text-slate-900 mt-1">
                 {formatAmount(transaction.sourceAmount, transaction.sourceCurrency)} {transaction.sourceCurrency}
               </div>
             </div>
 
             <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-              <span className="text-[10px] font-bold text-emerald-800 uppercase">Disbursed Outflow</span>
+              <span className="text-[10px] font-bold text-emerald-800 uppercase">{t.disbursedOutflow}</span>
               <div className="text-base font-black font-mono text-emerald-800 mt-1">
                 {formatAmount(transaction.destinationAmount, transaction.destinationCurrency)} {transaction.destinationCurrency}
               </div>
@@ -205,21 +205,21 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 font-mono text-[11px]">
             <div>
-              <span className="text-slate-400 block text-[10px]">EXECUTION RATE</span>
+              <span className="text-slate-400 block text-[10px]">{t.appliedRate}</span>
               <span className="font-bold text-slate-900">
                 1 {transaction.sourceCurrency} = {formatRate(transaction.rate)} {transaction.destinationCurrency}
               </span>
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[10px]">FEE RECORDED</span>
+              <span className="text-slate-400 block text-[10px]">{t.fee}</span>
               <span className="font-bold text-slate-900">
                 {formatAmount(transaction.fee, transaction.feeCurrency)} {transaction.feeCurrency}
               </span>
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[10px]">PAYMENT METHOD</span>
+              <span className="text-slate-400 block text-[10px]">{t.type}</span>
               <span className="font-bold text-slate-900 uppercase">{transaction.paymentMethod}</span>
             </div>
           </div>
@@ -228,13 +228,13 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
         {/* Counterparty & Branch Metadata */}
         <div className="border border-slate-200 rounded-xl p-4 bg-white space-y-3 shadow-2xs">
           <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Counterparty &amp; Origin
+            {t.counterparty}
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex items-start gap-2.5">
               <User className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
-                <span className="text-slate-400 text-[10px] block">CUSTOMER</span>
+                <span className="text-slate-400 text-[10px] block">{t.customer}</span>
                 <span className="font-bold text-slate-900">{transaction.customerName}</span>
                 {transaction.customerPhone && (
                   <span className="block text-slate-500 font-mono text-[10px]">{transaction.customerPhone}</span>
@@ -245,16 +245,16 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
             <div className="flex items-start gap-2.5">
               <Building className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
-                <span className="text-slate-400 text-[10px] block">BRANCH &amp; OPERATOR</span>
+                <span className="text-slate-400 text-[10px] block">{t.branch} &amp; {t.operator}</span>
                 <span className="font-bold text-slate-900">{transaction.branchName}</span>
-                <span className="block text-slate-500 text-[10px]">Teller: {transaction.operatorName}</span>
+                <span className="block text-slate-500 text-[10px]">{t.teller}: {transaction.operatorName}</span>
               </div>
             </div>
           </div>
 
           {transaction.notes && (
             <div className="pt-2 border-t border-slate-100 text-slate-600 text-[11px]">
-              <span className="font-bold text-slate-500">Operation Notes:</span> {transaction.notes}
+              <span className="font-bold text-slate-500">{t.operationNotes}:</span> {transaction.notes}
             </div>
           )}
         </div>
@@ -262,33 +262,30 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
         {/* Status Lifecycle Timeline */}
         <div className="border border-slate-200 rounded-xl p-4 bg-white space-y-3 shadow-2xs">
           <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Operational Lifecycle
+            {t.navOperations}
           </h4>
           <div className="flex items-center justify-between relative">
-            <div className="absolute top-3 left-6 right-6 h-0.5 bg-slate-200 -z-0" />
+            <div className="absolute top-3 inset-x-6 h-0.5 bg-slate-200 -z-0" />
             
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">
                 ✓
               </div>
-              <span className="text-[10px] font-bold text-slate-800 mt-1">Created</span>
-              <span className="text-[9px] text-slate-400 font-mono">14:10</span>
+              <span className="text-[10px] font-bold text-slate-800 mt-1">{t.statusDraft}</span>
             </div>
 
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">
                 ✓
               </div>
-              <span className="text-[10px] font-bold text-slate-800 mt-1">Reviewed</span>
-              <span className="text-[9px] text-slate-400 font-mono">14:10</span>
+              <span className="text-[10px] font-bold text-slate-800 mt-1">{t.reviewBadge}</span>
             </div>
 
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px]">
                 ✓
               </div>
-              <span className="text-[10px] font-bold text-slate-800 mt-1">Authorized</span>
-              <span className="text-[9px] text-slate-400 font-mono">14:10</span>
+              <span className="text-[10px] font-bold text-slate-800 mt-1">{t.statusAuthorized}</span>
             </div>
 
             <div className="relative z-10 flex flex-col items-center text-center">
@@ -302,31 +299,30 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                 {transaction.status === 'reversed' ? '↺' : '✓'}
               </div>
               <span className="text-[10px] font-bold text-slate-800 mt-1">
-                {transaction.status === 'reversed' ? 'Reversed' : 'Completed'}
+                {transaction.status === 'reversed' ? t.statusReversed : t.statusCompleted}
               </span>
-              <span className="text-[9px] text-slate-400 font-mono">14:10</span>
             </div>
           </div>
         </div>
 
-        {/* Double-Entry Ledger Impact (Section 10 mandate) */}
+        {/* Double-Entry Ledger Impact */}
         <div className="border border-slate-200 rounded-xl p-4 bg-white space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
             <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              General Ledger Impact (Double Entry)
+              {t.ledgerAccountingPosting}
             </h4>
             <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              Balanced (Σ Debit = Σ Credit)
+              {t.statusBalanced}
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-[11px]">
+            <table className="w-full text-left rtl:text-right font-mono text-[11px]">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500">
                 <tr>
-                  <th className="py-2 px-2.5">Account Code &amp; Title</th>
-                  <th className="py-2 px-2.5 text-right">Debit</th>
-                  <th className="py-2 px-2.5 text-right">Credit</th>
+                  <th className="py-2 px-2.5">{t.accountCodeAndTitle}</th>
+                  <th className="py-2 px-2.5 text-right rtl:text-left">{t.debit}</th>
+                  <th className="py-2 px-2.5 text-right rtl:text-left">{t.credit}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -337,10 +333,10 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                         <div className="font-bold text-slate-900">{entry.accountCode}</div>
                         <div className="text-[10px] text-slate-500 font-sans">{entry.accountName}</div>
                       </td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">
                         {entry.debit > 0 ? `${formatAmount(entry.debit, entry.currency)} ${entry.currency}` : '—'}
                       </td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">
                         {entry.credit > 0 ? `${formatAmount(entry.credit, entry.currency)} ${entry.currency}` : '—'}
                       </td>
                     </tr>
@@ -350,20 +346,20 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
                     <tr className="hover:bg-slate-50">
                       <td className="py-2 px-2.5">
                         <div className="font-bold text-slate-900">1010-{transaction.sourceCurrency}</div>
-                        <div className="text-[10px] text-slate-500 font-sans">Cash in Vault ({transaction.sourceCurrency})</div>
+                        <div className="text-[10px] text-slate-500 font-sans">{t.vaultReserves} ({transaction.sourceCurrency})</div>
                       </td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">
                         {formatAmount(transaction.sourceAmount, transaction.sourceCurrency)} {transaction.sourceCurrency}
                       </td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">—</td>
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">—</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
                       <td className="py-2 px-2.5">
                         <div className="font-bold text-slate-900">1020-{transaction.destinationCurrency}</div>
-                        <div className="text-[10px] text-slate-500 font-sans">Cash in Vault ({transaction.destinationCurrency})</div>
+                        <div className="text-[10px] text-slate-500 font-sans">{t.vaultReserves} ({transaction.destinationCurrency})</div>
                       </td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">—</td>
-                      <td className="py-2 px-2.5 text-right font-bold text-slate-900">
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">—</td>
+                      <td className="py-2 px-2.5 text-right rtl:text-left font-bold text-slate-900">
                         {formatAmount(transaction.destinationAmount, transaction.destinationCurrency)} {transaction.destinationCurrency}
                       </td>
                     </tr>
@@ -378,10 +374,10 @@ export const TransactionDetailDrawer: React.FC<TransactionDetailDrawerProps> = (
         <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-500 text-[10px] font-mono space-y-1">
           <div className="flex items-center gap-1 text-emerald-700 font-bold">
             <Lock className="w-3.5 h-3.5" />
-            <span>IDEMPOTENCY &amp; IMMUTABILITY RECORD</span>
+            <span>{t.auditComplianceTrail}</span>
           </div>
-          <div>Key: {transaction.idempotencyKey}</div>
-          <div>Compliance: Checked against Central Bank PEP / UN Sanctions List (Passed)</div>
+          <div>{t.idempotencyKey}: {transaction.idempotencyKey}</div>
+          <div>{t.complianceStatus}: {t.statusCompliant}</div>
         </div>
       </div>
     </Drawer>

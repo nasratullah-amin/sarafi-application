@@ -91,8 +91,8 @@ export const ExchangeTerminal: React.FC = () => {
     if (numForeign <= 0) {
       addToast({
         type: 'error',
-        title: 'Invalid Amount',
-        message: 'Please enter a valid foreign currency amount.',
+        title: t.error,
+        message: `${t.amount}: ${t.statusInvalid}`,
       });
       return;
     }
@@ -101,7 +101,7 @@ export const ExchangeTerminal: React.FC = () => {
 
     const req: ExchangeRequest = {
       customerId: selectedCustomer?.id,
-      customerName: selectedCustomer ? selectedCustomer.name : 'Walk-In Customer (Cash OTC)',
+      customerName: selectedCustomer ? selectedCustomer.name : t.walkInCustomer,
       sourceCurrency: tradeMode === 'BUY' ? foreignCurrency : baseCurrency,
       destinationCurrency: tradeMode === 'BUY' ? baseCurrency : foreignCurrency,
       sourceAmount: tradeMode === 'BUY' ? numForeign : baseAmountCalculated,
@@ -136,15 +136,15 @@ export const ExchangeTerminal: React.FC = () => {
 
       addToast({
         type: 'success',
-        title: 'Transaction Authorized & Recorded',
-        message: `Voucher ${tx.reference} successfully committed to ledger and cashbox.`,
+        title: t.statusCompleted,
+        message: `${t.reference} ${tx.reference} - ${t.statusCompleted}`,
       });
       handleReset();
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Transaction Rejected',
-        message: err.message || 'Server failed to lock transaction.',
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsProcessing(false);
@@ -272,7 +272,7 @@ export const ExchangeTerminal: React.FC = () => {
                   {isCustomerDropdownOpen && customerSearch && (
                     <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg z-20 max-h-48 overflow-y-auto divide-y divide-slate-100">
                       {filteredCustomers.length === 0 ? (
-                        <div className="p-3 text-xs text-slate-400 text-center">No customer found</div>
+                        <div className="p-3 text-xs text-slate-400 text-center">{t.noResultsFound}</div>
                       ) : (
                         filteredCustomers.map(cust => (
                           <div
@@ -511,7 +511,7 @@ export const ExchangeTerminal: React.FC = () => {
               <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
                 {t.activeDrawers}
               </h3>
-              <span className="text-[10px] font-mono text-slate-500">Teller #1</span>
+              <span className="text-[10px] font-mono text-slate-500">{t.cashier} #1</span>
             </div>
 
             <div className="space-y-2 text-xs font-mono">

@@ -207,40 +207,40 @@ export const ReportsView: React.FC = () => {
 
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
               <span className="text-[11px] font-sans text-slate-500 block uppercase font-bold">
-                Daily Trade Inflows
+                {t.inflow}
               </span>
               <div className="text-xl font-mono font-black text-emerald-700 mt-1">
                 {formatUSD(dailyData.totalInflowsUSD || 0)}
               </div>
               <span className="text-[10px] text-slate-400 mt-1 block">
-                {dailyData.tradesCount || 0} Transactions today
+                {dailyData.tradesCount || 0} {t.recentTransactions}
               </span>
             </div>
 
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
               <span className="text-[11px] font-sans text-slate-500 block uppercase font-bold">
-                Audit Status
+                {t.auditStatus}
               </span>
               <div className="text-xl font-mono font-black text-emerald-600 flex items-center gap-1.5 mt-1">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                <span>Balanced</span>
+                <span>{t.statusBalanced}</span>
               </div>
               <span className="text-[10px] text-slate-400 mt-1 block font-mono">
-                As of {new Date(dailyData.asOf).toLocaleTimeString()}
+                {new Date(dailyData.asOf).toLocaleTimeString()}
               </span>
             </div>
           </div>
 
           {/* Currency Breakdown Table */}
           <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs font-mono min-w-[600px]">
+            <table className="w-full text-left rtl:text-right border-collapse text-xs font-mono min-w-[600px]">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px]">
                 <tr>
                   <th className="py-3 px-4 font-bold font-sans">{t.currency}</th>
-                  <th className="py-3 px-4 font-bold text-right">PHYSICAL CASH</th>
-                  <th className="py-3 px-4 font-bold text-right">USD VALUATION</th>
-                  <th className="py-3 px-4 font-bold text-right">INFLOWS</th>
-                  <th className="py-3 px-4 font-bold text-right">OUTFLOWS</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.totalHoldings}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.usdEquivalent}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.inflow}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.outflow}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -249,16 +249,16 @@ export const ReportsView: React.FC = () => {
                     <td className="py-3 px-4 font-sans font-black text-slate-900">
                       {pos.currency}
                     </td>
-                    <td className="py-3 px-4 text-right font-black text-slate-900">
+                    <td className="py-3 px-4 text-right rtl:text-left font-black text-slate-900">
                       {pos.physicalBalance.toLocaleString()} {pos.currency}
                     </td>
-                    <td className="py-3 px-4 text-right font-bold text-emerald-700">
+                    <td className="py-3 px-4 text-right rtl:text-left font-bold text-emerald-700">
                       {formatUSD(pos.usdEquivalent)}
                     </td>
-                    <td className="py-3 px-4 text-right text-slate-600">
+                    <td className="py-3 px-4 text-right rtl:text-left text-slate-600">
                       +{pos.inflows.toLocaleString()}
                     </td>
-                    <td className="py-3 px-4 text-right text-rose-600">
+                    <td className="py-3 px-4 text-right rtl:text-left text-rose-600">
                       -{pos.outflows.toLocaleString()}
                     </td>
                   </tr>
@@ -273,34 +273,34 @@ export const ReportsView: React.FC = () => {
           <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-[11px] font-sans text-slate-500 uppercase font-bold">
-                Total System Exposure (USD Equivalent)
+                {t.totalSystemExposure}
               </span>
               <div className="text-2xl font-mono font-black text-slate-950 mt-0.5">
                 {formatUSD(exposureData.totalVaultHoldingsUSD || 0)}
               </div>
             </div>
-            <div className="text-right">
+            <div className="text-right rtl:text-left">
               <span className="text-[11px] font-sans text-slate-500 uppercase font-bold">
-                Prudential Limit Compliance
+                {t.prudentialCompliance}
               </span>
-              <div className="text-sm font-bold text-emerald-600 flex items-center gap-1.5 justify-end mt-0.5">
+              <div className="text-sm font-bold text-emerald-600 flex items-center gap-1.5 justify-end rtl:justify-start mt-0.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Within DAB Thresholds (&lt; 20% Net Single Asset)</span>
+                <span>{t.withinDabThresholds}</span>
               </div>
             </div>
           </div>
 
           {/* Exposures Table */}
           <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs font-mono min-w-[650px]">
+            <table className="w-full text-left rtl:text-right border-collapse text-xs font-mono min-w-[650px]">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px]">
                 <tr>
                   <th className="py-3 px-4 font-bold font-sans">{t.currency}</th>
-                  <th className="py-3 px-4 font-bold text-right">{t.totalHoldings}</th>
-                  <th className="py-3 px-4 font-bold text-right">USD VALUE</th>
-                  <th className="py-3 px-4 font-bold text-right">{t.currencyExposure}</th>
-                  <th className="py-3 px-4 font-bold text-right">PORTFOLIO %</th>
-                  <th className="py-3 px-4 font-bold text-center font-sans">STATUS</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.totalHoldings}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.usdEquivalent}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.currencyExposure}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left">{t.portfolioPercent}</th>
+                  <th className="py-3 px-4 font-bold text-center font-sans">{t.status}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -309,13 +309,13 @@ export const ReportsView: React.FC = () => {
                     <td className="py-3.5 px-4 font-sans font-black text-slate-900">
                       {exp.currency}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-black text-slate-900">
+                    <td className="py-3.5 px-4 text-right rtl:text-left font-black text-slate-900">
                       {exp.totalHoldings.toLocaleString()} {exp.currency}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3.5 px-4 text-right rtl:text-left font-bold text-slate-900">
                       {formatUSD(exp.valueUSD)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold">
+                    <td className="py-3.5 px-4 text-right rtl:text-left font-bold">
                       <span
                         className={
                           exp.netPosition === 'LONG'
@@ -332,8 +332,8 @@ export const ReportsView: React.FC = () => {
                           : t.neutralPosition}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
+                    <td className="py-3.5 px-4 text-right rtl:text-left">
+                      <div className="flex items-center justify-end rtl:justify-start gap-2">
                         <div className="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div
                             className="h-full bg-emerald-500"
@@ -345,7 +345,7 @@ export const ReportsView: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-4 text-center">
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        Compliant
+                        {t.statusCompliant}
                       </span>
                     </td>
                   </tr>
@@ -359,37 +359,37 @@ export const ReportsView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
               <span className="text-[11px] font-sans text-slate-500 uppercase font-bold">
-                FX Spread Margin Revenue
+                {t.grossProfit}
               </span>
               <div className="text-xl font-mono font-black text-emerald-700 mt-1">
                 {formatUSD(pnlData.fxSpreadRevenueUSD || 0)}
               </div>
               <span className="text-[10px] text-slate-400 mt-1 block">
-                Direct trade bid/ask gains
+                {t.spreadRate}
               </span>
             </div>
 
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
               <span className="text-[11px] font-sans text-slate-500 uppercase font-bold">
-                Hawala Transfer Commissions
+                {t.commissionFee}
               </span>
               <div className="text-xl font-mono font-black text-emerald-700 mt-1">
                 {formatUSD(pnlData.commissionRevenueUSD || 0)}
               </div>
               <span className="text-[10px] text-slate-400 mt-1 block">
-                Inward & Outward fees
+                {t.navRemittance}
               </span>
             </div>
 
             <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
               <span className="text-[11px] font-sans text-slate-500 uppercase font-bold">
-                Net Operating Profit
+                {t.netOperatingMargin}
               </span>
               <div className="text-xl font-mono font-black text-slate-900 mt-1">
                 {formatUSD(pnlData.netProfitUSD || 0)}
               </div>
               <span className="text-[10px] text-emerald-600 mt-1 block font-bold">
-                Operating Margin: {pnlData.marginPercentage || '100%'}
+                {t.operatingPnlYtd}: {pnlData.marginPercentage || '100%'}
               </span>
             </div>
           </div>
@@ -399,29 +399,29 @@ export const ReportsView: React.FC = () => {
             <h3 className="font-bold text-sm text-slate-950 flex items-center justify-between">
               <span>{t.profitLoss} - {pnlData.branchName}</span>
               <span className="text-xs font-mono font-normal text-slate-400">
-                Period: {new Date(pnlData.periodStart).toLocaleDateString()} – {new Date(pnlData.periodEnd).toLocaleDateString()}
+                {new Date(pnlData.periodStart).toLocaleDateString()} – {new Date(pnlData.periodEnd).toLocaleDateString()}
               </span>
             </h3>
 
             <div className="space-y-2 text-xs font-mono">
               <div className="flex justify-between py-2 border-b border-slate-100">
-                <span className="text-slate-600 font-sans font-medium">Gross Foreign Exchange Spread</span>
+                <span className="text-slate-600 font-sans font-medium">{t.grossProfit}</span>
                 <span className="font-bold text-slate-900">{formatUSD(pnlData.fxSpreadRevenueUSD || 0)}</span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-100">
-                <span className="text-slate-600 font-sans font-medium">Remittance Service Fees</span>
+                <span className="text-slate-600 font-sans font-medium">{t.commissionFee}</span>
                 <span className="font-bold text-slate-900">{formatUSD(pnlData.commissionRevenueUSD || 0)}</span>
               </div>
               <div className="flex justify-between py-2.5 font-black text-slate-950 bg-slate-50 px-3 rounded-lg">
-                <span className="font-sans uppercase">Total Operating Revenue</span>
+                <span className="font-sans uppercase">{t.revenueStreams}</span>
                 <span>{formatUSD(pnlData.totalRevenueUSD || 0)}</span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-100 text-rose-600">
-                <span className="text-slate-600 font-sans font-medium">Less: Branch Operating Costs</span>
+                <span className="text-slate-600 font-sans font-medium">{t.expenses}</span>
                 <span className="font-bold">-{formatUSD(pnlData.expensesUSD || 0)}</span>
               </div>
               <div className="flex justify-between py-3 font-black text-base text-emerald-700 bg-emerald-50 px-3 rounded-lg border border-emerald-200">
-                <span className="font-sans uppercase">Net Operating Profit</span>
+                <span className="font-sans uppercase">{t.netOperatingMargin}</span>
                 <span>{formatUSD(pnlData.netProfitUSD || 0)}</span>
               </div>
             </div>

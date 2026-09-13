@@ -53,7 +53,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
               <div className="font-bold text-slate-900 text-sm">{request.operatorName}</div>
             </div>
             <div>
-              <span className="text-slate-500 font-medium">Branch Location:</span>
+              <span className="text-slate-500 font-medium">{t.branch}:</span>
               <div className="font-semibold text-slate-800">{request.branchName}</div>
             </div>
             <div>
@@ -99,7 +99,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
           <div className="p-3 bg-slate-100 rounded-lg text-slate-600 font-mono text-[11px] flex items-center gap-2">
             <Lock className="w-4 h-4 text-slate-500 shrink-0" />
             <div className="truncate">
-              Idempotency Lock: <span className="text-slate-900 font-bold">{request.idempotencyKey.slice(0, 20)}...</span>
+              {t.idempotencyKey}: <span className="text-slate-900 font-bold">{request.idempotencyKey.slice(0, 20)}...</span>
             </div>
           </div>
 
@@ -112,7 +112,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
               className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
             />
             <span className="text-xs text-slate-700 font-medium select-none">
-              I certify that physical banknote counts and KYC compliance are verified before authorizing this transaction.
+              {t.confirmPhysicalCashAgreement}
             </span>
           </label>
         </div>
@@ -137,7 +137,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             size="md"
             className="bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 text-white font-bold cursor-pointer"
           >
-            {isProcessing ? 'Locking Ledger...' : t.confirm}
+            {isProcessing ? `${t.statusPending}...` : t.confirm}
           </Button>
         </div>
       </div>

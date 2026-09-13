@@ -61,19 +61,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
     ).slice(0, 3);
 
     const quickActions = [
-      { id: 'act-1', title: 'Open FX Exchange Terminal', nav: 'exchange' as NavigationKey, icon: <DollarSign className="w-4 h-4" /> },
-      { id: 'act-2', title: 'Start New Hawala Remittance', nav: 'remittance' as NavigationKey, icon: <Send className="w-4 h-4" /> },
-      { id: 'act-3', title: 'Cashbox Physical Count & Balancing', nav: 'cashbox' as NavigationKey, icon: <Landmark className="w-4 h-4" /> },
-      { id: 'act-4', title: 'View Live Market Rates Board', nav: 'rates' as NavigationKey, icon: <Building2 className="w-4 h-4" /> },
+      { id: 'act-1', title: t.exchangeTerminalF2, nav: 'exchange' as NavigationKey, icon: <DollarSign className="w-4 h-4" /> },
+      { id: 'act-2', title: t.hawalaDesk, nav: 'remittance' as NavigationKey, icon: <Send className="w-4 h-4" /> },
+      { id: 'act-3', title: t.auditCashbox, nav: 'cashbox' as NavigationKey, icon: <Landmark className="w-4 h-4" /> },
+      { id: 'act-4', title: t.marketRates, nav: 'rates' as NavigationKey, icon: <Building2 className="w-4 h-4" /> },
       {
         id: 'act-dark',
-        title: 'Switch to Pro Elite Dark Mode',
+        title: t.themeDark,
         action: () => { setTheme('dark'); setIsCommandPaletteOpen(false); },
         icon: <Moon className="w-4 h-4 text-emerald-400" />,
       },
       {
         id: 'act-light',
-        title: 'Switch to Clean Light Mode',
+        title: t.themeLight,
         action: () => { setTheme('light'); setIsCommandPaletteOpen(false); },
         icon: <Sun className="w-4 h-4 text-amber-500" />,
       },
@@ -179,7 +179,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
           {/* Quick Actions */}
           {filtered.actions.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Quick Actions</div>
+              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">{t.quickActions}</div>
               {filtered.actions.map(action => (
                 <button
                   key={action.id}
@@ -190,13 +190,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
                       handleSelectNav(action.nav as NavigationKey);
                     }
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 text-slate-800 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2 text-left rtl:text-right rounded-lg hover:bg-slate-100 text-slate-800 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="p-1.5 rounded-md bg-slate-100 text-slate-600">{action.icon}</span>
                     <span className="font-semibold text-sm text-slate-900">{action.title}</span>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 rtl:rotate-180" />
                 </button>
               ))}
             </div>
@@ -205,12 +205,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
           {/* Transactions */}
           {filtered.transactions.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Transactions</div>
+              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">{t.recentTransactions}</div>
               {filtered.transactions.map(tx => (
                 <button
                   key={tx.id}
                   onClick={() => handleSelectTx(tx)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 text-left rtl:text-right rounded-lg hover:bg-slate-100 transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -234,12 +234,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
           {/* Remittances */}
           {filtered.remittances.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Hawala Remittances</div>
+              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">{t.navRemittance}</div>
               {filtered.remittances.map(rem => (
                 <button
                   key={rem.id}
                   onClick={() => handleSelectNav('remittance')}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 text-left rtl:text-right rounded-lg hover:bg-slate-100 transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -262,12 +262,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
           {/* Customers */}
           {filtered.customers.length > 0 && (
             <div className="py-2">
-              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Customers</div>
+              <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">{t.navCustomers}</div>
               {filtered.customers.map(cust => (
                 <button
                   key={cust.id}
                   onClick={() => handleSelectNav('customers')}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left rounded-lg hover:bg-slate-100 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 text-left rtl:text-right rounded-lg hover:bg-slate-100 transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
                     <User className="w-4 h-4 text-slate-400" />
@@ -276,7 +276,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSelectTransact
                       <div className="text-[11px] text-slate-500 font-mono">{cust.code} • {cust.phone}</div>
                     </div>
                   </div>
-                  <div className="text-right text-[11px] font-mono text-slate-600">
+                  <div className="text-right rtl:text-left text-[11px] font-mono text-slate-600">
                     ${formatAmount(cust.accountBalanceUSD, 'USD')}
                   </div>
                 </button>

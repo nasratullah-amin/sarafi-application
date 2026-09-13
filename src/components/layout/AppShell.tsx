@@ -40,12 +40,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, onSelectTransactio
             </div>
             <span className="text-slate-700">|</span>
             <div className="hidden sm:flex items-center gap-1 text-slate-300">
-              <span className="text-slate-400">Branch:</span>
+              <span className="text-slate-400">{t.branch}:</span>
               <span className="text-white font-medium">{currentBranch.name}</span>
             </div>
             <span className="hidden sm:inline text-slate-700">|</span>
             <div className="hidden md:flex items-center gap-1 text-slate-300">
-              <span className="text-slate-400">Vault Hold:</span>
+              <span className="text-slate-400">{t.vaultReserves}:</span>
               <span className="text-white font-medium">${(currentBranch.cashHoldingsUSD).toLocaleString()}</span>
             </div>
           </div>

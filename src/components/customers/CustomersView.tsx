@@ -61,8 +61,8 @@ export const CustomersView: React.FC = () => {
 
       addToast({
         type: 'success',
-        title: 'Customer Onboarded',
-        message: `${created.name} (${created.code}) successfully registered with KYC clearance.`,
+        title: t.statusCompleted,
+        message: `${created.name} (${created.code}) - ${t.statusVerified}`,
       });
 
       setNewName('');
@@ -74,8 +74,8 @@ export const CustomersView: React.FC = () => {
     } catch (err: any) {
       addToast({
         type: 'error',
-        title: 'Failed to create',
-        message: err.message,
+        title: t.error,
+        message: err.message || t.actionFailed,
       });
     } finally {
       setIsSubmitting(false);
@@ -92,7 +92,7 @@ export const CustomersView: React.FC = () => {
             <span>{t.navCustomers}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            KYC compliance registry, Tazkira national IDs, trade balances, and credit limits
+            {t.complianceOfficer} • {t.identityDocument} • {t.currentBalance}
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export const CustomersView: React.FC = () => {
                 <td className="py-3 px-4 font-bold text-slate-900">{cust.code}</td>
                 <td className="py-3 px-4 font-sans font-bold text-slate-950">
                   <div>{cust.name}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">ID: {cust.idNumber}</div>
+                  <div className="text-[10px] text-slate-400 font-mono">{t.identityDocument}: {cust.idNumber}</div>
                 </td>
                 <td className="py-3 px-4 uppercase font-sans text-[11px] text-slate-600">
                   {cust.type}
@@ -169,7 +169,7 @@ export const CustomersView: React.FC = () => {
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
         title={`${t.save} ${t.customer}`}
-        subtitle="Record legal KYC identification and create multi-currency ledger accounts"
+        subtitle={`${t.identityDocument} • ${t.currentBalance}`}
         maxWidth="md"
       >
         <form onSubmit={handleCreateCustomer} className="space-y-3.5 text-xs">
@@ -197,10 +197,10 @@ export const CustomersView: React.FC = () => {
                 onChange={e => setNewType(e.target.value as any)}
                 className="w-full p-2 border border-slate-300 rounded-lg outline-none font-medium bg-white"
               >
-                <option value="individual">Individual Walk-in</option>
-                <option value="trader">Market FX Trader</option>
-                <option value="corporate">Corporate / Merchant</option>
-                <option value="agent">Sarafi Agent</option>
+                <option value="individual">{t.individual}</option>
+                <option value="trader">{t.trader}</option>
+                <option value="corporate">{t.corporate}</option>
+                <option value="agent">{t.agent}</option>
               </select>
             </div>
 
@@ -221,7 +221,7 @@ export const CustomersView: React.FC = () => {
 
           <div>
             <label className="text-[11px] font-bold text-slate-700 block mb-1">
-              National ID (Tazkira) / License #
+              {t.identityDocument}
             </label>
             <input
               type="text"

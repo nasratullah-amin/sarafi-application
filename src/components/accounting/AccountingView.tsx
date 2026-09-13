@@ -39,13 +39,13 @@ export const AccountingView: React.FC = () => {
             onClick={() => {
               addToast({
                 type: 'success',
-                title: 'Export Generated',
-                message: 'General Ledger exported to spreadsheet format.',
+                title: t.statusCompleted,
+                message: `${t.navAccounting} - ${t.exportReport}`,
               });
             }}
             leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            Export
+            {t.exportReport}
           </Button>
         </div>
       </div>
@@ -58,7 +58,7 @@ export const AccountingView: React.FC = () => {
             activeTab === 'gl' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          {t.navAccounting}
+          {t.transactionLedger}
         </button>
         <button
           onClick={() => setActiveTab('pnl')}
@@ -66,7 +66,7 @@ export const AccountingView: React.FC = () => {
             activeTab === 'pnl' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          P&amp;L
+          {t.profitAndLoss}
         </button>
         <button
           onClick={() => setActiveTab('coa')}
@@ -74,7 +74,7 @@ export const AccountingView: React.FC = () => {
             activeTab === 'coa' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
-          Accounts
+          {t.chartOfAccounts}
         </button>
       </div>
 
@@ -89,8 +89,8 @@ export const AccountingView: React.FC = () => {
                   <th className="py-3 px-4 font-bold font-sans">{t.reference}</th>
                   <th className="py-3 px-4 font-bold font-sans">{t.account}</th>
                   <th className="py-3 px-4 font-bold font-sans">{t.notes}</th>
-                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">DEBIT</th>
-                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">CREDIT</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">{t.debit}</th>
+                  <th className="py-3 px-4 font-bold text-right rtl:text-left font-sans">{t.credit}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -123,23 +123,23 @@ export const AccountingView: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
             <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100">
-              Operating Revenue (Month-to-Date)
+              {t.revenue}
             </h3>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Foreign Currency Trade Margin (FX Gains):</span>
+                <span className="font-sans text-slate-600">{t.rateSpread} (FX):</span>
                 <span className="font-bold text-slate-900">$48,290.00</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Hawala Remittance Transfer Fees:</span>
+                <span className="font-sans text-slate-600">{t.navRemittance} {t.fee}:</span>
                 <span className="font-bold text-slate-900">$18,450.00</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Corridor Agent Commission Share:</span>
+                <span className="font-sans text-slate-600">{t.agents} {t.commissionShare}:</span>
                 <span className="font-bold text-slate-900">$5,820.00</span>
               </div>
               <div className="pt-3 border-t border-slate-200 flex justify-between items-center text-sm">
-                <span className="font-bold font-sans text-slate-900">Total Operating Gross Margin:</span>
+                <span className="font-bold font-sans text-slate-900">{t.totalTradeVolume}:</span>
                 <span className="font-black text-emerald-700">$72,560.00</span>
               </div>
             </div>
@@ -147,23 +147,23 @@ export const AccountingView: React.FC = () => {
 
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-4">
             <h3 className="font-bold text-sm text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100">
-              Operating Expenses &amp; Net Income
+              {t.expenses} &amp; {t.netIncome}
             </h3>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Khan Sarafi Vault &amp; Security Services:</span>
+                <span className="font-sans text-slate-600">{t.vaultReserves} &amp; {t.securityLogs}:</span>
                 <span className="font-bold text-slate-900">$4,500.00</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Staff Compensation (Tellers &amp; Compliance):</span>
+                <span className="font-sans text-slate-600">{t.roleCashier} &amp; {t.complianceOfficer}:</span>
                 <span className="font-bold text-slate-900">$12,800.00</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-sans text-slate-600">Cash Shortage Adjustments (Write-offs):</span>
+                <span className="font-sans text-slate-600">{t.discrepancy} ({t.variance}):</span>
                 <span className="font-bold text-slate-900">$300.00</span>
               </div>
               <div className="pt-3 border-t border-slate-200 flex justify-between items-center text-sm">
-                <span className="font-bold font-sans text-slate-900">Net Operating Profit:</span>
+                <span className="font-bold font-sans text-slate-900">{t.netIncome}:</span>
                 <span className="font-black text-emerald-700">$54,960.00</span>
               </div>
             </div>
@@ -177,10 +177,10 @@ export const AccountingView: React.FC = () => {
           <table className="w-full text-left rtl:text-right border-collapse text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-mono text-[11px]">
               <tr>
-                <th className="py-3 px-4 font-bold">CODE</th>
-                <th className="py-3 px-4 font-bold">ACCOUNT TITLE</th>
-                <th className="py-3 px-4 font-bold">CATEGORY</th>
-                <th className="py-3 px-4 font-bold">NORMAL BALANCE</th>
+                <th className="py-3 px-4 font-bold">{t.reference}</th>
+                <th className="py-3 px-4 font-bold">{t.account}</th>
+                <th className="py-3 px-4 font-bold">{t.type}</th>
+                <th className="py-3 px-4 font-bold">{t.currentBalance}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-mono">

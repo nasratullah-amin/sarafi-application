@@ -51,6 +51,7 @@ export const HawalaPayoutModal: React.FC<HawalaPayoutModalProps> = ({
     try {
       await api.payoutRemittance(
         remittance.hawalaCode,
+        secretCodeInput,
         currentUser.fullName,
         receiverIdInput
       );

@@ -6,6 +6,8 @@ import {
   MarketReferenceQuote,
   RateSource,
   RateStatus,
+  CandleTimeframe,
+  MarketCandle,
 } from '../../../types/finance';
 import { NotFoundError, ValidationError, RateExpiredError } from '../../common/errors';
 import { RateQuote, RequestContext } from '../../common/types';
@@ -338,6 +340,13 @@ class RateService {
     }
 
     return quote;
+  }
+
+  /**
+   * Retrieves authentic market candlesticks for pair and timeframe.
+   */
+  getCandles(pair: string, timeframe: CandleTimeframe = '1H'): MarketCandle[] {
+    return marketRateProvider.getCandles(pair, timeframe);
   }
 }
 

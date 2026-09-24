@@ -14,6 +14,8 @@ import {
   RateSource,
   MarketReferenceQuote,
   MarketRateObservation,
+  CandleTimeframe,
+  MarketCandle,
 } from '../../types/finance';
 import {
   INITIAL_CURRENCIES,
@@ -178,6 +180,10 @@ class SarafiApiService {
 
   async getAllRateObservations(range = '1D'): Promise<Record<string, MarketRateObservation[]>> {
     return await this.request<Record<string, MarketRateObservation[]>>(`/rates/all-observations?range=${encodeURIComponent(range)}`);
+  }
+
+  async getCandles(pair = 'USD/AFN', timeframe: CandleTimeframe = '1H'): Promise<MarketCandle[]> {
+    return await this.request<MarketCandle[]>(`/rates/candles?pair=${encodeURIComponent(pair)}&timeframe=${encodeURIComponent(timeframe)}`);
   }
 
   async getProviderMetadata(): Promise<{
@@ -419,20 +425,16 @@ class SarafiApiService {
     }
   }
 
-  async payoutRemittance(hawalaCode: string, secretPin: string, operatorName: string): Promise<Remittance> {
-    try {
-      return await this.request<Remittance>(`/remittances/${hawalaCode}/payout`, {
-        method: 'POST',
-        body: JSON.stringify({ secretPin }),
-      });
-    } catch {
-      const rem = this.fallbackRemittances.find(r => r.hawalaCode.toLowerCase() === hawalaCode.toLowerCase());
-      if (!rem) throw new Error('Invalid Hawala Code. Record not found.');
-      rem.status = 'paid_out';
-      rem.paidAt = new Date().toISOString().replace('T', ' ').substring(0, 19);
-      rem.payoutOperatorName = operatorName;
-      return { ...rem };
-    }
+  async payoutRemittance(
+    hawalaCode: string,
+    secretPin: string,
+    operatorName: string,
+    receiverId?: string
+  ): Promise<Remittance> {
+    return await this.request<Remittance>(`/remittances/${hawalaCode}/payout`, {
+      method: 'POST',
+      body: JSON.stringify({ secretPin, receiverTazkiraOrId: receiverId }),
+    });
   }
 
   async approveRemittance(hawalaCode: string, operatorName: string): Promise<Remittance> {

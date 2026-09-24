@@ -9,6 +9,13 @@
 
 import { translations, isLanguageRTL, normalizeLanguage } from '../src/i18n/translations';
 import { safeMultiply, safeDivide, formatAmount, formatRate } from '../src/utils/formatters';
+import {
+  MARKET_DATA_STATUS,
+  PROVIDER_HEALTH,
+  MockSafeMarketDataHandler,
+  SARAI_SHAHZADA_BENCHMARKS,
+  defaultMarketDataProvider,
+} from '../src/server/modules/rates/marketDataService';
 
 function runTestSuite() {
   console.log('🚀 Starting Sarafi Production QA & Verification Suite...\n');
@@ -103,6 +110,61 @@ function runTestSuite() {
 
   const isArbitrageLoss = buyRate >= sellRate;
   assert(!isArbitrageLoss, `Arbitrage check correctly detects that buyRate < sellRate is financially sound`);
+
+  // 5. Market Data Service Layer & Mock-Safe Handler Verification
+  console.log('\n--- 5. Market Data Service Layer & Mock-Safe Handler Verification ---');
+  // Constants definitions
+  assert(MARKET_DATA_STATUS.FRESH === 'FRESH', `MARKET_DATA_STATUS.FRESH is strictly defined as 'FRESH'`);
+  assert(MARKET_DATA_STATUS.STALE === 'STALE', `MARKET_DATA_STATUS.STALE is strictly defined as 'STALE'`);
+  assert(MARKET_DATA_STATUS.UNAVAILABLE === 'UNAVAILABLE', `MARKET_DATA_STATUS.UNAVAILABLE is strictly defined as 'UNAVAILABLE'`);
+
+  // Provider health constants
+  assert(PROVIDER_HEALTH.ACTIVE === 'ACTIVE', `PROVIDER_HEALTH.ACTIVE is defined`);
+  assert(PROVIDER_HEALTH.DEGRADED === 'DEGRADED', `PROVIDER_HEALTH.DEGRADED is defined`);
+  assert(PROVIDER_HEALTH.UNAVAILABLE === 'UNAVAILABLE', `PROVIDER_HEALTH.UNAVAILABLE is defined`);
+
+  // Instantiate MockSafeMarketDataHandler with custom thresholds for unit testing
+  const testHandler = new MockSafeMarketDataHandler({
+    providerName: 'QA Test Feed',
+    cacheTtlMs: 1000,
+    staleThresholdMs: 5000,
+    unavailableThresholdMs: 20000,
+    autoStartPolling: false,
+  });
+
+  // Freshness calculation tests
+  const nowIso = new Date().toISOString();
+  assert(testHandler.evaluateFreshness(nowIso) === MARKET_DATA_STATUS.FRESH, `Recent timestamp evaluates to FRESH`);
+
+  const staleIso = new Date(Date.now() - 10000).toISOString();
+  assert(testHandler.evaluateFreshness(staleIso) === MARKET_DATA_STATUS.STALE, `10s old timestamp (>5s stale threshold) evaluates to STALE`);
+
+  const unavailIso = new Date(Date.now() - 30000).toISOString();
+  assert(testHandler.evaluateFreshness(unavailIso) === MARKET_DATA_STATUS.UNAVAILABLE, `30s old timestamp (>20s unavailable threshold) evaluates to UNAVAILABLE`);
+
+  // Cached quotes validation
+  const cachedQuotes = testHandler.getLastCachedQuotes();
+  assert(cachedQuotes.length >= 8, `Mock-safe handler seeds all 8 primary FX benchmarks (USD, EUR, AED, PKR, GBP, CNY, IRR, TRY)`);
+
+  const usdQuote = cachedQuotes.find(q => q.currencyCode === 'USD');
+  assert(usdQuote !== undefined && usdQuote.referenceRate === SARAI_SHAHZADA_BENCHMARKS.USD, `USD benchmark matches grounded Sarai Shahzada quote (64.42 AFN)`);
+
+  const pkrQuote = cachedQuotes.find(q => q.currencyCode === 'PKR');
+  assert(pkrQuote !== undefined && pkrQuote.referenceRate === SARAI_SHAHZADA_BENCHMARKS.PKR, `PKR benchmark matches grounded Sarai Shahzada quote (0.232 AFN)`);
+
+  // Candlesticks calculation test
+  const candles = testHandler.getCandles('USD/AFN', '1H');
+  assert(candles.length > 0, `Mock-safe handler computes valid candlesticks from real observations (${candles.length} candles generated)`);
+  if (candles.length > 0) {
+    const c0 = candles[0];
+    assert(c0.high >= c0.low, `Candle math integrity: High (${c0.high}) >= Low (${c0.low})`);
+    assert(c0.open > 0 && c0.close > 0, `Candle math integrity: Open and Close > 0`);
+  }
+
+  // Metadata check
+  const meta = testHandler.getProviderMetadata();
+  assert(meta.isMockSafe === true, `Provider reports isMockSafe: true`);
+  assert(meta.status === 'ACTIVE', `Provider reports active status on clean start`);
 
   console.log(`\n========================================`);
   console.log(`QA RESULTS: ${passed} PASSED, ${failed} FAILED`);

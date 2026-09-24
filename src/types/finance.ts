@@ -1,3 +1,11 @@
+export const MARKET_DATA_STATUS = {
+  FRESH: 'FRESH',
+  STALE: 'STALE',
+  UNAVAILABLE: 'UNAVAILABLE',
+} as const;
+
+export type MarketDataFreshness = (typeof MARKET_DATA_STATUS)[keyof typeof MARKET_DATA_STATUS];
+
 export type UserRole = 'cashier' | 'manager' | 'owner' | 'accountant' | 'auditor' | 'admin';
 
 export type CurrencyCode = 'USD' | 'AFN' | 'EUR' | 'AED' | 'PKR' | 'GBP' | 'CNY' | 'IRR' | 'TRY';
@@ -12,7 +20,7 @@ export interface MarketReferenceQuote {
   provider: string; // e.g. 'ExchangeRate-API Open Market Feed'
   timestamp: string; // ISO
   lastFetchedAt: string; // ISO
-  freshness: 'FRESH' | 'STALE' | 'UNAVAILABLE';
+  freshness: MarketDataFreshness;
   isVerified: boolean;
   change24h?: number;
   anomalyDetected?: boolean;
@@ -27,7 +35,22 @@ export interface MarketRateObservation {
   timestamp: string;
   fetchedAt: string;
   source: string;
-  freshness: 'FRESH' | 'STALE' | 'UNAVAILABLE';
+  freshness: MarketDataFreshness;
+}
+
+export type CandleTimeframe = '5m' | '15m' | '1H' | '4H' | '1D';
+
+export interface MarketCandle {
+  pair: string;
+  timeframe: CandleTimeframe;
+  timestamp: string; // ISO of interval start
+  time: number; // epoch ms of interval start
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  observationCount: number;
+  isFinalized: boolean;
 }
 
 export interface TransactionRateSnapshot {

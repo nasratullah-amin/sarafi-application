@@ -83,7 +83,7 @@ export const TransactionReviewModal: React.FC<TransactionReviewModalProps> = ({
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-slate-600 font-mono">
               <span>{t.appliedRate}:</span>
               <span className="font-bold text-slate-900">
-                1 {request.sourceCurrency} = {formatRate(request.rate)} {request.destinationCurrency}
+                1 {request.sourceCurrency === 'AFN' ? request.destinationCurrency : request.sourceCurrency} = {formatRate(request.rate)} {request.sourceCurrency === 'AFN' ? request.sourceCurrency : request.destinationCurrency}
               </span>
             </div>
 

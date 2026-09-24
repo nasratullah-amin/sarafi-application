@@ -294,7 +294,7 @@ export const RemittanceView: React.FC = () => {
                       </Button>
                     )}
 
-                    {rem.status === 'paid' && (
+                    {(rem.status === 'paid' || rem.status === 'paid_out') && (
                       <span className="text-xs font-mono font-bold text-emerald-700 flex items-center gap-1">
                         <CheckCircle2 className="w-4 h-4" />
                         {t.disbursed}: {rem.payoutOperatorName}

@@ -59,13 +59,22 @@ export const ReconciliationView: React.FC = () => {
           operatorName: currentUser.fullName,
         });
       } else {
-        // General Ledger write-off/shortage adjustment
-        await api.recordCashboxCount({
-          cashboxId: selectedDiscrepancy.id,
-          physicalBalance: selectedDiscrepancy.physicalBalance,
-          investigationNotes: `Authorized Shortage Adjustment: ${resolutionNote}`,
-          operatorName: currentUser.fullName,
-        });
+        // General Ledger write-off/shortage adjustment via server reconciliation service
+        const allRecs = await api.getReconciliations();
+        const pendingRec = allRecs.find(
+          r => r.cashboxId === selectedDiscrepancy.id && (r.status === 'pending_review' || r.status === 'investigating')
+        );
+
+        if (pendingRec) {
+          await api.resolveReconciliation(pendingRec.id, resolutionNote, currentUser.fullName);
+        } else {
+          await api.recordCashboxCount({
+            cashboxId: selectedDiscrepancy.id,
+            physicalBalance: selectedDiscrepancy.physicalBalance,
+            investigationNotes: `Authorized Shortage Adjustment: ${resolutionNote}`,
+            operatorName: currentUser.fullName,
+          });
+        }
       }
 
       addToast({

@@ -153,9 +153,19 @@ export const CashboxView: React.FC = () => {
             </div>
           </div>
 
-          <span className="px-3 py-1 bg-rose-200 text-rose-950 font-mono font-bold text-xs rounded-md border border-rose-300">
-            -$300.00 {t.variance}
-          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {cashboxes
+              .filter(c => c.difference !== 0)
+              .map(c => (
+                <span
+                  key={c.id}
+                  className="px-3 py-1 bg-rose-200 text-rose-950 font-mono font-bold text-xs rounded-md border border-rose-300"
+                >
+                  {c.difference > 0 ? '+' : ''}
+                  {formatAmount(c.difference, c.currency)} {c.currency} {t.variance}
+                </span>
+              ))}
+          </div>
         </div>
       )}
 

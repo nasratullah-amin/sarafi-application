@@ -26,6 +26,15 @@ export class ReconciliationService {
       rec.authorizedBy = ctx.fullName;
       rec.resolvedAt = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
+      // Harmonize cashbox balance to authoritative physical count and clear discrepancy
+      const cb = db.cashboxes.find(c => c.id === rec.cashboxId);
+      if (cb) {
+        cb.expectedBalance = rec.physicalAmount;
+        cb.difference = 0;
+        cb.status = 'reconciled';
+        cb.lastCountedAt = rec.resolvedAt;
+      }
+
       // Post adjustment journal line to Over/Short account (5090)
       const dateStr = new Date().toISOString().split('T')[0];
       const diff = rec.difference;

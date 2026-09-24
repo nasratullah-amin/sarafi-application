@@ -3,12 +3,12 @@ import {
   TrendingUp,
   TrendingDown,
   Clock,
-  ShieldCheck,
   AlertCircle,
   Activity,
   Layers,
+  BarChart2,
 } from 'lucide-react';
-import { CurrencyInfo, MarketRateObservation } from '../../types/finance';
+import { CurrencyInfo, MarketRateObservation, CandleTimeframe, MarketCandle } from '../../types/finance';
 import { useApp } from '../../context/AppContext';
 import { formatRate } from '../../utils/formatters';
 
@@ -20,6 +20,7 @@ interface CurrencyLiveChartProps {
 }
 
 type TimeRange = '1H' | '4H' | '1D' | '1W' | '1M';
+type ChartDisplayMode = 'line' | 'candlestick';
 
 export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
   currency,
@@ -29,7 +30,9 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
 }) => {
   const { t, isRTL, language } = useApp();
   const [selectedRange, setSelectedRange] = useState<TimeRange>('1D');
+  const [chartMode, setChartMode] = useState<ChartDisplayMode>('line');
   const [hoveredPoint, setHoveredPoint] = useState<MarketRateObservation | null>(null);
+  const [hoveredCandle, setHoveredCandle] = useState<MarketCandle | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   // Filter observations based on selected range
@@ -53,6 +56,62 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
     // If filter returns empty but observations exist, show available points
     return result.length > 0 ? result : [...observations].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
   }, [observations, selectedRange]);
+
+  // Compute authentic Candlesticks from real observations
+  const candles = useMemo(() => {
+    if (filteredObservations.length === 0) return [];
+
+    let bucketMs = 3600000; // 1H default
+    let tf: CandleTimeframe = '1H';
+    if (selectedRange === '1H') { bucketMs = 5 * 60 * 1000; tf = '5m'; }
+    else if (selectedRange === '4H') { bucketMs = 15 * 60 * 1000; tf = '15m'; }
+    else if (selectedRange === '1D') { bucketMs = 60 * 60 * 1000; tf = '1H'; }
+    else if (selectedRange === '1W') { bucketMs = 4 * 3600 * 1000; tf = '4H'; }
+    else if (selectedRange === '1M') { bucketMs = 24 * 3600 * 1000; tf = '1D'; }
+
+    const buckets = new Map<number, MarketRateObservation[]>();
+    for (const obs of filteredObservations) {
+      const t = new Date(obs.timestamp).getTime();
+      const bKey = Math.floor(t / bucketMs) * bucketMs;
+      let b = buckets.get(bKey);
+      if (!b) {
+        b = [];
+        buckets.set(bKey, b);
+      }
+      b.push(obs);
+    }
+
+    const sortedKeys = Array.from(buckets.keys()).sort((a, b) => a - b);
+    const result: MarketCandle[] = [];
+    const now = Date.now();
+
+    for (const k of sortedKeys) {
+      const items = buckets.get(k)!;
+      items.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+      const open = items[0].rate;
+      const close = items[items.length - 1].rate;
+      let high = items[0].rate;
+      let low = items[0].rate;
+      for (const it of items) {
+        if (it.rate > high) high = it.rate;
+        if (it.rate < low) low = it.rate;
+      }
+      result.push({
+        pair: `${currency.code}/AFN`,
+        timeframe: tf,
+        timestamp: new Date(k).toISOString(),
+        time: k,
+        open,
+        high,
+        low,
+        close,
+        observationCount: items.length,
+        isFinalized: now >= k + bucketMs,
+      });
+    }
+
+    return result;
+  }, [filteredObservations, selectedRange, currency.code]);
 
   // Determine rate stats
   const latestRate = filteredObservations.length > 0
@@ -98,8 +157,14 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
     if (filteredObservations.length === 0) return null;
 
     const rates = filteredObservations.map(o => o.rate);
-    const minRate = Math.min(...rates);
-    const maxRate = Math.max(...rates);
+    const minObsRate = Math.min(...rates);
+    const maxObsRate = Math.max(...rates);
+
+    const minCandleRate = candles.length > 0 ? Math.min(...candles.map(c => c.low)) : minObsRate;
+    const maxCandleRate = candles.length > 0 ? Math.max(...candles.map(c => c.high)) : maxObsRate;
+
+    const minRate = Math.min(minObsRate, minCandleRate);
+    const maxRate = Math.max(maxObsRate, maxCandleRate);
     const rateDiff = maxRate - minRate || (minRate * 0.005) || 0.01;
 
     // Y scale with padding
@@ -113,6 +178,18 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
       return { x, y, obs };
     });
 
+    const candlePoints = candles.map((c, idx) => {
+      const x = paddingX + (idx / Math.max(candles.length - 1, 1)) * (svgWidth - 2 * paddingX);
+      const yHigh = svgHeight - paddingY - ((c.high - domainMin) / domainHeight) * (svgHeight - 2 * paddingY);
+      const yLow = svgHeight - paddingY - ((c.low - domainMin) / domainHeight) * (svgHeight - 2 * paddingY);
+      const yOpen = svgHeight - paddingY - ((c.open - domainMin) / domainHeight) * (svgHeight - 2 * paddingY);
+      const yClose = svgHeight - paddingY - ((c.close - domainMin) / domainHeight) * (svgHeight - 2 * paddingY);
+      const bodyTop = Math.min(yOpen, yClose);
+      const bodyHeight = Math.max(Math.abs(yClose - yOpen), 2);
+      const isBullish = c.close >= c.open;
+      return { x, yHigh, yLow, yOpen, yClose, bodyTop, bodyHeight, isBullish, candle: c };
+    });
+
     const pathD = points.reduce((acc, pt, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`, '');
 
     // Area fill path closed at bottom
@@ -120,34 +197,49 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
       ? `${pathD} L ${points[points.length - 1].x.toFixed(1)} ${svgHeight - paddingY} L ${points[0].x.toFixed(1)} ${svgHeight - paddingY} Z`
       : '';
 
-    return { points, pathD, areaD, minRate, maxRate, domainMin, domainMax };
-  }, [filteredObservations, svgHeight, paddingX, paddingY]);
+    return { points, candlePoints, pathD, areaD, minRate, maxRate, domainMin, domainMax };
+  }, [filteredObservations, candles, svgHeight, paddingX, paddingY]);
 
   // Touch / mouse interaction
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement> | React.TouchEvent<SVGSVGElement>) => {
-    if (!svgRef.current || !chartData || chartData.points.length === 0) return;
+    if (!svgRef.current || !chartData) return;
 
     const rect = svgRef.current.getBoundingClientRect();
     const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
     const relativeX = ((clientX - rect.left) / rect.width) * svgWidth;
 
-    // Find closest point by x coordinate
-    let closest = chartData.points[0];
-    let minDistance = Infinity;
+    if (chartMode === 'candlestick' && chartData.candlePoints.length > 0) {
+      let closest = chartData.candlePoints[0];
+      let minDistance = Infinity;
 
-    for (const pt of chartData.points) {
-      const dist = Math.abs(pt.x - relativeX);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closest = pt;
+      for (const cp of chartData.candlePoints) {
+        const dist = Math.abs(cp.x - relativeX);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closest = cp;
+        }
       }
-    }
+      setHoveredCandle(closest.candle);
+      setHoveredPoint(null);
+    } else if (chartData.points.length > 0) {
+      let closest = chartData.points[0];
+      let minDistance = Infinity;
 
-    setHoveredPoint(closest.obs);
+      for (const pt of chartData.points) {
+        const dist = Math.abs(pt.x - relativeX);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closest = pt;
+        }
+      }
+      setHoveredPoint(closest.obs);
+      setHoveredCandle(null);
+    }
   };
 
   const handleMouseLeave = () => {
     setHoveredPoint(null);
+    setHoveredCandle(null);
   };
 
   const currentPair = `${currency.code}/AFN`;
@@ -162,19 +254,19 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+              <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
                 {currentPair}
               </h3>
-              <span className="text-xs text-slate-500 font-medium truncate">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
                 ({currency.name})
               </span>
               <span
                 className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded tracking-wide ${
                   currency.referenceFreshness === 'STALE'
-                    ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                    ? 'bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
                     : currency.referenceFreshness === 'OFFLINE'
-                    ? 'bg-rose-100 text-rose-800 border border-rose-300'
-                    : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                    ? 'bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
+                    : 'bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                 }`}
               >
                 {currency.referenceFreshness === 'STALE'
@@ -184,36 +276,62 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
                   : t.rateFresh}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
-              <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
-              <span className="truncate">{currency.referenceSource || 'ExchangeRate-API Global Feed'}</span>
-            </div>
           </div>
         </div>
 
-        {/* Range Selector */}
-        <div className="flex items-center gap-1 self-start sm:self-auto bg-slate-100 p-0.5 rounded-lg text-xs font-semibold">
-          {(['1H', '4H', '1D', '1W', '1M'] as TimeRange[]).map(r => (
+        <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+          {/* Chart Mode Toggle: Line vs Candlestick */}
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 dark:border dark:border-slate-800 p-0.5 rounded-lg text-xs font-semibold">
             <button
-              key={r}
-              onClick={() => setSelectedRange(r)}
-              className={`px-2 py-1 rounded transition-colors cursor-pointer text-[11px] sm:text-xs font-mono ${
-                selectedRange === r
-                  ? 'bg-white text-slate-950 shadow-2xs font-bold'
-                  : 'text-slate-600 hover:text-slate-900'
+              onClick={() => setChartMode('line')}
+              className={`flex items-center gap-1 px-2 py-1 rounded transition-colors cursor-pointer text-[11px] font-sans ${
+                chartMode === 'line'
+                  ? 'bg-white text-slate-950 shadow-2xs font-bold dark:bg-slate-800 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
+              title="Line Chart"
             >
-              {r === '1H'
-                ? t.timeRange1H
-                : r === '4H'
-                ? t.timeRange4H
-                : r === '1D'
-                ? t.timeRange1D
-                : r === '1W'
-                ? t.timeRange1W
-                : t.timeRange1M}
+              <Activity className="w-3 h-3" />
+              <span className="hidden sm:inline">Line</span>
             </button>
-          ))}
+            <button
+              onClick={() => setChartMode('candlestick')}
+              className={`flex items-center gap-1 px-2 py-1 rounded transition-colors cursor-pointer text-[11px] font-sans ${
+                chartMode === 'candlestick'
+                  ? 'bg-white text-slate-950 shadow-2xs font-bold dark:bg-slate-800 dark:text-white'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
+              title="Candlestick Chart"
+            >
+              <BarChart2 className="w-3 h-3" />
+              <span className="hidden sm:inline">Candles</span>
+            </button>
+          </div>
+
+          {/* Range Selector */}
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 dark:border dark:border-slate-800 p-0.5 rounded-lg text-xs font-semibold">
+            {(['1H', '4H', '1D', '1W', '1M'] as TimeRange[]).map(r => (
+              <button
+                key={r}
+                onClick={() => setSelectedRange(r)}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer text-[11px] sm:text-xs font-mono ${
+                  selectedRange === r
+                    ? 'bg-white text-slate-950 shadow-2xs font-bold dark:bg-slate-800 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                }`}
+              >
+                {r === '1H'
+                  ? t.timeRange1H
+                  : r === '4H'
+                  ? t.timeRange4H
+                  : r === '1D'
+                  ? t.timeRange1D
+                  : r === '1W'
+                  ? t.timeRange1W
+                  : t.timeRange1M}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -330,35 +448,79 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
                 {formatValue(chartData.minRate)}
               </text>
 
-              {/* Area Fill */}
-              <path d={chartData.areaD} fill={`url(#grad-${currency.code})`} />
+              {/* Line Mode Elements */}
+              {chartMode === 'line' && (
+                <>
+                  {/* Area Fill */}
+                  <path d={chartData.areaD} fill={`url(#grad-${currency.code})`} />
 
-              {/* Main Line */}
-              <path
-                d={chartData.pathD}
-                fill="none"
-                stroke={isUp ? '#10b981' : '#2563eb'}
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+                  {/* Main Line */}
+                  <path
+                    d={chartData.pathD}
+                    fill="none"
+                    stroke={isUp ? '#10b981' : '#2563eb'}
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
 
-              {/* Observation Dots */}
-              {chartData.points.map((pt, i) => (
-                <circle
-                  key={pt.obs.id || i}
-                  cx={pt.x}
-                  cy={pt.y}
-                  r={hoveredPoint?.id === pt.obs.id ? 5 : 2.5}
-                  fill={hoveredPoint?.id === pt.obs.id ? '#0f172a' : isUp ? '#10b981' : '#2563eb'}
-                  stroke="#ffffff"
-                  strokeWidth="1.5"
-                  className="transition-all duration-100"
-                />
-              ))}
+                  {/* Observation Dots */}
+                  {chartData.points.map((pt, i) => (
+                    <circle
+                      key={pt.obs.id || i}
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={hoveredPoint?.id === pt.obs.id ? 5 : 2.5}
+                      fill={hoveredPoint?.id === pt.obs.id ? '#0f172a' : isUp ? '#10b981' : '#2563eb'}
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      className="transition-all duration-100"
+                    />
+                  ))}
+                </>
+              )}
 
-              {/* Active Hover Crosshair */}
-              {hoveredPoint && (
+              {/* Candlestick Mode Elements */}
+              {chartMode === 'candlestick' && (
+                <>
+                  {chartData.candlePoints.map((cp, idx) => {
+                    const candleWidth = Math.max(
+                      Math.min(((svgWidth - 2 * paddingX) / Math.max(chartData.candlePoints.length, 1)) * 0.65, 16),
+                      4
+                    );
+                    const color = cp.isBullish ? '#10b981' : '#ef4444';
+                    const isHovered = hoveredCandle?.timestamp === cp.candle.timestamp;
+
+                    return (
+                      <g key={cp.candle.timestamp || idx}>
+                        {/* Upper & Lower Wick */}
+                        <line
+                          x1={cp.x}
+                          y1={cp.yHigh}
+                          x2={cp.x}
+                          y2={cp.yLow}
+                          stroke={color}
+                          strokeWidth={isHovered ? '2.5' : '1.5'}
+                        />
+                        {/* Real Body */}
+                        <rect
+                          x={cp.x - candleWidth / 2}
+                          y={cp.bodyTop}
+                          width={candleWidth}
+                          height={cp.bodyHeight}
+                          fill={color}
+                          stroke={isHovered ? '#0f172a' : color}
+                          strokeWidth={isHovered ? '1.5' : '0.5'}
+                          rx="1"
+                        />
+                      </g>
+                    );
+                  })}
+                </>
+              )}
+
+              {/* Active Hover Crosshair (Line mode) */}
+              {chartMode === 'line' && hoveredPoint && (
                 (() => {
                   const activePt = chartData.points.find(p => p.obs.id === hoveredPoint.id) || chartData.points[chartData.points.length - 1];
                   return (
@@ -384,10 +546,29 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
                   );
                 })()
               )}
+
+              {/* Active Hover Crosshair (Candle mode) */}
+              {chartMode === 'candlestick' && hoveredCandle && (
+                (() => {
+                  const activeCp = chartData.candlePoints.find(p => p.candle.timestamp === hoveredCandle.timestamp);
+                  if (!activeCp) return null;
+                  return (
+                    <line
+                      x1={activeCp.x}
+                      y1={paddingY}
+                      x2={activeCp.x}
+                      y2={svgHeight - paddingY}
+                      stroke="#64748b"
+                      strokeDasharray="2 2"
+                      strokeWidth="1"
+                    />
+                  );
+                })()
+              )}
             </svg>
 
-            {/* Hover Tooltip Card */}
-            {hoveredPoint && (
+            {/* Hover Tooltip Card for Line Mode */}
+            {chartMode === 'line' && hoveredPoint && (
               <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-3 py-1.5 rounded-lg shadow-xl text-xs font-mono border border-slate-800 flex items-center gap-3 z-20 pointer-events-none">
                 <div>
                   <span className="text-slate-400 text-[10px] block">{t.lastObservation}</span>
@@ -399,6 +580,36 @@ export const CurrencyLiveChart: React.FC<CurrencyLiveChartProps> = ({
                   <span className="text-slate-400 text-[10px] block">{t.time}</span>
                   <span className="text-slate-200 text-xs">
                     {formatObservationDate(hoveredPoint.timestamp)}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Hover Tooltip Card for Candlestick Mode (OHLC) */}
+            {chartMode === 'candlestick' && hoveredCandle && (
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-3 py-1.5 rounded-lg shadow-xl text-xs font-mono border border-slate-800 flex items-center gap-2.5 z-20 pointer-events-none flex-wrap">
+                <div>
+                  <span className="text-slate-400 text-[9px] block">OPEN</span>
+                  <span className="font-bold text-slate-200 text-xs">{formatValue(hoveredCandle.open)}</span>
+                </div>
+                <div className="border-l border-slate-700 pl-2">
+                  <span className="text-slate-400 text-[9px] block">HIGH</span>
+                  <span className="font-bold text-emerald-400 text-xs">{formatValue(hoveredCandle.high)}</span>
+                </div>
+                <div className="border-l border-slate-700 pl-2">
+                  <span className="text-slate-400 text-[9px] block">LOW</span>
+                  <span className="font-bold text-rose-400 text-xs">{formatValue(hoveredCandle.low)}</span>
+                </div>
+                <div className="border-l border-slate-700 pl-2">
+                  <span className="text-slate-400 text-[9px] block">CLOSE</span>
+                  <span className={`font-bold text-xs ${hoveredCandle.close >= hoveredCandle.open ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    {formatValue(hoveredCandle.close)}
+                  </span>
+                </div>
+                <div className="border-l border-slate-700 pl-2">
+                  <span className="text-slate-400 text-[9px] block">INTERVAL</span>
+                  <span className="text-slate-300 text-[10px]">
+                    {hoveredCandle.timeframe} ({hoveredCandle.observationCount})
                   </span>
                 </div>
               </div>

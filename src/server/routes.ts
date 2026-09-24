@@ -190,6 +190,18 @@ apiRouter.get('/rates/history', async (req, res, next) => {
   }
 });
 
+apiRouter.get('/rates/candles', async (req, res, next) => {
+  try {
+    const ctx = extractRequestContext(req);
+    const pair = (req.query.pair as string) || 'USD/AFN';
+    const timeframe = (req.query.timeframe as any) || '1H';
+    const candles = rateService.getCandles(pair, timeframe);
+    sendSuccess(res, candles, ctx);
+  } catch (err) {
+    next(err);
+  }
+});
+
 const UpdateRateSchema = z.object({
   buyRate: z.number().positive(),
   sellRate: z.number().positive(),
@@ -546,6 +558,8 @@ const CreateCustomerSchema = z.object({
   idNumber: z.string().min(3),
   idType: z.enum(['Tazkira', 'Passport', 'National ID', 'Trade License']).optional(),
   kycStatus: z.enum(['verified', 'pending', 'rejected', 'expired']),
+  type: z.enum(['individual', 'trader', 'corporate', 'agent']).optional(),
+  riskScore: z.enum(['low', 'medium', 'high']).optional(),
   riskRating: z.enum(['low', 'medium', 'high']).optional(),
   accountBalanceUSD: z.number().default(0),
   accountBalanceAFN: z.number().default(0),
